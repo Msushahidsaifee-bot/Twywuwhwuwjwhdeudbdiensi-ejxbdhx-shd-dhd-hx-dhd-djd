@@ -75,6 +75,8 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
+      letter-spacing: -0.006em;
+      text-rendering: optimizeLegibility;
     }
 
     ::selection { background: var(--mint); color: var(--dark); }
@@ -92,7 +94,7 @@
     .text-subtle { color: var(--dark-50); }
     .fw-500 { font-weight: 500; }
     .fw-600 { font-weight: 600; }
-    .fw-700 { font-weight: 700; }
+    .fw-700 { font-weight: 600; }
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
@@ -114,7 +116,8 @@
       padding: 0 18px;
       border-radius: var(--r-md);
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 500;
+      letter-spacing: -0.005em;
       line-height: 1;
       white-space: nowrap;
       flex-shrink: 0;
@@ -185,7 +188,7 @@
 
     /* ================= Inputs & Form Controls ================= */
     .field { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-    .field-label { font-size: 12px; font-weight: 600; color: var(--dark-70); letter-spacing: 0.01em; }
+    .field-label { font-size: 12px; font-weight: 500; color: var(--dark-60); letter-spacing: 0; }
     .field-hint { font-size: 11.5px; color: var(--dark-50); line-height: 1.4; }
 
     .input, .select, .textarea {
@@ -274,9 +277,9 @@
     .stat-value {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: clamp(20px, 2vw, 26px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
+      font-size: clamp(20px, 2vw, 25px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
       color: var(--dark);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -294,7 +297,7 @@
       padding: 4px 11px;
       border-radius: var(--r-full);
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1.25;
       white-space: nowrap;
       border: 1px solid var(--grey);
@@ -360,10 +363,10 @@
     .data-table thead tr { border-bottom: 1px solid var(--grey); background: var(--dark-04); }
     .data-table th {
       padding: 12px 18px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--dark-60);
-      letter-spacing: 0.02em;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--dark-50);
+      letter-spacing: 0;
       white-space: nowrap;
     }
     .data-table th.right, .data-table td.right { text-align: right; }
@@ -402,7 +405,7 @@
       display: inline-flex; align-items: center; justify-content: center;
       margin-bottom: 4px;
     }
-    .empty-title { font-size: 16px; font-weight: 700; color: var(--dark); }
+    .empty-title { font-size: 15.5px; font-weight: 600; letter-spacing: -0.015em; color: var(--dark); }
     .empty-desc { font-size: 13.5px; color: var(--dark-60); max-width: 340px; }
 
     /* ================= Brand Mark ================= */
@@ -413,7 +416,7 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .brand-name { font-size: 17px; font-weight: 700; letter-spacing: -0.025em; color: var(--dark); }
+    .brand-name { font-size: 16.5px; font-weight: 600; letter-spacing: -0.03em; color: var(--dark); }
 
     /* ================= SCREEN 1: LANDING PAGE ================= */
     .landing-screen { min-height: 100vh; width: 100%; background: var(--white); display: flex; flex-direction: column; }
@@ -463,45 +466,32 @@
     }
 
     .hero-title {
-      font-size: clamp(34px, 4.4vw, 56px);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.08;
+      font-size: clamp(36px, 4.6vw, 58px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
       color: var(--dark);
       text-wrap: balance;
     }
     .hero-highlight {
-      background: var(--mint);
-      color: var(--dark);
-      padding: 0 8px;
-      border-radius: 6px;
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
+      color: var(--green);
+      font-weight: 600;
     }
     .hero-copy {
-      margin-top: 20px;
-      font-size: clamp(15px, 1.4vw, 17px);
-      line-height: 1.6;
-      color: var(--dark-70);
-      max-width: 520px;
+      margin-top: 18px;
+      font-size: clamp(15px, 1.3vw, 16.5px);
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--dark-60);
+      max-width: 440px;
     }
     .hero-actions {
-      margin-top: 30px;
+      margin-top: 32px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
     }
-    .hero-meta-strip {
-      margin-top: 26px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-      font-size: 12.5px;
-      color: var(--dark-60);
-    }
-    .hero-meta-sep { color: var(--grey); }
 
     /* Realistic Miniature Invoice + Dynamic QR Showcase */
     .hero-preview-wrap {
@@ -511,12 +501,12 @@
     }
     .hero-invoice-mock {
       width: 100%;
-      max-width: 470px;
+      max-width: 460px;
       background: var(--white);
       border: 1px solid var(--grey);
       border-radius: var(--r-xl);
       padding: 26px;
-      box-shadow: var(--shadow-lg), 0 0 0 6px var(--mint-22);
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -525,9 +515,9 @@
       display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
       padding-bottom: 14px; border-bottom: 1px solid var(--grey);
     }
-    .mock-biz { font-size: 15px; font-weight: 700; color: var(--dark); }
+    .mock-biz { font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em; color: var(--dark); }
     .mock-sub { font-size: 11.5px; color: var(--dark-50); margin-top: 2px; }
-    .mock-inv-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; text-align: right; }
+    .mock-inv-title { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; text-align: right; }
     .mock-table { display: flex; flex-direction: column; gap: 8px; }
     .mock-row {
       display: grid; grid-template-columns: 1fr auto; gap: 12px;
@@ -551,7 +541,7 @@
     .mock-total-lbl { font-size: 11px; color: var(--dark-60); }
     .mock-total-val {
       font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-      font-size: 22px; font-weight: 700; color: var(--green); margin-top: 2px;
+      font-size: 21px; font-weight: 600; letter-spacing: -0.025em; color: var(--green); margin-top: 2px;
     }
 
     .landing-section { padding: clamp(28px, 4vw, 48px) 0; }
@@ -559,7 +549,7 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 14px; margin-bottom: 20px;
     }
-    .section-heading { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--dark); }
+    .section-heading { font-size: 19px; font-weight: 600; letter-spacing: -0.025em; color: var(--dark); }
 
     .feature-card {
       padding: 24px;
@@ -577,8 +567,8 @@
       display: inline-flex; align-items: center; justify-content: center;
       margin-bottom: 4px;
     }
-    .feature-title { font-size: 15.5px; font-weight: 700; color: var(--dark); }
-    .feature-desc { font-size: 13.5px; color: var(--dark-60); line-height: 1.55; }
+    .feature-title { font-size: 15px; font-weight: 600; letter-spacing: -0.015em; color: var(--dark); }
+    .feature-desc { font-size: 13.5px; color: var(--dark-50); line-height: 1.6; }
 
     .landing-footer {
       margin-top: 48px;
@@ -616,11 +606,18 @@
       display: flex;
       flex-direction: column;
       z-index: 45;
-      transition: width 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+      transition: width 200ms cubic-bezier(0.16, 1, 0.3, 1), transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease, border-color 160ms ease;
     }
-    .sidebar.is-collapsed { width: var(--sidebar-collapsed-w); }
+    .sidebar.is-closed {
+      width: 0;
+      border-right-color: transparent;
+      opacity: 0;
+      pointer-events: none;
+    }
 
     .sidebar-header {
+      width: var(--sidebar-w);
       height: var(--topbar-h);
       padding: 0 18px;
       border-bottom: 1px solid var(--grey);
@@ -630,13 +627,9 @@
       gap: 10px;
       flex-shrink: 0;
     }
-    .sidebar.is-collapsed .sidebar-header { padding: 0; justify-content: center; }
-    .sidebar.is-collapsed .brand-name,
-    .sidebar.is-collapsed .nav-label,
-    .sidebar.is-collapsed .sidebar-section-lbl,
-    .sidebar.is-collapsed .sidebar-footer-label { display: none; }
 
     .sidebar-scroll {
+      width: var(--sidebar-w);
       flex: 1;
       overflow-y: auto;
       padding: 14px 12px;
@@ -644,13 +637,12 @@
       flex-direction: column;
       gap: 4px;
     }
-    .sidebar.is-collapsed .sidebar-scroll { padding: 14px 10px; align-items: center; }
 
     .sidebar-section-lbl {
-      padding: 12px 10px 6px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      padding: 14px 11px 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0;
       color: var(--dark-40);
     }
 
@@ -676,9 +668,9 @@
     }
     .side-item.is-active svg { color: var(--green); }
     .side-item svg { width: 17px; height: 17px; flex-shrink: 0; color: var(--dark-60); }
-    .sidebar.is-collapsed .side-item { width: 44px; padding: 0; justify-content: center; }
 
     .sidebar-footer {
+      width: var(--sidebar-w);
       border-top: 1px solid var(--grey);
       padding: 12px;
       display: flex;
@@ -686,7 +678,6 @@
       gap: 4px;
       flex-shrink: 0;
     }
-    .sidebar.is-collapsed .sidebar-footer { padding: 12px 10px; align-items: center; }
 
     .ws-main {
       flex: 1;
@@ -732,16 +723,18 @@
       margin-bottom: 24px;
     }
     .page-title {
-      font-size: clamp(22px, 2.2vw, 28px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
+      font-size: clamp(22px, 2.3vw, 28px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
       color: var(--dark);
-      line-height: 1.2;
+      line-height: 1.15;
     }
     .page-subtitle {
-      margin-top: 4px;
+      margin-top: 6px;
       font-size: 13.5px;
-      color: var(--dark-60);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--dark-50);
     }
     .page-head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
@@ -761,14 +754,16 @@
         top: 0; left: 0;
         height: 100vh;
         width: 268px !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        border-right: 1px solid var(--grey) !important;
         transform: translateX(-100%);
         box-shadow: var(--shadow-lg);
       }
+      .sidebar-header,
+      .sidebar-scroll,
+      .sidebar-footer { width: 268px; }
       .sidebar.is-mobile-open { transform: translateX(0); }
-      .sidebar .brand-name,
-      .sidebar .nav-label,
-      .sidebar .sidebar-section-lbl,
-      .sidebar .sidebar-footer-label { display: inline !important; }
     }
 
     /* ================= Dashboard Layouts & Charts ================= */
@@ -808,7 +803,7 @@
     }
     .activity-icon.neutral { background: var(--grey-30); color: var(--dark-70); }
     .activity-body { flex: 1; min-width: 0; }
-    .activity-title { font-size: 13px; font-weight: 600; color: var(--dark); }
+    .activity-title { font-size: 13px; font-weight: 500; color: var(--dark); }
     .activity-meta { font-size: 12px; color: var(--dark-50); margin-top: 2px; }
     .activity-amount { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12.5px; font-weight: 600; color: var(--dark); white-space: nowrap; }
 
@@ -880,7 +875,7 @@
       justify-content: space-between;
       gap: 10px;
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--dark);
       background: var(--white);
       transition: background-color 130ms ease;
@@ -1022,7 +1017,7 @@
     .a4-biz-col { display: flex; flex-direction: column; gap: 4px; max-width: 390px; }
     .a4-header.logo-right .a4-biz-col { align-items: flex-end; text-align: right; }
     .a4-logo-img { max-height: 54px; max-width: 170px; object-fit: contain; margin-bottom: 6px; }
-    .a4-biz-name { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--dark); }
+    .a4-biz-name { font-size: 19px; font-weight: 600; letter-spacing: -0.025em; color: var(--dark); }
     .a4-biz-text { font-size: 12px; color: var(--dark-70); line-height: 1.5; white-space: pre-line; }
     .a4-meta-col { display: flex; flex-direction: column; align-items: flex-end; min-width: 220px; gap: 6px; }
     .a4-header.logo-right .a4-meta-col { align-items: flex-start; }
@@ -1030,7 +1025,7 @@
     .a4-heading-bar.align-left { text-align: left; }
     .a4-heading-bar.align-center { text-align: center; }
     .a4-heading-bar.align-right { text-align: right; }
-    .a4-doc-title { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: var(--dark); line-height: 1.1; }
+    .a4-doc-title { font-size: 26px; font-weight: 600; letter-spacing: -0.035em; color: var(--dark); line-height: 1.1; }
     .a4-meta-table { font-size: 11.5px; border-collapse: collapse; margin-top: 6px; }
     .a4-meta-table td { padding: 2px 0; }
     .a4-meta-table td:first-child { color: var(--dark-50); padding-right: 14px; }
@@ -1045,7 +1040,7 @@
     }
     .a4-parties.no-ship { grid-template-columns: 1fr auto; }
     .a4-party-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.07em; color: var(--dark-50); margin-bottom: 5px; }
-    .a4-party-name { font-size: 14px; font-weight: 700; color: var(--dark); }
+    .a4-party-name { font-size: 14px; font-weight: 600; letter-spacing: -0.015em; color: var(--dark); }
     .a4-party-text { font-size: 11.5px; color: var(--dark-70); line-height: 1.5; white-space: pre-line; margin-top: 2px; }
     .a4-due-box {
       border: 1px solid var(--mint);
@@ -1058,7 +1053,7 @@
     .a4-due-lbl { font-size: 10.5px; font-weight: 600; color: var(--dark-60); }
     .a4-due-val {
       font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-      font-size: 20px; font-weight: 700; color: var(--green); margin-top: 2px;
+      font-size: 19px; font-weight: 600; letter-spacing: -0.025em; color: var(--green); margin-top: 2px;
     }
 
     .a4-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
@@ -1094,8 +1089,8 @@
       display: flex; justify-content: space-between; align-items: baseline;
       padding-top: 10px; margin-top: 4px; border-top: 1.5px solid var(--dark);
     }
-    .a4-tot-grand .l { font-size: 13px; font-weight: 700; color: var(--dark); }
-    .a4-tot-grand .v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 700; color: var(--green); }
+    .a4-tot-grand .l { font-size: 13px; font-weight: 600; color: var(--dark); }
+    .a4-tot-grand .v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 600; letter-spacing: -0.025em; color: var(--green); }
 
     .a4-sign-row {
       margin-top: auto;
@@ -1145,7 +1140,7 @@
       font-family: var(--font-mono); font-size: 10px; color: var(--dark-40);
     }
     .a4-qr-cap { font-size: 9.5px; font-weight: 600; color: var(--dark); text-align: center; }
-    .a4-qr-amt { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 9.5px; font-weight: 700; color: var(--green); }
+    .a4-qr-amt { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 9.5px; font-weight: 600; color: var(--green); }
 
     /* ---- Template 2: Corporate Professional ---- */
     .a4-sheet.tpl-corporate { padding: 0 0 44px; }
@@ -1223,7 +1218,7 @@
     .mini-bar.mint { background: var(--mint); height: 10px; }
     .mini-bar.green { background: var(--green); height: 7px; }
     .tpl-card-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
-    .tpl-card-title { font-size: 15.5px; font-weight: 700; color: var(--dark); }
+    .tpl-card-title { font-size: 15px; font-weight: 600; letter-spacing: -0.015em; color: var(--dark); }
     .tpl-card-desc { font-size: 12.5px; color: var(--dark-60); }
     .tpl-card-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -1285,7 +1280,7 @@
       background: var(--white); display: flex; flex-direction: column; gap: 10px;
       box-shadow: var(--shadow-xs);
     }
-    .product-price { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 700; color: var(--green); }
+    .product-price { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--green); }
 
     /* ================= Stacked Breakdown Bar ================= */
     .stack-bar {
@@ -1320,7 +1315,7 @@
       border-bottom: 1px solid var(--grey);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .modal-title { font-size: 16px; font-weight: 700; color: var(--dark); }
+    .modal-title { font-size: 15.5px; font-weight: 600; letter-spacing: -0.02em; color: var(--dark); }
     .modal-body { padding: 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
     .modal-foot {
       padding: 14px 22px;
@@ -1436,7 +1431,7 @@
             <span class="hero-highlight">Get Paid Faster.</span>
           </h1>
           <p class="hero-copy">
-            A calm, offline-first invoice studio with live A4 previews, reusable customers and products, GST splits, dynamic UPI QR codes, and crisp PDF export—stored privately in your browser.
+            Create invoices, share dynamic UPI QR codes, and export print-ready PDFs offline.
           </p>
           <div class="hero-actions">
             <button type="button" class="btn btn-primary btn-lg" data-action="create-invoice">
@@ -1445,13 +1440,6 @@
             <button type="button" class="btn btn-secondary btn-lg" data-route="dashboard">
               Open Dashboard
             </button>
-          </div>
-          <div class="hero-meta-strip">
-            <span>Works 100% offline</span>
-            <span class="hero-meta-sep" aria-hidden="true">·</span>
-            <span>Zero backend or signup</span>
-            <span class="hero-meta-sep" aria-hidden="true">·</span>
-            <span>Instant A4 PDF export</span>
           </div>
         </div>
 
@@ -1577,13 +1565,13 @@
           </svg>
           <span class="brand-name">MintBill</span>
         </button>
-        <button type="button" class="btn-icon sm" id="btn-sidebar-collapse" aria-label="Toggle sidebar" title="Collapse sidebar">
+        <button type="button" class="btn-icon sm" id="btn-sidebar-collapse" aria-label="Close sidebar" title="Close sidebar">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
         </button>
       </div>
 
       <div class="sidebar-scroll">
-        <div class="sidebar-section-lbl">WORKSPACE</div>
+        <div class="sidebar-section-lbl">Workspace</div>
         <button type="button" class="side-item" data-route="dashboard">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
           <span class="nav-label">Overview</span>
@@ -1597,7 +1585,7 @@
           <span class="nav-label">Create Invoice</span>
         </button>
 
-        <div class="sidebar-section-lbl">DIRECTORY & MONEY</div>
+        <div class="sidebar-section-lbl">Directory</div>
         <button type="button" class="side-item" data-route="customers">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span class="nav-label">Customers</span>
@@ -1611,7 +1599,7 @@
           <span class="nav-label">Payment Records</span>
         </button>
 
-        <div class="sidebar-section-lbl">STUDIO</div>
+        <div class="sidebar-section-lbl">Studio</div>
         <button type="button" class="side-item" data-route="templates">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
           <span class="nav-label">Templates</span>
@@ -1673,7 +1661,7 @@
           <div class="card card-pad" style="display:flex;flex-direction:column;gap:14px">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
               <div>
-                <h2 style="font-size:15.5px;font-weight:700">Monthly Revenue</h2>
+                <h2 style="font-size:15.5px;font-weight:600;letter-spacing:-0.015em">Monthly Revenue</h2>
                 <p class="text-subtle" style="font-size:12px">Last 6 months billed vs collected</p>
               </div>
               <div style="display:flex;align-items:center;gap:12px;font-size:11.5px;color:var(--dark-60)">
@@ -1686,7 +1674,7 @@
 
           <div class="card card-pad" style="display:flex;flex-direction:column;gap:10px">
             <div style="display:flex;align-items:center;justify-content:space-between">
-              <h2 style="font-size:15.5px;font-weight:700">Recent Activity</h2>
+              <h2 style="font-size:15.5px;font-weight:600;letter-spacing:-0.015em">Recent Activity</h2>
               <button type="button" class="btn btn-ghost btn-xs" data-route="payments">View all</button>
             </div>
             <div class="activity-list" id="dash-activity"></div>
@@ -1695,7 +1683,7 @@
 
         <div class="card" style="margin-top:20px">
           <div style="padding:18px 22px;border-bottom:1px solid var(--grey);display:flex;align-items:center;justify-content:space-between;gap:12px">
-            <h2 style="font-size:15.5px;font-weight:700">Outstanding Invoices</h2>
+            <h2 style="font-size:15.5px;font-weight:600;letter-spacing:-0.015em">Outstanding Invoices</h2>
             <button type="button" class="btn btn-ghost btn-xs" data-route="invoices">Manage all →</button>
           </div>
           <div class="table-wrap">
@@ -1980,12 +1968,12 @@
 
         <div class="dash-split" style="margin-bottom:20px">
           <div class="card card-pad" style="display:flex;flex-direction:column;gap:14px">
-            <h2 style="font-size:15.5px;font-weight:700">Revenue Trend</h2>
+            <h2 style="font-size:15.5px;font-weight:600;letter-spacing:-0.015em">Revenue Trend</h2>
             <div class="chart-box" id="rep-chart"></div>
           </div>
 
           <div class="card card-pad" style="display:flex;flex-direction:column;gap:16px">
-            <h2 style="font-size:15.5px;font-weight:700">Invoice Status Breakdown</h2>
+            <h2 style="font-size:15.5px;font-weight:600;letter-spacing:-0.015em">Invoice Status Breakdown</h2>
             <div id="rep-breakdown"></div>
           </div>
         </div>
@@ -1993,7 +1981,7 @@
         <div class="grid-2">
           <div class="card">
             <div style="padding:16px 20px;border-bottom:1px solid var(--grey)">
-              <h2 style="font-size:15px;font-weight:700">GST Summary</h2>
+              <h2 style="font-size:15px;font-weight:600;letter-spacing:-0.015em">GST Summary</h2>
             </div>
             <div class="table-wrap">
               <table class="data-table">
@@ -2005,7 +1993,7 @@
 
           <div class="card">
             <div style="padding:16px 20px;border-bottom:1px solid var(--grey)">
-              <h2 style="font-size:15px;font-weight:700">Customer-wise Revenue</h2>
+              <h2 style="font-size:15px;font-weight:600;letter-spacing:-0.015em">Customer-wise Revenue</h2>
             </div>
             <div class="table-wrap">
               <table class="data-table">
@@ -2040,7 +2028,7 @@
             <form id="settings-form" class="card card-pad">
               <!-- Tab: Business Profile -->
               <div class="stab-pane" data-pane="business" style="display:flex;flex-direction:column;gap:14px">
-                <h2 style="font-size:16px;font-weight:700;margin-bottom:4px">Business Profile</h2>
+                <h2 style="font-size:16px;font-weight:600;letter-spacing:-0.015em;margin-bottom:4px">Business Profile</h2>
                 <div class="grid-2">
                   <div class="field"><label class="field-label">Company Name</label><input id="s-company" class="input" placeholder="e.g. Studio North" /></div>
                   <div class="field"><label class="field-label">Owner Name</label><input id="s-owner" class="input" placeholder="Your name" /></div>
@@ -2058,7 +2046,7 @@
 
               <!-- Tab: Brand Identity -->
               <div class="stab-pane" data-pane="brand" hidden style="display:flex;flex-direction:column;gap:16px">
-                <h2 style="font-size:16px;font-weight:700">Brand Identity</h2>
+                <h2 style="font-size:16px;font-weight:600;letter-spacing:-0.015em">Brand Identity</h2>
                 <div class="grid-2">
                   <div class="field">
                     <label class="field-label">Business Logo</label>
@@ -2113,7 +2101,7 @@
 
               <!-- Tab: Invoice Defaults -->
               <div class="stab-pane" data-pane="defaults" hidden style="display:flex;flex-direction:column;gap:14px">
-                <h2 style="font-size:16px;font-weight:700">Invoice Defaults</h2>
+                <h2 style="font-size:16px;font-weight:600;letter-spacing:-0.015em">Invoice Defaults</h2>
                 <div class="grid-3">
                   <div class="field">
                     <label class="field-label">Currency</label>
@@ -2132,7 +2120,7 @@
 
               <!-- Tab: Payment Settings -->
               <div class="stab-pane" data-pane="payment" hidden style="display:flex;flex-direction:column;gap:14px">
-                <h2 style="font-size:16px;font-weight:700">Payment Settings</h2>
+                <h2 style="font-size:16px;font-weight:600;letter-spacing:-0.015em">Payment Settings</h2>
                 <div class="grid-2">
                   <div class="field"><label class="field-label">Default UPI ID</label><input id="s-upi" class="input mono" placeholder="name@upi" /></div>
                   <div class="field"><label class="field-label">Default Payee Name</label><input id="s-payee" class="input" placeholder="Shown in UPI app" /></div>
@@ -2150,7 +2138,7 @@
 
               <!-- Tab: Tax Preferences -->
               <div class="stab-pane" data-pane="tax" hidden style="display:flex;flex-direction:column;gap:14px">
-                <h2 style="font-size:16px;font-weight:700">Tax Preferences</h2>
+                <h2 style="font-size:16px;font-weight:600;letter-spacing:-0.015em">Tax Preferences</h2>
                 <div class="grid-2">
                   <div class="field">
                     <label class="field-label">Default Tax Mode</label>
@@ -2172,19 +2160,19 @@
             <!-- SCREEN 12: Data Management, Backup & Offline -->
             <div id="stab-data" class="card card-pad" hidden style="display:flex;flex-direction:column;gap:20px">
               <div>
-                <h2 style="font-size:16px;font-weight:700">Data Management & Offline Backup</h2>
+                <h2 style="font-size:16px;font-weight:600;letter-spacing:-0.015em">Data Management & Offline Backup</h2>
                 <p class="page-subtitle">Your entire studio runs locally in this browser. Export periodic JSON backups to safeguard your records.</p>
               </div>
 
               <div class="grid-2">
                 <div class="card card-pad" style="box-shadow:none;display:flex;flex-direction:column;gap:10px">
-                  <h3 style="font-size:14.5px;font-weight:700">Export Full Backup (JSON)</h3>
+                  <h3 style="font-size:14.5px;font-weight:600;letter-spacing:-0.015em">Export Full Backup (JSON)</h3>
                   <p class="field-hint">Downloads all invoices, customers, products, payment records, and settings into one portable JSON file.</p>
                   <div style="margin-top:4px"><button type="button" class="btn btn-primary btn-sm" id="btn-backup-export">Download Backup JSON</button></div>
                 </div>
 
                 <div class="card card-pad" style="box-shadow:none;display:flex;flex-direction:column;gap:10px">
-                  <h3 style="font-size:14.5px;font-weight:700">Restore Backup (JSON)</h3>
+                  <h3 style="font-size:14.5px;font-weight:600;letter-spacing:-0.015em">Restore Backup (JSON)</h3>
                   <p class="field-hint">Validates and restores data from a previously exported MintBill JSON backup file.</p>
                   <div style="margin-top:4px">
                     <input type="file" id="backup-import-file" accept=".json,application/json" hidden />
@@ -2195,7 +2183,7 @@
 
               <div class="card card-pad" style="box-shadow:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
                 <div>
-                  <h3 style="font-size:14.5px;font-weight:700">Export Invoice Archive (CSV)</h3>
+                  <h3 style="font-size:14.5px;font-weight:600;letter-spacing:-0.015em">Export Invoice Archive (CSV)</h3>
                   <p class="field-hint">Spreadsheet-ready export of invoice numbers, dates, customers, GST amounts, totals, and balances.</p>
                 </div>
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-backup-csv">Download CSV</button>
@@ -2203,7 +2191,7 @@
 
               <div class="card card-pad" style="box-shadow:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-color:var(--dark-30)">
                 <div>
-                  <h3 style="font-size:14.5px;font-weight:700">Clear All Local Data</h3>
+                  <h3 style="font-size:14.5px;font-weight:600;letter-spacing:-0.015em">Clear All Local Data</h3>
                   <p class="field-hint">Permanently removes invoices, customers, products, payments, and saved settings from this browser.</p>
                 </div>
                 <button type="button" class="btn btn-dark btn-sm" id="btn-clear-all-data">Clear Local Data</button>
@@ -2223,19 +2211,19 @@
         </div>
         <div class="grid-2">
           <div class="card card-pad" style="display:flex;flex-direction:column;gap:8px">
-            <h2 style="font-size:15px;font-weight:700">Creating & Printing A4 PDFs</h2>
+            <h2 style="font-size:15px;font-weight:600;letter-spacing:-0.015em">Creating & Printing A4 PDFs</h2>
             <p class="field-hint" style="font-size:13px">Click "Create Invoice" from anywhere, fill details or insert saved customers and products, then click "Download PDF" in the studio toolbar. Choose "Save as PDF" and enable "Background graphics" in the print dialog for Corporate/Mint accents.</p>
           </div>
           <div class="card card-pad" style="display:flex;flex-direction:column;gap:8px">
-            <h2 style="font-size:15px;font-weight:700">Dynamic UPI QR Codes</h2>
+            <h2 style="font-size:15px;font-weight:600;letter-spacing:-0.015em">Dynamic UPI QR Codes</h2>
             <p class="field-hint" style="font-size:13px">Enter your UPI ID (name@upi) inside the Payment Studio section. The QR matrix encodes the exact remaining payable amount offline. Drag the QR card freely across the A4 preview or snap it to Bottom Left, Bottom Right, or Summary.</p>
           </div>
           <div class="card card-pad" style="display:flex;flex-direction:column;gap:8px">
-            <h2 style="font-size:15px;font-weight:700">Manual Payment Tracking</h2>
+            <h2 style="font-size:15px;font-weight:600;letter-spacing:-0.015em">Manual Payment Tracking</h2>
             <p class="field-hint" style="font-size:13px">Because MintBill operates offline with zero backend, UPI QR scans cannot be automatically verified. Use "Payment Records" → "Record Payment" to log full or partial payments manually.</p>
           </div>
           <div class="card card-pad" style="display:flex;flex-direction:column;gap:8px">
-            <h2 style="font-size:15px;font-weight:700">Backups & Privacy</h2>
+            <h2 style="font-size:15px;font-weight:600;letter-spacing:-0.015em">Backups & Privacy</h2>
             <p class="field-hint" style="font-size:13px">All data stays strictly inside your browser's localStorage. Visit Brand Settings → Data Management to export JSON backups regularly before clearing browser storage or switching devices.</p>
           </div>
         </div>
@@ -3586,7 +3574,7 @@ Minimum version required to store current data is: `+i+`.
             '<div style="display:flex;justify-content:space-between"><span class="text-muted">Subtotal</span><span class="mono">' + Utils.esc(Utils.money(t.subtotal, inv.currency)) + '</span></div>' +
             (t.discountAmount > 0 ? '<div style="display:flex;justify-content:space-between"><span class="text-muted">Discount</span><span class="mono">-' + Utils.esc(Utils.money(t.discountAmount, inv.currency)) + '</span></div>' : '') +
             (t.taxTotal > 0 ? '<div style="display:flex;justify-content:space-between"><span class="text-muted">Tax</span><span class="mono">' + Utils.esc(Utils.money(t.taxTotal, inv.currency)) + '</span></div>' : '') +
-            '<div style="display:flex;justify-content:space-between;border-top:1px solid var(--grey);padding-top:6px;font-weight:700"><span>Grand Total</span><span class="mono text-green">' + Utils.esc(Utils.money(t.grandTotal, inv.currency)) + '</span></div>' +
+            '<div style="display:flex;justify-content:space-between;border-top:1px solid var(--grey);padding-top:6px;font-weight:600;letter-spacing:-0.015em"><span>Grand Total</span><span class="mono text-green">' + Utils.esc(Utils.money(t.grandTotal, inv.currency)) + '</span></div>' +
             '<div style="display:flex;justify-content:space-between"><span class="text-muted">Balance Due</span><span class="mono fw-600">' + Utils.esc(Utils.money(t.balance, inv.currency)) + '</span></div>' +
           '</div></div>' +
           '<div><div class="field-label" style="margin-bottom:6px">Payment History</div><div class="card" style="box-shadow:none"><table class="data-table"><thead><tr><th>Date</th><th>Method</th><th>Ref</th><th class="right">Amount</th></tr></thead><tbody>' + paysHtml + '</tbody></table></div></div>',
@@ -4526,15 +4514,26 @@ Minimum version required to store current data is: `+i+`.
     }
   });
 
-  // Sidebar collapse & mobile drawer
+  // Sidebar drawer open/close (closes drawer cleanly without shifting inner elements)
   document.getElementById('btn-sidebar-collapse').addEventListener('click', () => {
-    document.getElementById('sidebar').classList.toggle('is-collapsed');
+    const sb = document.getElementById('sidebar');
+    const bd = document.getElementById('sidebar-backdrop');
+    if (window.innerWidth < 1024) {
+      sb.classList.remove('is-mobile-open');
+      bd.hidden = true;
+    } else {
+      sb.classList.add('is-closed');
+    }
   });
   document.getElementById('btn-mobile-menu').addEventListener('click', () => {
     const sb = document.getElementById('sidebar');
     const bd = document.getElementById('sidebar-backdrop');
-    const open = sb.classList.toggle('is-mobile-open');
-    bd.hidden = !open;
+    if (window.innerWidth < 1024) {
+      const open = sb.classList.toggle('is-mobile-open');
+      bd.hidden = !open;
+    } else {
+      sb.classList.toggle('is-closed');
+    }
   });
   document.getElementById('sidebar-backdrop').addEventListener('click', () => {
     document.getElementById('sidebar').classList.remove('is-mobile-open');
