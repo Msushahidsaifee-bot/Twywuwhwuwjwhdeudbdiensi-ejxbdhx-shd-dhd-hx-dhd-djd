@@ -1000,6 +1000,88 @@
         border-bottom: 1px solid var(--grey);
       }
       .studio-panel.is-collapsed { display: none; }
+      .studio-screen:not(.is-preview-only) .studio-stage { display: none; }
+      .studio-screen.is-preview-only .studio-panel { display: none; }
+    }
+
+    /* Floating bottom slideable Edit / Preview toggle */
+    .studio-panel { padding-bottom: 88px; }
+    .studio-stage { padding-bottom: 96px; }
+    .studio-fab {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom, 18px));
+      transform: translateX(-50%);
+      z-index: 48;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 4px;
+      border-radius: var(--r-full);
+      background: var(--white);
+      border: 1px solid var(--grey);
+      box-shadow: var(--shadow-lg);
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      min-width: 224px;
+      cursor: grab;
+      animation: mbFabIn 320ms var(--ease-spring) both;
+    }
+    .studio-fab:active { cursor: grabbing; }
+    @keyframes mbFabIn {
+      from { opacity: 0; transform: translate(-50%, 18px) scale(0.95); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .studio-fab-thumb {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      height: calc(100% - 8px);
+      border-radius: var(--r-full);
+      background: var(--green);
+      box-shadow: var(--shadow-xs);
+      pointer-events: none;
+      transition: transform 280ms var(--ease-spring);
+      z-index: 0;
+    }
+    .studio-fab.is-preview .studio-fab-thumb {
+      transform: translateX(100%);
+    }
+    .studio-fab.is-sliding .studio-fab-thumb {
+      transition: none;
+    }
+    .studio-fab-btn {
+      position: relative;
+      z-index: 1;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: var(--r-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--dark-70);
+      white-space: nowrap;
+      transition: color 200ms var(--ease-out);
+    }
+    .studio-fab-btn.is-active {
+      color: var(--white);
+      font-weight: 600;
+    }
+    .studio-fab-btn svg {
+      flex-shrink: 0;
+      transition: transform 200ms var(--ease-out);
+    }
+    .studio-fab-btn.is-active svg { transform: scale(1.04); }
+    @media (max-width: 420px) {
+      .studio-fab { min-width: 210px; bottom: max(14px, env(safe-area-inset-bottom, 14px)); }
+      .studio-fab-btn { height: 40px; padding: 0 16px; font-size: 13px; }
     }
 
     /* ================= A4 INVOICE SHEET & 4 TEMPLATES ================= */
@@ -1935,7 +2017,8 @@
       body.printing-invoice #screen-landing,
       body.printing-invoice #workspace-shell,
       body.printing-invoice .studio-toolbar,
-      body.printing-invoice .studio-panel { display: none !important; }
+      body.printing-invoice .studio-panel,
+      body.printing-invoice .studio-fab { display: none !important; }
       body.printing-invoice #screen-editor { display: block !important; width: 210mm !important; min-height: 297mm !important; }
       body.printing-invoice .studio-body { display: block !important; min-height: 297mm !important; }
       body.printing-invoice .studio-stage { display: block !important; padding: 0 !important; background: var(--white) !important; overflow: visible !important; }
@@ -2814,9 +2897,6 @@
     <header class="studio-toolbar no-print">
       <div class="studio-tb-left">
         <button type="button" class="btn btn-ghost btn-sm" id="ed-back-btn">← Back</button>
-        <button type="button" class="btn-icon bordered sm" id="ed-toggle-panel" title="Toggle configuration panel" aria-label="Toggle configuration panel">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
-        </button>
         <span class="studio-inv-badge" id="ed-tb-num">INV-001</span>
         <span class="save-status" id="ed-save-status">Saved locally</span>
       </div>
@@ -3064,6 +3144,18 @@
           </div>
         </div>
       </section>
+    </div>
+
+    <div id="ed-floating-toggle" class="studio-fab no-print" role="tablist" aria-label="Switch between Edit and Preview">
+      <div class="studio-fab-thumb" aria-hidden="true"></div>
+      <button type="button" class="studio-fab-btn is-active" id="ed-fab-edit" role="tab" aria-selected="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Edit</span>
+      </button>
+      <button type="button" class="studio-fab-btn" id="ed-fab-preview" role="tab" aria-selected="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Preview</span>
+      </button>
     </div>
   </div>
 
@@ -5245,10 +5337,87 @@ Minimum version required to store current data is: `+i+`.
 
   // Screen 4 & 5: Editor events
   document.getElementById('ed-back-btn').addEventListener('click', () => Router.go(state.prevWorkspaceRoute || 'dashboard'));
-  document.getElementById('ed-toggle-panel').addEventListener('click', () => {
-    document.getElementById('studio-panel').classList.toggle('is-collapsed');
-    setTimeout(() => Editor.updateScale(), 200);
-  });
+  (() => {
+    const fab = document.getElementById('ed-floating-toggle');
+    const thumb = fab.querySelector('.studio-fab-thumb');
+    const btnEdit = document.getElementById('ed-fab-edit');
+    const btnPreview = document.getElementById('ed-fab-preview');
+    const screen = document.getElementById('screen-editor');
+    const panel = document.getElementById('studio-panel');
+    let isPreview = false;
+
+    const setStudioMode = (preview) => {
+      isPreview = Boolean(preview);
+      fab.classList.toggle('is-preview', isPreview);
+      panel.classList.toggle('is-collapsed', isPreview);
+      screen.classList.toggle('is-preview-only', isPreview);
+      btnEdit.classList.toggle('is-active', !isPreview);
+      btnEdit.setAttribute('aria-selected', String(!isPreview));
+      btnPreview.classList.toggle('is-active', isPreview);
+      btnPreview.setAttribute('aria-selected', String(isPreview));
+      thumb.style.transform = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(() => Editor.updateScale());
+      setTimeout(() => Editor.updateScale(), 220);
+    };
+
+    let dragActive = false;
+    let dragged = false;
+    let startX = 0;
+    let startPct = 0;
+    let maxSlide = 1;
+    let downTarget = null;
+
+    fab.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragActive = true;
+      dragged = false;
+      startX = e.clientX;
+      startPct = isPreview ? 1 : 0;
+      maxSlide = Math.max(1, fab.clientWidth - 8 - thumb.offsetWidth);
+      downTarget = e.target.closest('#ed-fab-preview') ? true : e.target.closest('#ed-fab-edit') ? false : null;
+      fab.setPointerCapture(e.pointerId);
+    });
+
+    fab.addEventListener('pointermove', (e) => {
+      if (!dragActive) return;
+      const dx = e.clientX - startX;
+      if (!dragged && Math.abs(dx) < 6) return;
+      dragged = true;
+      fab.classList.add('is-sliding');
+      const pct = Math.min(1, Math.max(0, startPct + dx / maxSlide));
+      thumb.style.transform = 'translateX(' + (pct * 100) + '%)';
+      const overHalf = pct >= 0.5;
+      btnEdit.classList.toggle('is-active', !overHalf);
+      btnPreview.classList.toggle('is-active', overHalf);
+    });
+
+    const endDrag = (e) => {
+      if (!dragActive) return;
+      dragActive = false;
+      fab.classList.remove('is-sliding');
+      try { fab.releasePointerCapture(e.pointerId); } catch {}
+      if (dragged) {
+        const dx = e.clientX - startX;
+        const pct = Math.min(1, Math.max(0, startPct + dx / maxSlide));
+        setStudioMode(pct >= 0.5);
+      } else {
+        setStudioMode(downTarget !== null ? downTarget : !isPreview);
+      }
+      downTarget = null;
+    };
+
+    fab.addEventListener('pointerup', endDrag);
+    fab.addEventListener('pointercancel', endDrag);
+
+    // Keyboard accessibility
+    btnEdit.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setStudioMode(false); }
+    });
+    btnPreview.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setStudioMode(true); }
+    });
+  })();
   document.getElementById('ed-pdf-btn').addEventListener('click', () => Editor.print());
   document.getElementById('ed-record-pay-btn').addEventListener('click', () => Payments.openRecordModal(state.activeInvoiceId));
 
