@@ -58,9 +58,19 @@
       --topbar-h: 64px;
       --sidebar-w: 248px;
       --sidebar-collapsed-w: 72px;
+
+      /* Motion system */
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+      --dur-fast: 150ms;
+      --dur-med: 260ms;
+      --dur-slow: 420ms;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
       margin: 0;
@@ -77,14 +87,31 @@
       overflow-x: hidden;
       letter-spacing: -0.006em;
       text-rendering: optimizeLegibility;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     ::selection { background: var(--mint); color: var(--dark); }
+    ::-moz-selection { background: var(--mint); color: var(--dark); }
 
     h1, h2, h3, h4, p { margin: 0; }
     button, input, select, textarea { font-family: inherit; color: inherit; }
-    button { cursor: pointer; background: transparent; border: 0; }
+    button, a, [role="button"], label, summary {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button { background: transparent; border: 0; }
     a { color: inherit; text-decoration: none; }
+    input, textarea, select, [contenteditable="true"], [contenteditable="plaintext-only"], .a4-edit {
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
     [hidden] { display: none !important; }
 
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
@@ -101,6 +128,7 @@
     }
 
     /* ================= Focus Accessibility ================= */
+    :focus:not(:focus-visible) { outline: none; }
     button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
       outline: 2px solid var(--green);
       outline-offset: 2px;
@@ -446,7 +474,7 @@
     }
     @media (max-width: 480px) {
       .landing-top-actions .btn-primary span.label-long { display: none; }
-      .landing-top-actions .btn-primary { padding: 0 14px; }
+      .landing-top-actions .btn-primary { width: 38px; height: 38px; min-width: 38px; padding: 0; }
     }
 
     .landing-container {
@@ -956,10 +984,10 @@
       min-width: 0;
       background: var(--dark-04);
       display: flex;
-      justify-content: center;
       align-items: flex-start;
       padding: clamp(16px, 3vw, 40px);
       overflow: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     @media (max-width: 1023px) {
@@ -975,7 +1003,7 @@
     }
 
     /* ================= A4 INVOICE SHEET & 4 TEMPLATES ================= */
-    .a4-outer-box { position: relative; flex-shrink: 0; }
+    .a4-outer-box { position: relative; flex-shrink: 0; margin: 0 auto; }
     .a4-scale-frame { width: 794px; height: 1123px; transform-origin: top left; }
 
     .a4-sheet {
@@ -1339,6 +1367,554 @@
       max-width: 340px;
     }
 
+    /* ================= Mobile-First Responsive Hardening ================= */
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    /* Prevent CSS Grid & Flex children from blowing out viewport width */
+    .landing-screen,
+    .landing-container,
+    .landing-section,
+    .hero-section > *,
+    .workspace-shell,
+    .ws-main,
+    .ws-content,
+    .grid-2 > *,
+    .grid-3 > *,
+    .grid-4 > *,
+    .dash-split > *,
+    .settings-layout > *,
+    .product-grid > *,
+    .tpl-grid > *,
+    .card,
+    .table-wrap,
+    .chart-box {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .card { overflow: hidden; }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .table-wrap .data-table {
+      min-width: 560px;
+    }
+    /* Keep compact 2-3 column report tables neat without forced scroll */
+    .table-wrap .data-table.compact-table {
+      min-width: 0;
+    }
+    /* Keep 4-column modal tables readable with horizontal scroll on narrow phones */
+    .modal-body .table-wrap .data-table {
+      min-width: 400px;
+    }
+    .rep-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 13px;
+    }
+    .rep-breakdown-grid > div {
+      min-width: 0;
+      gap: 8px;
+    }
+
+    .activity-body,
+    .activity-title,
+    .activity-meta,
+    .empty-desc,
+    .field-hint,
+    .page-subtitle {
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .segmented {
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .segmented::-webkit-scrollbar { display: none; }
+    .seg-btn { flex-shrink: 0; }
+
+    .settings-nav {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .settings-nav::-webkit-scrollbar { display: none; }
+    .settings-tab { flex-shrink: 0; }
+
+    .dash-split .card-pad > div:first-child {
+      flex-wrap: wrap;
+      row-gap: 8px;
+    }
+
+    @media (max-width: 767px) {
+      /* Fluid card & section padding */
+      .card-pad { padding: 16px; }
+      .stat-card { padding: 16px; gap: 8px; }
+      .stat-value { font-size: clamp(18px, 5vw, 22px); white-space: normal; word-break: break-word; }
+
+      /* Landing top bar & hero */
+      .landing-topbar { height: auto; min-height: 60px; }
+      .landing-topbar-inner {
+        padding: 10px 16px;
+        gap: 10px;
+      }
+      .landing-top-actions { gap: 8px; }
+      .landing-top-actions .btn-primary {
+        height: 36px;
+        padding: 0 12px;
+        font-size: 12.5px;
+      }
+      .hero-section {
+        padding: 28px 0 32px;
+        gap: 28px;
+      }
+      .hero-title {
+        font-size: clamp(30px, 8.5vw, 42px);
+        line-height: 1.08;
+      }
+      .hero-copy {
+        margin-top: 14px;
+        font-size: 15px;
+      }
+      .hero-actions {
+        margin-top: 22px;
+        width: 100%;
+      }
+      .hero-actions .btn {
+        flex: 1 1 160px;
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: 13.5px;
+        white-space: normal;
+        text-align: center;
+      }
+      .hero-invoice-mock {
+        padding: 18px;
+        gap: 14px;
+        border-radius: var(--r-lg);
+      }
+      .mock-head { flex-wrap: wrap; gap: 10px; }
+      .mock-foot { flex-wrap: wrap; gap: 14px; align-items: center; }
+      .mock-total-val { font-size: clamp(18px, 5vw, 21px); }
+
+      /* Workspace top bar & page headers */
+      .ws-topbar {
+        height: auto;
+        min-height: 58px;
+        padding: 8px 14px;
+        gap: 10px;
+      }
+      .ws-topbar-left { gap: 8px; flex: 1; }
+      .ws-breadcrumb { font-size: 13.5px; }
+      .ws-topbar-right .btn {
+        height: 34px;
+        padding: 0 11px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .ws-content {
+        padding: 18px 14px 48px;
+      }
+      .page-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .page-head-actions {
+        width: 100%;
+        gap: 8px;
+      }
+      .page-head-actions .btn {
+        flex: 1 1 auto;
+        min-height: 40px;
+        height: auto;
+        padding: 9px 14px;
+        font-size: 13px;
+        white-space: normal;
+        text-align: center;
+      }
+
+      /* Toolbars, search boxes & fixed inline select widths */
+      .toolbar-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .search-box {
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+      }
+      .toolbar-group {
+        width: 100%;
+        gap: 8px;
+      }
+      .toolbar-row .select,
+      .toolbar-group .select,
+      .toolbar-group .input {
+        width: auto !important;
+        flex: 1 1 130px;
+        min-width: 0;
+      }
+
+      /* Table cells slightly tighter on mobile while keeping readable spacing */
+      .data-table th { padding: 10px 12px; }
+      .data-table td { padding: 12px; font-size: 13px; }
+
+      /* Charts */
+      .chart-box { height: 190px; }
+
+      /* Invoice Studio toolbar & panel on mobile */
+      .studio-toolbar {
+        height: auto;
+        min-height: 54px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .studio-tb-left {
+        flex: 1 1 auto;
+        gap: 6px;
+        flex-wrap: nowrap;
+        overflow: hidden;
+      }
+      .studio-tb-left .btn { flex-shrink: 0; }
+      .studio-inv-badge { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+      .studio-tb-right {
+        width: 100%;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      .studio-tb-right .btn {
+        flex: 1 1 0;
+        min-height: 38px;
+        height: auto;
+        padding: 8px 10px;
+        font-size: 12.5px;
+        white-space: normal;
+        text-align: center;
+      }
+      .acc-trigger { padding: 14px 16px; }
+      .acc-body { padding: 4px 16px 16px; }
+      .editor-item-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .editor-item-grid .input { padding: 0 7px; font-size: 12px; }
+      .studio-stage { padding: 14px 10px 28px; }
+
+      /* Settings & Backup */
+      .settings-layout { gap: 16px; }
+      .settings-nav { gap: 6px; }
+      .settings-tab { padding: 8px 12px; font-size: 12.5px; }
+      #settings-save-bar .btn { width: 100%; min-height: 42px; }
+      #stab-data .btn { width: 100%; min-height: 38px; }
+      .stab-pane .select { max-width: 100% !important; }
+
+      /* Modals & Toasts */
+      .modal-backdrop { padding: 12px; }
+      .modal { max-height: 92vh; border-radius: var(--r-lg); }
+      .modal-head { padding: 14px 16px; }
+      .modal-body { padding: 16px; }
+      .modal-foot {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+      }
+      .modal-foot .btn {
+        flex: 1 1 auto;
+        min-height: 38px;
+        white-space: normal;
+        text-align: center;
+      }
+      .toast-host {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+      }
+      .toast {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { flex: 0 0 auto; width: 100%; }
+      .page-head-actions { flex-direction: column; align-items: stretch; }
+      .page-head-actions .btn { width: 100%; }
+      .landing-top-actions .btn-primary { width: 38px; height: 38px; min-width: 38px; padding: 0; }
+      .editor-item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .editor-item-grid > .field:last-child { grid-column: 1 / -1; }
+      .rep-breakdown-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ================= Premium Motion System ================= */
+    @keyframes mbFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes mbFadeSoft {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes mbScaleIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.975); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes mbScaleOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(8px) scale(0.98); }
+    }
+    @keyframes mbBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes mbBackdropOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    @keyframes mbToastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes mbToastOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(8px) scale(0.96); }
+    }
+    @keyframes mbBarRise {
+      from { transform: scaleY(0); opacity: 0.3; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes mbSheetIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Smooth button, icon & interactive press physics */
+    .btn {
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  border-color var(--dur-fast) var(--ease-out),
+                  color var(--dur-fast) var(--ease-out),
+                  transform 180ms var(--ease-spring),
+                  box-shadow var(--dur-fast) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.975) translateY(0.5px); }
+    .btn svg { transition: transform 180ms var(--ease-out); }
+    .btn:hover:not(:disabled) svg { transform: translateY(-0.5px); }
+    .btn-icon {
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  border-color var(--dur-fast) var(--ease-out),
+                  color var(--dur-fast) var(--ease-out),
+                  transform 180ms var(--ease-spring);
+    }
+    .btn-icon:active:not(:disabled) { transform: scale(0.92); }
+    .input, .select, .textarea {
+      transition: border-color var(--dur-fast) var(--ease-out),
+                  box-shadow var(--dur-fast) var(--ease-out),
+                  background-color var(--dur-fast) var(--ease-out);
+    }
+    .side-item {
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  color var(--dur-fast) var(--ease-out),
+                  transform 160ms var(--ease-out);
+    }
+    .side-item svg { transition: transform 180ms var(--ease-out), color var(--dur-fast) var(--ease-out); }
+    .side-item:hover svg { transform: translateX(1.5px); }
+    .side-item:active { transform: scale(0.985); }
+    .seg-btn {
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  color var(--dur-fast) var(--ease-out),
+                  box-shadow var(--dur-fast) var(--ease-out),
+                  transform 140ms var(--ease-out);
+    }
+    .seg-btn:active { transform: scale(0.96); }
+    .settings-tab {
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  color var(--dur-fast) var(--ease-out),
+                  transform 140ms var(--ease-out);
+    }
+    .settings-tab:active { transform: scale(0.98); }
+
+    /* Elevated card & row micro-interactions */
+    .card-hover,
+    .tpl-card,
+    .product-card,
+    .stat-card {
+      transition: border-color 220ms var(--ease-out),
+                  box-shadow 220ms var(--ease-out),
+                  transform 240ms var(--ease-out);
+    }
+    .card-hover:hover,
+    .tpl-card:hover,
+    .product-card:hover {
+      border-color: var(--mint);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .stat-card:hover {
+      border-color: var(--mint);
+      box-shadow: var(--shadow-sm);
+    }
+    .feature-icon {
+      transition: transform 240ms var(--ease-spring), background-color 200ms var(--ease-out);
+    }
+    .feature-card:hover .feature-icon {
+      transform: translateY(-2px) scale(1.05);
+      background: var(--mint-60);
+    }
+    .data-table tbody tr {
+      transition: background-color var(--dur-fast) var(--ease-out);
+    }
+    .tpl-mini-paper {
+      transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+    }
+    .tpl-card:hover .tpl-mini-paper {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: var(--shadow-md);
+    }
+    .hero-invoice-mock {
+      transition: transform 360ms var(--ease-out), box-shadow 360ms var(--ease-out);
+    }
+    .hero-invoice-mock:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Sidebar drawer & backdrop transitions */
+    .sidebar {
+      transition: width 280ms var(--ease-out),
+                  transform 280ms var(--ease-out),
+                  opacity 220ms var(--ease-out),
+                  border-color 200ms var(--ease-out);
+    }
+    .sidebar-backdrop:not([hidden]) {
+      animation: mbBackdropIn 220ms var(--ease-out) both;
+    }
+
+    /* Hero staggered entrance */
+    .hero-title { animation: mbFadeUp 520ms var(--ease-out) 40ms both; }
+    .hero-copy { animation: mbFadeUp 520ms var(--ease-out) 120ms both; }
+    .hero-actions { animation: mbFadeUp 520ms var(--ease-out) 200ms both; }
+    .hero-preview-wrap { animation: mbScaleIn 620ms var(--ease-out) 160ms both; }
+
+    /* Scroll reveal for landing sections */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-on-scroll .grid-3 > *,
+    .reveal-on-scroll .grid-4 > * {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 440ms var(--ease-out), transform 440ms var(--ease-out),
+                  border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+    }
+    .reveal-on-scroll.is-visible .grid-3 > *,
+    .reveal-on-scroll.is-visible .grid-4 > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-on-scroll.is-visible .grid-3 > *:nth-child(2),
+    .reveal-on-scroll.is-visible .grid-4 > *:nth-child(2) { transition-delay: 65ms; }
+    .reveal-on-scroll.is-visible .grid-3 > *:nth-child(3),
+    .reveal-on-scroll.is-visible .grid-4 > *:nth-child(3) { transition-delay: 130ms; }
+    .reveal-on-scroll.is-visible .grid-4 > *:nth-child(4) { transition-delay: 195ms; }
+
+    /* Smooth screen & tab transitions */
+    .route-enter {
+      animation: mbFadeSoft 280ms var(--ease-out) both;
+    }
+    .stab-pane:not([hidden]),
+    #stab-data:not([hidden]) {
+      animation: mbFadeSoft 220ms var(--ease-out) both;
+    }
+
+    /* Smooth studio accordion & A4 sheet entrance */
+    .acc-chev {
+      transition: transform 240ms var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+    .studio-accordion.is-open .acc-body {
+      animation: mbFadeSoft 240ms var(--ease-out) both;
+    }
+    .editor-item-card {
+      transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+    }
+    .editor-item-card:focus-within {
+      border-color: var(--mint);
+      box-shadow: var(--shadow-xs);
+    }
+    .a4-sheet {
+      transition: box-shadow 240ms var(--ease-out);
+    }
+    .studio-screen.route-enter .a4-sheet {
+      animation: mbSheetIn 380ms var(--ease-out) 60ms both;
+    }
+    .a4-qr-card.is-dragging {
+      box-shadow: var(--shadow-lg);
+      transition: box-shadow 140ms var(--ease-out);
+    }
+
+    /* Smooth modals & toasts */
+    .modal-backdrop:not([hidden]) {
+      animation: mbBackdropIn 200ms var(--ease-out) both;
+    }
+    .modal-backdrop:not([hidden]) .modal {
+      animation: mbScaleIn 260ms var(--ease-out) both;
+    }
+    .modal-backdrop.is-closing {
+      animation: mbBackdropOut 170ms var(--ease-out) both;
+      pointer-events: none;
+    }
+    .modal-backdrop.is-closing .modal {
+      animation: mbScaleOut 170ms var(--ease-out) both;
+    }
+    .toast {
+      animation: mbToastIn 260ms var(--ease-spring) both;
+    }
+    .toast.is-leaving {
+      animation: mbToastOut 200ms var(--ease-out) both;
+    }
+
+    /* Chart bars & status breakdown bar */
+    .chart-bar-rect {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: mbBarRise 520ms var(--ease-out) both;
+      transition: opacity 150ms var(--ease-out);
+    }
+    .chart-grp:hover .chart-bar-rect {
+      opacity: 0.86;
+    }
+    .stack-bar > div {
+      transition: width 520ms var(--ease-out);
+    }
+
+    /* Accessibility: respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal-on-scroll,
+      .reveal-on-scroll .grid-3 > *,
+      .reveal-on-scroll .grid-4 > * {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
     /* ================= Borderless A4 Print Rules ================= */
     @page { size: A4 portrait; margin: 0; }
 
@@ -1414,7 +1990,7 @@
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
             </svg>
           </button>
-          <button type="button" class="btn btn-primary" data-action="create-invoice">
+          <button type="button" class="btn btn-primary" data-action="create-invoice" aria-label="Create New Invoice" title="Create New Invoice">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
             <span class="label-long">Create New Invoice</span>
           </button>
@@ -1477,7 +2053,7 @@
       </section>
 
       <!-- Three Feature Cards -->
-      <section class="landing-section">
+      <section class="landing-section reveal-on-scroll">
         <div class="grid-3">
           <article class="feature-card card-hover">
             <div class="feature-icon">
@@ -1506,7 +2082,7 @@
       </section>
 
       <!-- Live Statistics Section -->
-      <section class="landing-section">
+      <section class="landing-section reveal-on-scroll">
         <div class="section-head-row">
           <h2 class="section-heading">Snapshot</h2>
           <button type="button" class="btn btn-ghost btn-sm" data-route="reports">View reports →</button>
@@ -1515,7 +2091,7 @@
       </section>
 
       <!-- Recent Invoices Preview -->
-      <section class="landing-section">
+      <section class="landing-section reveal-on-scroll">
         <div class="section-head-row">
           <h2 class="section-heading">Recent Invoices</h2>
           <button type="button" class="btn btn-secondary btn-sm" data-route="invoices">All Invoices</button>
@@ -1984,7 +2560,7 @@
               <h2 style="font-size:15px;font-weight:600;letter-spacing:-0.015em">GST Summary</h2>
             </div>
             <div class="table-wrap">
-              <table class="data-table">
+              <table class="data-table compact-table">
                 <thead><tr><th>Tax Component</th><th class="right">Amount</th></tr></thead>
                 <tbody id="rep-gst-tbody"></tbody>
               </table>
@@ -1996,7 +2572,7 @@
               <h2 style="font-size:15px;font-weight:600;letter-spacing:-0.015em">Customer-wise Revenue</h2>
             </div>
             <div class="table-wrap">
-              <table class="data-table">
+              <table class="data-table compact-table">
                 <thead><tr><th>Customer</th><th class="right">Billed</th><th class="right">Balance</th></tr></thead>
                 <tbody id="rep-cust-tbody"></tbody>
               </table>
@@ -3104,6 +3680,7 @@ Minimum version required to store current data is: `+i+`.
 
   // ================= UI HELPERS (MODALS & TOASTS) =================
   const UI = {
+    _modalToken: 0,
     toast(msg) {
       const host = document.getElementById('toast-host');
       const el = document.createElement('div');
@@ -3113,14 +3690,15 @@ Minimum version required to store current data is: `+i+`.
         '<span>' + Utils.esc(msg) + '</span>';
       host.appendChild(el);
       setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 180ms ease';
-        setTimeout(() => el.remove(), 200);
+        el.classList.add('is-leaving');
+        setTimeout(() => el.remove(), 220);
       }, 2600);
     },
     openModal({ title, bodyHtml, footHtml, size }) {
+      this._modalToken++;
       const root = document.getElementById('modal-root');
       const card = document.getElementById('modal-card');
+      root.classList.remove('is-closing');
       card.className = 'modal' + (size ? ' ' + size : '');
       document.getElementById('modal-title').textContent = title;
       document.getElementById('modal-body').innerHTML = bodyHtml;
@@ -3128,9 +3706,17 @@ Minimum version required to store current data is: `+i+`.
       root.hidden = false;
     },
     closeModal() {
-      document.getElementById('modal-root').hidden = true;
-      document.getElementById('modal-body').innerHTML = '';
-      document.getElementById('modal-foot').innerHTML = '';
+      const root = document.getElementById('modal-root');
+      if (root.hidden) return;
+      const token = ++this._modalToken;
+      root.classList.add('is-closing');
+      setTimeout(() => {
+        if (this._modalToken !== token) return;
+        root.classList.remove('is-closing');
+        root.hidden = true;
+        document.getElementById('modal-body').innerHTML = '';
+        document.getElementById('modal-foot').innerHTML = '';
+      }, 170);
     },
     confirm(title, message, confirmLabel, onConfirm) {
       this.openModal({
@@ -3184,8 +3770,8 @@ Minimum version required to store current data is: `+i+`.
       const yB = padT + plotH - hB;
       const yP = padT + plotH - hP;
       svg += '<g class="chart-grp" data-idx="' + idx + '" style="cursor:pointer">';
-      svg += '<rect x="' + (cx - barW - 2) + '" y="' + yB + '" width="' + barW + '" height="' + Math.max(2, hB) + '" rx="3" fill="#CDEBDD" />';
-      svg += '<rect x="' + (cx + 2) + '" y="' + yP + '" width="' + barW + '" height="' + Math.max(2, hP) + '" rx="3" fill="#14A44A" />';
+      svg += '<rect class="chart-bar-rect" style="animation-delay:' + (idx * 55) + 'ms" x="' + (cx - barW - 2) + '" y="' + yB + '" width="' + barW + '" height="' + Math.max(2, hB) + '" rx="3" fill="#CDEBDD" />';
+      svg += '<rect class="chart-bar-rect" style="animation-delay:' + (idx * 55 + 45) + 'ms" x="' + (cx + 2) + '" y="' + yP + '" width="' + barW + '" height="' + Math.max(2, hP) + '" rx="3" fill="#14A44A" />';
       svg += '<text x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10.5" fill="rgba(34,34,34,0.65)" font-family="Plus Jakarta Sans, sans-serif">' + Utils.esc(pt.label) + '</text>';
       svg += '</g>';
     });
@@ -3236,6 +3822,47 @@ Minimum version required to store current data is: `+i+`.
     return out;
   }
 
+  const replayAnim = (el) => {
+    if (!el) return;
+    el.classList.remove('route-enter');
+    void el.offsetWidth;
+    el.classList.add('route-enter');
+    const clear = () => el.classList.remove('route-enter');
+    el.addEventListener('animationend', clear, { once: true });
+    setTimeout(clear, 460);
+  };
+
+  let landingObserver = null;
+  function initLandingReveals() {
+    const sections = document.querySelectorAll('#screen-landing .reveal-on-scroll');
+    if (!sections.length) return;
+    if (typeof IntersectionObserver !== 'function') {
+      sections.forEach((s) => s.classList.add('is-visible'));
+      return;
+    }
+    if (landingObserver) landingObserver.disconnect();
+    landingObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          landingObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+    sections.forEach((s) => {
+      s.classList.remove('is-visible');
+      landingObserver.observe(s);
+    });
+    // Guarantee above-the-fold sections appear right away even on tall viewports
+    requestAnimationFrame(() => {
+      const vh = window.innerHeight || 800;
+      sections.forEach((s) => {
+        const rect = s.getBoundingClientRect();
+        if (rect.top < vh * 0.96) s.classList.add('is-visible');
+      });
+    });
+  }
+
   // ================= ROUTER =================
   const Router = {
     go(route) {
@@ -3262,8 +3889,11 @@ Minimum version required to store current data is: `+i+`.
 
       if (route === 'landing') {
         Landing.render();
+        replayAnim(landing);
+        initLandingReveals();
       } else if (route === 'editor') {
         Editor.open();
+        replayAnim(editor);
       } else {
         document.getElementById('ws-breadcrumb').textContent = ROUTE_TITLES[route] || 'Overview';
         document.querySelectorAll('#sidebar .side-item[data-route]').forEach((b) => {
@@ -3273,6 +3903,7 @@ Minimum version required to store current data is: `+i+`.
           const el = document.getElementById('view-' + k);
           if (el) el.hidden = k !== route;
         });
+        replayAnim(document.getElementById('view-' + route));
         if (route === 'dashboard') Dashboard.render();
         else if (route === 'invoices') Invoices.render();
         else if (route === 'customers') Customers.render();
@@ -3569,15 +4200,15 @@ Minimum version required to store current data is: `+i+`.
             '<div><div class="field-label">Customer</div><div class="fw-700" style="margin-top:2px">' + Utils.esc(inv.clientName || '—') + '</div><div class="text-muted" style="font-size:12.5px;white-space:pre-line">' + Utils.esc(inv.clientAddress || '') + '</div></div>' +
             '<div style="text-align:right">' + Calc.statusPill(st) + '<div class="mono text-muted" style="font-size:12px;margin-top:6px">Issued ' + Utils.esc(Utils.fmtDate(inv.issueDate)) + ' · Due ' + Utils.esc(Utils.fmtDate(inv.dueDate)) + '</div></div>' +
           '</div>' +
-          '<div class="card" style="box-shadow:none"><table class="data-table"><thead><tr><th>Item</th><th class="right">Qty</th><th class="right">Rate</th><th class="right">Amount</th></tr></thead><tbody>' + itemsHtml + '</tbody></table></div>' +
-          '<div style="display:flex;justify-content:flex-end"><div style="width:240px;font-size:13px;display:flex;flex-direction:column;gap:6px">' +
+          '<div class="card" style="box-shadow:none"><div class="table-wrap"><table class="data-table"><thead><tr><th>Item</th><th class="right">Qty</th><th class="right">Rate</th><th class="right">Amount</th></tr></thead><tbody>' + itemsHtml + '</tbody></table></div></div>' +
+          '<div style="display:flex;justify-content:flex-end"><div style="width:100%;max-width:260px;font-size:13px;display:flex;flex-direction:column;gap:6px">' +
             '<div style="display:flex;justify-content:space-between"><span class="text-muted">Subtotal</span><span class="mono">' + Utils.esc(Utils.money(t.subtotal, inv.currency)) + '</span></div>' +
             (t.discountAmount > 0 ? '<div style="display:flex;justify-content:space-between"><span class="text-muted">Discount</span><span class="mono">-' + Utils.esc(Utils.money(t.discountAmount, inv.currency)) + '</span></div>' : '') +
             (t.taxTotal > 0 ? '<div style="display:flex;justify-content:space-between"><span class="text-muted">Tax</span><span class="mono">' + Utils.esc(Utils.money(t.taxTotal, inv.currency)) + '</span></div>' : '') +
             '<div style="display:flex;justify-content:space-between;border-top:1px solid var(--grey);padding-top:6px;font-weight:600;letter-spacing:-0.015em"><span>Grand Total</span><span class="mono text-green">' + Utils.esc(Utils.money(t.grandTotal, inv.currency)) + '</span></div>' +
             '<div style="display:flex;justify-content:space-between"><span class="text-muted">Balance Due</span><span class="mono fw-600">' + Utils.esc(Utils.money(t.balance, inv.currency)) + '</span></div>' +
           '</div></div>' +
-          '<div><div class="field-label" style="margin-bottom:6px">Payment History</div><div class="card" style="box-shadow:none"><table class="data-table"><thead><tr><th>Date</th><th>Method</th><th>Ref</th><th class="right">Amount</th></tr></thead><tbody>' + paysHtml + '</tbody></table></div></div>',
+          '<div><div class="field-label" style="margin-bottom:6px">Payment History</div><div class="card" style="box-shadow:none"><div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Method</th><th>Ref</th><th class="right">Amount</th></tr></thead><tbody>' + paysHtml + '</tbody></table></div></div></div>',
         footHtml:
           '<button type="button" class="btn btn-secondary btn-sm" id="md-pay">Record Payment</button>' +
           '<button type="button" class="btn btn-secondary btn-sm" id="md-edit">Edit</button>' +
@@ -3902,7 +4533,9 @@ Minimum version required to store current data is: `+i+`.
       const outer = document.getElementById('a4-outer-box');
       const frame = document.getElementById('a4-scale-frame');
       if (!stage.clientWidth) return;
-      const avail = Math.max(240, stage.clientWidth - 48);
+      const cs = window.getComputedStyle(stage);
+      const padX = (parseFloat(cs.paddingLeft) || 12) + (parseFloat(cs.paddingRight) || 12);
+      const avail = Math.max(220, stage.clientWidth - padX - 4);
       const next = state.zoomMode === 'fit'
         ? Math.min(1.05, Math.max(0.32, avail / A4_W))
         : Number(state.zoomMode);
@@ -4048,7 +4681,7 @@ Minimum version required to store current data is: `+i+`.
             (c.billingAddress ? '<div><strong>Billing:</strong> ' + Utils.esc(c.billingAddress.replace(/\n/g, ', ')) + '</div>' : '') +
             (c.gstin ? '<div><strong>GSTIN:</strong> <span class="mono">' + Utils.esc(c.gstin) + '</span></div>' : '') +
           '</div>' +
-          '<div class="card" style="box-shadow:none"><table class="data-table"><thead><tr><th>Invoice</th><th>Date</th><th class="right">Amount</th><th class="center">Status</th></tr></thead><tbody>' + rows + '</tbody></table></div>',
+          '<div class="card" style="box-shadow:none"><div class="table-wrap"><table class="data-table"><thead><tr><th>Invoice</th><th>Date</th><th class="right">Amount</th><th class="center">Status</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>',
         footHtml:
           '<button type="button" class="btn btn-secondary btn-sm" id="cp-edit">Edit Customer</button>' +
           '<button type="button" class="btn btn-primary btn-sm" id="cp-inv">New Invoice for Customer</button>',
@@ -4375,7 +5008,7 @@ Minimum version required to store current data is: `+i+`.
           '<div class="stack-seg-partial" style="width:' + ((st.partialCount / total) * 100) + '%"></div>' +
           '<div class="stack-seg-overdue" style="width:' + ((st.overdueCount / total) * 100) + '%"></div>' +
         '</div>' +
-        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px">' +
+        '<div class="rep-breakdown-grid">' +
           '<div style="display:flex;justify-content:space-between;padding:8px 10px;border:1px solid var(--grey);border-radius:var(--r-md)"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:#14A44A"></span>Paid</span><strong class="mono">' + st.paidCount + '</strong></div>' +
           '<div style="display:flex;justify-content:space-between;padding:8px 10px;border:1px solid var(--grey);border-radius:var(--r-md)"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:#CDEBDD"></span>Partial</span><strong class="mono">' + st.partialCount + '</strong></div>' +
           '<div style="display:flex;justify-content:space-between;padding:8px 10px;border:1px solid var(--grey);border-radius:var(--r-md)"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:#222222"></span>Overdue</span><strong class="mono">' + st.overdueCount + '</strong></div>' +
@@ -4828,6 +5461,12 @@ Minimum version required to store current data is: `+i+`.
     new ResizeObserver(() => Editor.updateScale()).observe(document.getElementById('studio-stage'));
   }
   window.addEventListener('resize', () => Editor.updateScale());
+
+  // Prevent native long-press copy/cut/delete callout on buttons and non-editable UI controls
+  document.addEventListener('contextmenu', (e) => {
+    const editable = e.target.closest('input, textarea, select, [contenteditable="true"], [contenteditable="plaintext-only"], .a4-edit');
+    if (!editable) e.preventDefault();
+  });
 
   // Customers events
   document.getElementById('btn-add-customer').addEventListener('click', () => Customers.openForm());
