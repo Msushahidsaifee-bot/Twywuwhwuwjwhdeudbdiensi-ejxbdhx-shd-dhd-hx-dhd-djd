@@ -1,6 +1,6 @@
 {
   "name": "MintBill",
-  "description": "Minimalist offline-capable invoice and dynamic UPI QR generator with live A4 editing and local browser storage.",
+  "description": "Minimalist invoice and dynamic UPI QR generator website with live A4 editing and local browser storage.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
