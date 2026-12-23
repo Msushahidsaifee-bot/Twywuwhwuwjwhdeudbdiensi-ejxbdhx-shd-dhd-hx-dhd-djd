@@ -1231,11 +1231,22 @@
       box-shadow: inset 0 0 0 1px var(--dark);
     }
     .ed-color-role-dot {
+      position: relative;
+      overflow: hidden;
       width: 13px;
       height: 13px;
       border-radius: 50%;
       flex-shrink: 0;
       border: 1px solid rgba(0, 0, 0, 0.18);
+      background-image: repeating-conic-gradient(#d4d4d8 0% 25%, #ffffff 0% 50%);
+      background-size: 8px 8px;
+    }
+    .ed-color-role-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--role-dot-color, transparent);
     }
     .ed-color-role-name {
       overflow: hidden;
@@ -1278,7 +1289,7 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .ed-color-field-lbl {
       display: flex;
@@ -1289,7 +1300,8 @@
       color: var(--dark-60);
       margin-bottom: 4px;
     }
-    .ed-color-light-slider {
+    .ed-color-light-slider,
+    .ed-color-alpha-slider {
       width: 100%;
       height: 12px;
       -webkit-appearance: none;
@@ -1299,7 +1311,8 @@
       border: 1px solid rgba(0, 0, 0, 0.14);
       cursor: pointer;
     }
-    .ed-color-light-slider::-webkit-slider-thumb {
+    .ed-color-light-slider::-webkit-slider-thumb,
+    .ed-color-alpha-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 16px;
@@ -1310,17 +1323,36 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
       cursor: pointer;
     }
+    .ed-color-alpha-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--dark-55);
+      margin-top: 2px;
+    }
     .ed-color-hex-row {
       display: flex;
       align-items: center;
       gap: 7px;
     }
     .ed-color-preview-chip {
+      position: relative;
+      overflow: hidden;
       width: 30px;
       height: 30px;
       border-radius: 8px;
       border: 1px solid rgba(0, 0, 0, 0.16);
       flex-shrink: 0;
+      background-image: repeating-conic-gradient(#d4d4d8 0% 25%, #ffffff 0% 50%);
+      background-size: 10px 10px;
+    }
+    .ed-color-preview-chip::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--chip-color, transparent);
     }
     .ed-color-hex-input {
       flex: 1;
@@ -1362,20 +1394,27 @@
     .a4-sheet {
       --tpl-primary: #14A44A;
       --tpl-primary-rgb: 20, 164, 74;
+      --tpl-primary-a: 1;
       --tpl-secondary: #14A44A;
       --tpl-secondary-rgb: 20, 164, 74;
+      --tpl-secondary-a: 1;
       --tpl-tertiary: #CDEBDD;
       --tpl-tertiary-rgb: 205, 235, 221;
+      --tpl-tertiary-a: 1;
       --tpl-accent: var(--tpl-primary);
       --tpl-tint: var(--mint-22);
       --tpl-tint-rgb: 205, 235, 221;
+      --tpl-tint-a: 1;
       --tpl-border: var(--mint);
       --tpl-border-rgb: 205, 235, 221;
+      --tpl-border-a: 1;
       --tpl-ink: #222222;
       --tpl-ink-rgb: 34, 34, 34;
-      --tpl-muted: rgba(var(--tpl-ink-rgb), 0.62);
+      --tpl-ink-a: 1;
+      --tpl-muted: rgba(var(--tpl-ink-rgb), calc(var(--tpl-ink-a, 1) * 0.62));
       --tpl-paper: #FFFFFF;
       --tpl-paper-rgb: 255, 255, 255;
+      --tpl-paper-a: 1;
       position: relative;
       width: 794px;
       min-height: 1123px;
@@ -1713,7 +1752,7 @@
       width: 190px;
       height: 190px;
       border-radius: 50%;
-      background: rgba(var(--tpl-paper-rgb), 0.45);
+      background: rgba(var(--tpl-paper-rgb), calc(var(--tpl-paper-a, 1) * 0.45));
       pointer-events: none;
     }
     .a4-sheet.tpl-executive .a4-biz-col,
@@ -1738,9 +1777,9 @@
     .a4-sheet.tpl-executive .a4-due-val { color: var(--tpl-tertiary); font-size: 20px; }
     .a4-sheet.tpl-executive .a4-table thead tr { border-top: 1.5px solid var(--tpl-secondary); border-bottom: 1.5px solid var(--tpl-secondary); background: var(--tpl-tint); }
     .a4-sheet.tpl-executive .a4-table th { color: var(--tpl-ink); padding: 10px 10px; }
-    .a4-sheet.tpl-executive .a4-table tbody tr:nth-child(even) { background: rgba(var(--tpl-tint-rgb), 0.55); }
+    .a4-sheet.tpl-executive .a4-table tbody tr:nth-child(even) { background: rgba(var(--tpl-tint-rgb), calc(var(--tpl-tint-a, 1) * 0.55)); }
     .a4-sheet.tpl-executive .a4-totals-box {
-      background: rgba(var(--tpl-tint-rgb), 0.55);
+      background: rgba(var(--tpl-tint-rgb), calc(var(--tpl-tint-a, 1) * 0.55));
       border: 1px solid var(--tpl-border);
       border-radius: var(--r-md);
       padding: 16px 18px;
@@ -1955,7 +1994,7 @@
     .a4-sheet.tpl-fintech .a4-party-lbl,
     .a4-sheet.tpl-fintech .a4-block-lbl { color: var(--tpl-primary); }
     .a4-sheet.tpl-fintech .a4-due-box {
-      background: rgba(var(--tpl-secondary-rgb), 0.1);
+      background: rgba(var(--tpl-secondary-rgb), calc(var(--tpl-secondary-a, 1) * 0.1));
       border: 1.5px solid var(--tpl-secondary);
       border-radius: var(--r-md);
     }
@@ -2013,8 +2052,8 @@
       font-family: "Bricolage Grotesque", sans-serif;
       background-color: var(--tpl-paper);
       background-image:
-        radial-gradient(rgba(var(--tpl-primary-rgb), 0.14) 1px, transparent 1px),
-        linear-gradient(180deg, rgba(var(--tpl-tint-rgb), 0.45) 0%, rgba(var(--tpl-paper-rgb), 0) 240px);
+        radial-gradient(rgba(var(--tpl-primary-rgb), calc(var(--tpl-primary-a, 1) * 0.14)) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(var(--tpl-tint-rgb), calc(var(--tpl-tint-a, 1) * 0.45)) 0%, rgba(var(--tpl-paper-rgb), 0) 240px);
       background-size: 20px 20px, 100% 100%;
       padding: 46px 52px;
     }
@@ -2066,8 +2105,8 @@
       background-image:
         repeating-linear-gradient(
           -45deg,
-          rgba(var(--tpl-border-rgb), 0.28) 0px,
-          rgba(var(--tpl-border-rgb), 0.28) 10px,
+          rgba(var(--tpl-border-rgb), calc(var(--tpl-border-a, 1) * 0.28)) 0px,
+          rgba(var(--tpl-border-rgb), calc(var(--tpl-border-a, 1) * 0.28)) 10px,
           transparent 10px,
           transparent 24px
         );
@@ -2130,8 +2169,8 @@
           90deg,
           transparent 0px,
           transparent 38px,
-          rgba(var(--tpl-secondary-rgb), 0.1) 38px,
-          rgba(var(--tpl-secondary-rgb), 0.1) 39px
+          rgba(var(--tpl-secondary-rgb), calc(var(--tpl-secondary-a, 1) * 0.1)) 38px,
+          rgba(var(--tpl-secondary-rgb), calc(var(--tpl-secondary-a, 1) * 0.1)) 39px
         );
       padding: 58px 62px;
       position: relative;
@@ -2168,10 +2207,10 @@
     .a4-sheet.tpl-fashion26 .a4-block-lbl { color: var(--tpl-primary); font-family: var(--font-sans); }
     .a4-sheet.tpl-fashion26 .a4-due-box { background: var(--tpl-tint); border: 1px solid var(--tpl-secondary); border-radius: 0; }
     .a4-sheet.tpl-fashion26 .a4-due-val { color: var(--tpl-primary); letter-spacing: 0.02em; }
-    .a4-sheet.tpl-fashion26 .a4-table thead tr { border-top: 1px solid var(--tpl-ink); border-bottom: 1px solid var(--tpl-ink); background: rgba(var(--tpl-tertiary-rgb), 0.5); }
+    .a4-sheet.tpl-fashion26 .a4-table thead tr { border-top: 1px solid var(--tpl-ink); border-bottom: 1px solid var(--tpl-ink); background: rgba(var(--tpl-tertiary-rgb), calc(var(--tpl-tertiary-a, 1) * 0.5)); }
     .a4-sheet.tpl-fashion26 .a4-table th { letter-spacing: 0.14em; font-size: 9px; color: var(--tpl-ink); font-family: var(--font-sans); }
     .a4-sheet.tpl-fashion26 .a4-table td { font-size: 13px; }
-    .a4-sheet.tpl-fashion26 .a4-table tbody tr { border-bottom: 1px solid rgba(var(--tpl-primary-rgb), 0.22); }
+    .a4-sheet.tpl-fashion26 .a4-table tbody tr { border-bottom: 1px solid rgba(var(--tpl-primary-rgb), calc(var(--tpl-primary-a, 1) * 0.22)); }
     .a4-sheet.tpl-fashion26 .a4-tot-grand { background: var(--tpl-ink); padding: 12px 14px; border-top: 0; margin-top: 8px; }
     .a4-sheet.tpl-fashion26 .a4-tot-grand .l { color: #FFFFFF; letter-spacing: 0.14em; font-size: 10.5px; text-transform: uppercase; font-family: var(--font-sans); }
     .a4-sheet.tpl-fashion26 .a4-tot-grand .v { color: var(--tpl-tertiary); font-size: 18px; }
@@ -2196,8 +2235,8 @@
       font-family: "DM Sans", sans-serif;
       background-color: var(--tpl-paper);
       background-image:
-        radial-gradient(circle at 86% 8%, rgba(var(--tpl-secondary-rgb), 0.34) 0%, rgba(var(--tpl-secondary-rgb), 0.12) 28%, transparent 54%),
-        radial-gradient(circle at 12% 94%, rgba(var(--tpl-tertiary-rgb), 0.52) 0%, transparent 42%);
+        radial-gradient(circle at 86% 8%, rgba(var(--tpl-secondary-rgb), calc(var(--tpl-secondary-a, 1) * 0.34)) 0%, rgba(var(--tpl-secondary-rgb), calc(var(--tpl-secondary-a, 1) * 0.12)) 28%, transparent 54%),
+        radial-gradient(circle at 12% 94%, rgba(var(--tpl-tertiary-rgb), calc(var(--tpl-tertiary-a, 1) * 0.52)) 0%, transparent 42%);
       padding: 50px 54px;
       border-top: 10px solid var(--tpl-secondary);
     }
@@ -2206,11 +2245,11 @@
     .a4-sheet.tpl-boutique26 .a4-biz-name { font-family: "Playfair Display", Georgia, serif; font-size: 22px; letter-spacing: 0.02em; color: var(--tpl-ink); }
     .a4-sheet.tpl-boutique26 .a4-party-lbl,
     .a4-sheet.tpl-boutique26 .a4-block-lbl { color: var(--tpl-primary); }
-    .a4-sheet.tpl-boutique26 .a4-due-box { background: rgba(var(--tpl-tint-rgb), 0.92); border: 1.5px solid var(--tpl-primary); border-radius: var(--r-xl); padding: 14px 20px; }
-    .a4-sheet.tpl-boutique26 .a4-table thead tr { border-bottom: 2px solid var(--tpl-primary); background: rgba(var(--tpl-tint-rgb), 0.92); }
+    .a4-sheet.tpl-boutique26 .a4-due-box { background: rgba(var(--tpl-tint-rgb), calc(var(--tpl-tint-a, 1) * 0.92)); border: 1.5px solid var(--tpl-primary); border-radius: var(--r-xl); padding: 14px 20px; }
+    .a4-sheet.tpl-boutique26 .a4-table thead tr { border-bottom: 2px solid var(--tpl-primary); background: rgba(var(--tpl-tint-rgb), calc(var(--tpl-tint-a, 1) * 0.92)); }
     .a4-sheet.tpl-boutique26 .a4-table th { letter-spacing: 0.1em; color: var(--tpl-muted); }
-    .a4-sheet.tpl-boutique26 .a4-table tbody tr { background: rgba(var(--tpl-paper-rgb), 0.65); border-bottom: 1px solid var(--tpl-border); }
-    .a4-sheet.tpl-boutique26 .a4-totals-box { background: rgba(var(--tpl-tint-rgb), 0.92); border: 1px solid var(--tpl-border); border-radius: var(--r-lg); padding: 16px 18px; }
+    .a4-sheet.tpl-boutique26 .a4-table tbody tr { background: rgba(var(--tpl-paper-rgb), calc(var(--tpl-paper-a, 1) * 0.65)); border-bottom: 1px solid var(--tpl-border); }
+    .a4-sheet.tpl-boutique26 .a4-totals-box { background: rgba(var(--tpl-tint-rgb), calc(var(--tpl-tint-a, 1) * 0.92)); border: 1px solid var(--tpl-border); border-radius: var(--r-lg); padding: 16px 18px; }
     .a4-sheet.tpl-boutique26 .a4-tot-grand { border-top: 1.5px solid var(--tpl-primary); }
 
     /* ---- Template 13 (Premium): Timber & Form (Walnut & Amber · Archivo) ---- */
@@ -2233,8 +2272,8 @@
       font-family: "Archivo", sans-serif;
       background-color: var(--tpl-paper);
       background-image:
-        linear-gradient(rgba(var(--tpl-primary-rgb), 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(var(--tpl-primary-rgb), 0.045) 1px, transparent 1px);
+        linear-gradient(rgba(var(--tpl-primary-rgb), calc(var(--tpl-primary-a, 1) * 0.045)) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--tpl-primary-rgb), calc(var(--tpl-primary-a, 1) * 0.045)) 1px, transparent 1px);
       background-size: 36px 36px;
       padding: 46px 52px;
       border-top: 14px solid var(--tpl-primary);
@@ -2282,10 +2321,10 @@
       font-family: "Manrope", sans-serif;
       background-color: var(--tpl-paper);
       background-image:
-        linear-gradient(rgba(var(--tpl-primary-rgb), 0.1) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(var(--tpl-primary-rgb), 0.1) 1px, transparent 1px),
-        linear-gradient(rgba(var(--tpl-border-rgb), 0.25) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(var(--tpl-border-rgb), 0.25) 1px, transparent 1px);
+        linear-gradient(rgba(var(--tpl-primary-rgb), calc(var(--tpl-primary-a, 1) * 0.1)) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--tpl-primary-rgb), calc(var(--tpl-primary-a, 1) * 0.1)) 1px, transparent 1px),
+        linear-gradient(rgba(var(--tpl-border-rgb), calc(var(--tpl-border-a, 1) * 0.25)) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--tpl-border-rgb), calc(var(--tpl-border-a, 1) * 0.25)) 1px, transparent 1px);
       background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
       padding: 0 0 46px;
     }
@@ -2307,15 +2346,15 @@
     .a4-sheet.tpl-interior26 .a4-sign-row { padding-left: 52px; padding-right: 52px; }
     .a4-sheet.tpl-interior26 .a4-party-lbl,
     .a4-sheet.tpl-interior26 .a4-block-lbl { color: var(--tpl-primary); font-family: "Space Mono", monospace; }
-    .a4-sheet.tpl-interior26 .a4-parties > div { background: rgba(var(--tpl-paper-rgb), 0.94); border: 1px solid var(--tpl-border); padding: 14px 16px; }
+    .a4-sheet.tpl-interior26 .a4-parties > div { background: rgba(var(--tpl-paper-rgb), calc(var(--tpl-paper-a, 1) * 0.94)); border: 1px solid var(--tpl-border); padding: 14px 16px; }
     .a4-sheet.tpl-interior26 .a4-due-box { background: var(--tpl-primary); border: 0; border-radius: 0; }
     .a4-sheet.tpl-interior26 .a4-due-lbl,
     .a4-sheet.tpl-interior26 .a4-due-val { color: #FFFFFF; font-family: "Space Mono", monospace; }
-    .a4-sheet.tpl-interior26 .a4-table { background: rgba(var(--tpl-paper-rgb), 0.96); border: 1px solid var(--tpl-primary); }
+    .a4-sheet.tpl-interior26 .a4-table { background: rgba(var(--tpl-paper-rgb), calc(var(--tpl-paper-a, 1) * 0.96)); border: 1px solid var(--tpl-primary); }
     .a4-sheet.tpl-interior26 .a4-table thead tr { background: var(--tpl-tint); border-bottom: 1.5px solid var(--tpl-primary); }
     .a4-sheet.tpl-interior26 .a4-table th { color: var(--tpl-secondary); font-family: "Space Mono", monospace; }
     .a4-sheet.tpl-interior26 .a4-table td { border-bottom: 1px solid var(--tpl-border); }
-    .a4-sheet.tpl-interior26 .a4-totals-box { background: rgba(var(--tpl-paper-rgb), 0.96); border: 1px solid var(--tpl-primary); padding: 16px 18px; }
+    .a4-sheet.tpl-interior26 .a4-totals-box { background: rgba(var(--tpl-paper-rgb), calc(var(--tpl-paper-a, 1) * 0.96)); border: 1px solid var(--tpl-primary); padding: 16px 18px; }
 
     /* ---- Template 15 (Premium): SaaS Velocity (Indigo & Aqua Mesh · Outfit) ---- */
     .a4-sheet.tpl-saas26 {
@@ -2337,8 +2376,8 @@
       font-family: "Outfit", sans-serif;
       background-color: var(--tpl-paper);
       background-image:
-        radial-gradient(ellipse at 100% 0%, rgba(var(--tpl-primary-rgb), 0.2) 0%, transparent 48%),
-        radial-gradient(ellipse at 0% 100%, rgba(var(--tpl-secondary-rgb), 0.18) 0%, transparent 45%);
+        radial-gradient(ellipse at 100% 0%, rgba(var(--tpl-primary-rgb), calc(var(--tpl-primary-a, 1) * 0.2)) 0%, transparent 48%),
+        radial-gradient(ellipse at 0% 100%, rgba(var(--tpl-secondary-rgb), calc(var(--tpl-secondary-a, 1) * 0.18)) 0%, transparent 45%);
       padding: 40px 46px;
     }
     .a4-sheet.tpl-saas26 .a4-header {
@@ -2347,7 +2386,7 @@
       border-radius: 16px;
       padding: 24px 28px;
       margin-bottom: 22px;
-      box-shadow: 0 8px 24px rgba(var(--tpl-primary-rgb), 0.08);
+      box-shadow: 0 8px 24px rgba(var(--tpl-primary-rgb), calc(var(--tpl-primary-a, 1) * 0.08));
     }
     .a4-sheet.tpl-saas26 .a4-doc-title { color: var(--tpl-primary); font-size: 25px; letter-spacing: 0.02em; }
     .a4-sheet.tpl-saas26 .a4-party-lbl,
@@ -2398,8 +2437,8 @@
       font-family: "Plus Jakarta Sans", sans-serif;
       background-color: var(--tpl-paper);
       background-image:
-        linear-gradient(rgba(var(--tpl-ink-rgb), 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(var(--tpl-ink-rgb), 0.045) 1px, transparent 1px);
+        linear-gradient(rgba(var(--tpl-ink-rgb), calc(var(--tpl-ink-a, 1) * 0.045)) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--tpl-ink-rgb), calc(var(--tpl-ink-a, 1) * 0.045)) 1px, transparent 1px);
       background-size: 28px 28px;
       padding: 46px 50px;
     }
@@ -2451,7 +2490,7 @@
       --tpl-paper-rgb: 255, 253, 245;
       font-family: "Lora", Georgia, serif;
       background-color: var(--tpl-paper);
-      background-image: radial-gradient(rgba(var(--tpl-primary-rgb), 0.08) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(var(--tpl-primary-rgb), calc(var(--tpl-primary-a, 1) * 0.08)) 1px, transparent 1px);
       background-size: 14px 14px;
       padding: 58px 58px;
       position: relative;
@@ -2466,7 +2505,7 @@
       pointer-events: none;
     }
     .a4-sheet.tpl-bistro26 .a4-header {
-      background: rgba(var(--tpl-paper-rgb), 0.96);
+      background: rgba(var(--tpl-paper-rgb), calc(var(--tpl-paper-a, 1) * 0.96));
       border-top: 2px solid var(--tpl-primary);
       border-bottom: 2px solid var(--tpl-primary);
       padding: 20px 18px;
@@ -2478,11 +2517,11 @@
     .a4-sheet.tpl-bistro26 .a4-block-lbl { color: var(--tpl-tertiary); font-family: var(--font-sans); }
     .a4-sheet.tpl-bistro26 .a4-due-box { background: var(--tpl-tint); border: 1.5px solid var(--tpl-secondary); border-radius: 4px; }
     .a4-sheet.tpl-bistro26 .a4-due-val { color: var(--tpl-primary); }
-    .a4-sheet.tpl-bistro26 .a4-table { background: rgba(var(--tpl-paper-rgb), 0.94); }
+    .a4-sheet.tpl-bistro26 .a4-table { background: rgba(var(--tpl-paper-rgb), calc(var(--tpl-paper-a, 1) * 0.94)); }
     .a4-sheet.tpl-bistro26 .a4-table thead tr { border-top: 1px solid var(--tpl-primary); border-bottom: 1.5px solid var(--tpl-primary); background: var(--tpl-tint); }
     .a4-sheet.tpl-bistro26 .a4-table th { color: var(--tpl-primary); font-family: var(--font-sans); }
-    .a4-sheet.tpl-bistro26 .a4-table tbody tr { border-bottom: 1px dotted rgba(var(--tpl-primary-rgb), 0.35); }
-    .a4-sheet.tpl-bistro26 .a4-totals-box { background: rgba(var(--tpl-paper-rgb), 0.96); border: 1px solid var(--tpl-primary); border-top: 4px solid var(--tpl-secondary); padding: 14px 16px; }
+    .a4-sheet.tpl-bistro26 .a4-table tbody tr { border-bottom: 1px dotted rgba(var(--tpl-primary-rgb), calc(var(--tpl-primary-a, 1) * 0.35)); }
+    .a4-sheet.tpl-bistro26 .a4-totals-box { background: rgba(var(--tpl-paper-rgb), calc(var(--tpl-paper-a, 1) * 0.96)); border: 1px solid var(--tpl-primary); border-top: 4px solid var(--tpl-secondary); padding: 14px 16px; }
     .a4-sheet.tpl-bistro26 .a4-tot-grand { border-top: 1.5px solid var(--tpl-primary); }
 
     /* ---- Template 18 (Premium): Retail Prime (Tangerine, Cobalt & Mint · Bricolage Grotesque) ---- */
@@ -2504,7 +2543,7 @@
       --tpl-paper-rgb: 255, 255, 255;
       font-family: "Bricolage Grotesque", sans-serif;
       background-color: var(--tpl-paper);
-      background-image: linear-gradient(180deg, rgba(var(--tpl-tint-rgb), 0.45) 0px, rgba(var(--tpl-paper-rgb), 0) 200px);
+      background-image: linear-gradient(180deg, rgba(var(--tpl-tint-rgb), calc(var(--tpl-tint-a, 1) * 0.45)) 0px, rgba(var(--tpl-paper-rgb), 0) 200px);
       padding: 0 46px 46px;
     }
     .a4-sheet.tpl-retail26::before {
@@ -2524,7 +2563,7 @@
     .a4-sheet.tpl-retail26 .a4-due-val { color: #FFFFFF; }
     .a4-sheet.tpl-retail26 .a4-table thead tr { background: var(--tpl-tint); border-top: 1.5px solid var(--tpl-primary); border-bottom: 1.5px solid var(--tpl-primary); }
     .a4-sheet.tpl-retail26 .a4-table th { color: var(--tpl-ink); }
-    .a4-sheet.tpl-retail26 .a4-table tbody tr:nth-child(even) { background: rgba(var(--tpl-tint-rgb), 0.32); }
+    .a4-sheet.tpl-retail26 .a4-table tbody tr:nth-child(even) { background: rgba(var(--tpl-tint-rgb), calc(var(--tpl-tint-a, 1) * 0.32)); }
     .a4-sheet.tpl-retail26 .a4-totals-box {
       border-top: 2px dashed var(--tpl-secondary);
       border-bottom: 4px solid var(--tpl-primary);
@@ -2551,12 +2590,12 @@
       font-family: "Urbanist", sans-serif;
       background-color: var(--tpl-paper);
       background-image:
-        radial-gradient(circle at 0% 0%, rgba(var(--tpl-tertiary-rgb), 0.44) 0%, transparent 44%),
-        radial-gradient(circle at 100% 100%, rgba(var(--tpl-secondary-rgb), 0.46) 0%, transparent 42%);
+        radial-gradient(circle at 0% 0%, rgba(var(--tpl-tertiary-rgb), calc(var(--tpl-tertiary-a, 1) * 0.44)) 0%, transparent 44%),
+        radial-gradient(circle at 100% 100%, rgba(var(--tpl-secondary-rgb), calc(var(--tpl-secondary-a, 1) * 0.46)) 0%, transparent 42%);
       padding: 46px 52px;
     }
     .a4-sheet.tpl-clinic26 .a4-header {
-      background: rgba(var(--tpl-paper-rgb), 0.92);
+      background: rgba(var(--tpl-paper-rgb), calc(var(--tpl-paper-a, 1) * 0.92));
       border: 1px solid var(--tpl-border);
       border-left: 6px solid var(--tpl-primary);
       border-radius: 12px;
@@ -2567,12 +2606,12 @@
     .a4-sheet.tpl-clinic26 .a4-party-lbl,
     .a4-sheet.tpl-clinic26 .a4-block-lbl { color: var(--tpl-primary); }
     .a4-sheet.tpl-clinic26 .a4-due-box { background: var(--tpl-paper); border: 1.5px solid var(--tpl-tertiary); border-radius: 12px; }
-    .a4-sheet.tpl-clinic26 .a4-table-wrap { background: rgba(var(--tpl-paper-rgb), 0.94); border: 1px solid var(--tpl-border); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+    .a4-sheet.tpl-clinic26 .a4-table-wrap { background: rgba(var(--tpl-paper-rgb), calc(var(--tpl-paper-a, 1) * 0.94)); border: 1px solid var(--tpl-border); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
     .a4-sheet.tpl-clinic26 .a4-table { margin-bottom: 0; }
     .a4-sheet.tpl-clinic26 .a4-table thead tr { background: var(--tpl-tint); border-bottom: 1px solid var(--tpl-tertiary); }
     .a4-sheet.tpl-clinic26 .a4-table th { color: var(--tpl-ink); }
     .a4-sheet.tpl-clinic26 .a4-table tbody tr:last-child { border-bottom: 0; }
-    .a4-sheet.tpl-clinic26 .a4-totals-box { background: rgba(var(--tpl-paper-rgb), 0.96); border: 1px solid var(--tpl-secondary); border-radius: 12px; padding: 16px 18px; }
+    .a4-sheet.tpl-clinic26 .a4-totals-box { background: rgba(var(--tpl-paper-rgb), calc(var(--tpl-paper-a, 1) * 0.96)); border: 1px solid var(--tpl-secondary); border-radius: 12px; padding: 16px 18px; }
     .a4-sheet.tpl-clinic26 .a4-tot-grand { border-top: 1.5px solid var(--tpl-primary); }
 
     /* ---- Template 20 (Premium): Prism Gallery (Fuchsia & Slate · Syne + DM Sans) ---- */
@@ -2595,8 +2634,8 @@
       font-family: "DM Sans", sans-serif;
       background-color: var(--tpl-paper);
       background-image:
-        linear-gradient(135deg, rgba(var(--tpl-tertiary-rgb), 0.24) 0%, rgba(var(--tpl-tertiary-rgb), 0.24) 120px, transparent 120px),
-        linear-gradient(315deg, rgba(var(--tpl-secondary-rgb), 0.14) 0%, rgba(var(--tpl-secondary-rgb), 0.14) 110px, transparent 110px);
+        linear-gradient(135deg, rgba(var(--tpl-tertiary-rgb), calc(var(--tpl-tertiary-a, 1) * 0.24)) 0%, rgba(var(--tpl-tertiary-rgb), calc(var(--tpl-tertiary-a, 1) * 0.24)) 120px, transparent 120px),
+        linear-gradient(315deg, rgba(var(--tpl-secondary-rgb), calc(var(--tpl-secondary-a, 1) * 0.14)) 0%, rgba(var(--tpl-secondary-rgb), calc(var(--tpl-secondary-a, 1) * 0.14)) 110px, transparent 110px);
       padding: 50px 54px;
     }
     .a4-sheet.tpl-gallery26 .a4-header { border-bottom: 2px solid var(--tpl-secondary); padding-bottom: 24px; margin-bottom: 28px; }
@@ -2607,10 +2646,10 @@
     .a4-sheet.tpl-gallery26 .a4-due-box { background: var(--tpl-secondary); border: 0; border-radius: 0; border-bottom: 4px solid var(--tpl-tertiary); }
     .a4-sheet.tpl-gallery26 .a4-due-lbl { color: rgba(255, 255, 255, 0.78); }
     .a4-sheet.tpl-gallery26 .a4-due-val { color: var(--tpl-border); }
-    .a4-sheet.tpl-gallery26 .a4-table thead tr { border-top: 1px solid var(--tpl-secondary); border-bottom: 2px solid var(--tpl-primary); background: rgba(var(--tpl-tint-rgb), 0.85); }
+    .a4-sheet.tpl-gallery26 .a4-table thead tr { border-top: 1px solid var(--tpl-secondary); border-bottom: 2px solid var(--tpl-primary); background: rgba(var(--tpl-tint-rgb), calc(var(--tpl-tint-a, 1) * 0.85)); }
     .a4-sheet.tpl-gallery26 .a4-table th { color: var(--tpl-secondary); }
-    .a4-sheet.tpl-gallery26 .a4-table tbody tr { background: rgba(var(--tpl-paper-rgb), 0.82); border-bottom: 1px solid var(--tpl-border); }
-    .a4-sheet.tpl-gallery26 .a4-totals-box { background: rgba(var(--tpl-paper-rgb), 0.96); border-top: 3px solid var(--tpl-primary); padding-top: 12px; }
+    .a4-sheet.tpl-gallery26 .a4-table tbody tr { background: rgba(var(--tpl-paper-rgb), calc(var(--tpl-paper-a, 1) * 0.82)); border-bottom: 1px solid var(--tpl-border); }
+    .a4-sheet.tpl-gallery26 .a4-totals-box { background: rgba(var(--tpl-paper-rgb), calc(var(--tpl-paper-a, 1) * 0.96)); border-top: 3px solid var(--tpl-primary); padding-top: 12px; }
 
     /* ---- Template 21 (Studio Collection): Modern Studio (Emerald Mint · Plus Jakarta Sans) ---- */
     .a4-sheet.tpl-cb-modern-studio {
@@ -4073,6 +4112,7 @@
       body.printing-qr #view-qr .page-head,
       body.printing-qr #view-qr .qr-controls-col,
       body.printing-qr #view-qr .qr-uri-preview,
+      body.printing-qr #view-qr .qr-export-card-preview,
       body.printing-qr .studio-fab { display: none !important; }
       body.printing-qr #workspace-shell { display: block !important; min-height: 297mm !important; }
       body.printing-qr .ws-main { display: block !important; }
@@ -4256,9 +4296,9 @@
     .qr-poster-brand {
       position: relative;
       z-index: 1;
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       background: var(--white);
       border: 1px solid rgba(34, 34, 34, 0.08);
       box-shadow: var(--shadow-xs);
@@ -4268,10 +4308,37 @@
       overflow: hidden;
       padding: 6px;
     }
+    .qr-poster-brand.has-company-logo {
+      padding: 4px;
+    }
     .qr-poster-brand img {
+      width: 100%;
+      height: 100%;
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
+      display: block;
+      border-radius: 9px;
+    }
+    .qr-logo-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--grey);
+      background: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .qr-logo-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
     }
     .qr-poster-badge {
       position: relative;
@@ -4466,6 +4533,21 @@
     .qr-app-logo.is-phonepe { height: 18px; max-width: 78px; }
     .qr-app-logo.is-paytm { height: 14px; max-width: 64px; }
     .qr-app-logo.is-bhim { height: 16px; max-width: 66px; }
+    .qr-app-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--dark-70);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .qr-app-text svg {
+      flex-shrink: 0;
+      display: block;
+    }
     .qr-poster-sign {
       display: inline-flex;
       align-items: center;
@@ -4753,7 +4835,7 @@
       padding: 8px 10px;
       border-radius: 6px;
       border: 1px solid var(--tpl-border, var(--grey));
-      background: rgba(var(--tpl-tint-rgb, 240, 249, 255), 0.5);
+      background: rgba(var(--tpl-tint-rgb, 240, 249, 255), calc(var(--tpl-tint-a, 1) * 0.5));
       font-size: 10.5px;
       line-height: 1.45;
       color: var(--tpl-muted, var(--dark-70));
@@ -4883,7 +4965,7 @@
         <nav class="landing-nav" aria-label="Main">
           <button type="button" class="landing-nav-link" data-route="dashboard">Dashboard</button>
           <button type="button" class="landing-nav-link" data-route="invoices">Invoices</button>
-          <button type="button" class="landing-nav-link" data-route="qr" id="landing-qr-nav">UPI QR</button>
+          <button type="button" class="landing-nav-link" data-route="qr" id="landing-qr-nav">Payment QR</button>
           <button type="button" class="landing-nav-link" data-route="customers">Customers</button>
           <button type="button" class="landing-nav-link" data-route="templates">Templates</button>
           <button type="button" class="landing-nav-link" data-route="reports">Reports</button>
@@ -5081,7 +5163,7 @@
         </button>
         <button type="button" class="side-item" data-route="qr" id="side-qr-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M12 16v.01"/><path d="M16 12h1"/></svg>
-          <span class="nav-label">Custom UPI QR</span>
+          <span class="nav-label">Custom Payment QR</span>
         </button>
 
         <div class="sidebar-section-lbl">Studio</div>
@@ -5480,45 +5562,6 @@
           </div>
         </div>
 
-        <div class="card card-pad" style="margin-bottom:22px">
-          <div class="grid-3">
-            <div class="field">
-              <label class="field-label" for="tpl-pref-heading">Heading Alignment</label>
-              <select id="tpl-pref-heading" class="select select-sm">
-                <option value="right">Right</option>
-                <option value="left">Left</option>
-                <option value="center">Center</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="field-label" for="tpl-pref-logo">Logo Placement</label>
-              <select id="tpl-pref-logo" class="select select-sm">
-                <option value="left">Left</option>
-                <option value="right">Right</option>
-              </select>
-            </div>
-            <div class="field" style="justify-content:center;gap:8px">
-              <label class="field-label">Visible Sections</label>
-              <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px">
-                <label id="tpl-show-qr-wrap" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="tpl-show-qr" /> QR Code</label>
-                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="tpl-show-sig" /> Signature</label>
-                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="tpl-show-bank" /> Bank Details</label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tpl-filter-bar">
-          <div class="tpl-filter-top">
-            <div class="segmented" id="tpl-tier-filter" role="tablist" aria-label="Template collection">
-              <button type="button" class="seg-btn is-active" data-tier="all">All Templates</button>
-              <button type="button" class="seg-btn" data-tier="premium">Premium</button>
-              <button type="button" class="seg-btn" data-tier="classic">Core Classic</button>
-            </div>
-            <span id="tpl-count-label" class="text-subtle mono" style="font-size:12px"></span>
-          </div>
-        </div>
-
         <div id="templates-grid" class="tpl-grid"></div>
       </section>
 
@@ -5913,15 +5956,15 @@
         </div>
       </section>
 
-      <!-- CUSTOM AMOUNT UPI QR STUDIO -->
+      <!-- CUSTOM PAYMENT QR STUDIO (US USD & INDIA INR) -->
       <section id="view-qr" class="ws-content" hidden>
         <div class="page-head">
           <div>
-            <h1 class="page-title">Custom UPI QR</h1>
-            <p class="page-subtitle">Create, share, and download a styled payment poster with a fixed or open UPI amount.</p>
+            <h1 class="page-title">Custom Payment QR</h1>
+            <p class="page-subtitle">Create, share, and download a styled payment poster for USD or INR with a fixed or open amount.</p>
           </div>
           <div class="page-head-actions">
-            <button type="button" class="btn btn-secondary btn-sm" id="qr-btn-copy-link">Copy UPI Link</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="qr-btn-copy-link">Copy Payment Link</button>
             <button type="button" class="btn btn-primary btn-sm" id="qr-btn-download-png-top">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
               Download Poster
@@ -5934,9 +5977,27 @@
             <div class="card card-pad" style="display:flex;flex-direction:column;gap:15px">
               <div class="grid-2">
                 <div class="field">
-                  <label class="field-label" for="qr-upi-id">UPI ID *</label>
-                  <input id="qr-upi-id" class="input mono" placeholder="yourname@upi" autocomplete="off" />
+                  <label class="field-label">Payment Method</label>
+                  <div class="segmented" id="qr-mode-seg" role="tablist" aria-label="QR payment method">
+                    <button type="button" class="seg-btn is-active" data-qr-mode="link">Link / US Pay</button>
+                    <button type="button" class="seg-btn" data-qr-mode="upi">UPI (India)</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label">Currency</label>
+                  <div class="segmented" id="qr-cur-seg" role="tablist" aria-label="QR display currency">
+                    <button type="button" class="seg-btn is-active" data-qr-cur="USD">$ USD</button>
+                    <button type="button" class="seg-btn" data-qr-cur="INR">₹ INR</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label class="field-label" for="qr-upi-id" id="qr-target-label">Payment Link or Handle *</label>
+                  <input id="qr-upi-id" class="input mono" placeholder="https://paypal.me/you or pay@biz.com" autocomplete="off" />
                   <div class="field-error" id="qr-upi-error" hidden></div>
+                  <div class="field-hint" id="qr-target-hint">Stripe, PayPal, Venmo, Cash App URL, or Zelle email/phone.</div>
                 </div>
                 <div class="field">
                   <label class="field-label" for="qr-payee">Payee Name</label>
@@ -5945,22 +6006,15 @@
               </div>
 
               <div class="field">
-                <label class="field-label" for="qr-amount">Amount (INR ₹)</label>
+                <label class="field-label" for="qr-amount" id="qr-amount-lbl">Amount (USD $)</label>
                 <input id="qr-amount" type="number" min="0" step="0.01" class="input mono" placeholder="Leave blank for open amount" />
                 <div class="field-error" id="qr-amt-error" hidden></div>
-                <div class="qr-preset-row" id="qr-presets">
-                  <button type="button" class="qr-preset-chip is-active" data-qr-amt="">Open</button>
-                  <button type="button" class="qr-preset-chip" data-qr-amt="100">₹100</button>
-                  <button type="button" class="qr-preset-chip" data-qr-amt="500">₹500</button>
-                  <button type="button" class="qr-preset-chip" data-qr-amt="1000">₹1,000</button>
-                  <button type="button" class="qr-preset-chip" data-qr-amt="2500">₹2,500</button>
-                  <button type="button" class="qr-preset-chip" data-qr-amt="5000">₹5,000</button>
-                </div>
+                <div class="qr-preset-row" id="qr-presets"></div>
               </div>
 
               <div class="field">
                 <label class="field-label" for="qr-note">Payment Note (optional)</label>
-                <input id="qr-note" class="input" maxlength="60" placeholder="e.g. Order #1024 or Consultation Fee" />
+                <input id="qr-note" class="input" maxlength="60" placeholder="e.g. Invoice #1024 or Consultation Fee" />
               </div>
 
               <div class="field">
@@ -5970,12 +6024,22 @@
 
               <div class="field">
                 <label class="field-label" for="qr-footer-text">Footer Caption</label>
-                <input id="qr-footer-text" class="input" maxlength="80" placeholder="Scan using any UPI app to pay securely" />
+                <input id="qr-footer-text" class="input" maxlength="80" placeholder="Scan with your camera or payment app to pay securely" />
+              </div>
+
+              <div class="field">
+                <label class="field-label">Company Logo</label>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  <div class="qr-logo-mini" id="qr-logo-mini" aria-hidden="true"></div>
+                  <input type="file" id="qr-logo-file" accept="image/*" hidden />
+                  <button type="button" class="btn btn-secondary btn-sm" id="qr-logo-btn">Upload Logo</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="qr-logo-rm" hidden>Remove</button>
+                </div>
               </div>
 
               <div class="qr-toggle-row">
                 <label><input type="checkbox" id="qr-show-logo" checked /> Show Logo</label>
-                <label><input type="checkbox" id="qr-show-upi" checked /> Show UPI ID</label>
+                <label><input type="checkbox" id="qr-show-upi" checked /> <span id="qr-show-upi-lbl">Show Payment ID</span></label>
                 <label><input type="checkbox" id="qr-show-badge" checked /> Show Amount Pill</label>
               </div>
             </div>
@@ -5996,7 +6060,7 @@
                   Share Payment Poster
                 </button>
               </div>
-              <p class="field-hint">Exports include the full styled poster page with your name, amount, framed QR code, and UPI ID.</p>
+              <p class="field-hint">Exports include the full styled poster page with your name, amount, framed QR code, and payment link or ID.</p>
             </div>
           </div>
 
@@ -6004,7 +6068,7 @@
             <article id="qr-poster" class="qr-poster style-mint">
               <div class="qr-poster-head">
                 <div class="qr-poster-brand" id="qr-poster-brand"></div>
-                <span class="qr-poster-badge" id="qr-poster-badge">UPI PAYMENT</span>
+                <span class="qr-poster-badge" id="qr-poster-badge">PAYMENT QR</span>
                 <h2 class="qr-poster-title" id="qr-poster-title">Scan & Pay</h2>
                 <div class="qr-poster-payee" id="qr-poster-payee">Your Business Name</div>
               </div>
@@ -6030,13 +6094,8 @@
               </div>
 
               <div class="qr-poster-foot">
-                <div class="qr-poster-helper" id="qr-poster-footer">Scan using any UPI app to pay securely</div>
-                <div class="qr-apps-row">
-                  <span class="qr-app-chip"><img class="qr-app-logo" src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="Google Pay" decoding="async" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="this.closest('.qr-app-chip').style.display='none'" /></span>
-                  <span class="qr-app-chip"><img class="qr-app-logo is-phonepe" src="https://upload.wikimedia.org/wikipedia/commons/7/71/PhonePe_Logo.svg" alt="PhonePe" decoding="async" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="this.closest('.qr-app-chip').style.display='none'" /></span>
-                  <span class="qr-app-chip"><img class="qr-app-logo is-paytm" src="https://upload.wikimedia.org/wikipedia/commons/2/24/Paytm_Logo_%28standalone%29.svg" alt="Paytm" decoding="async" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="this.closest('.qr-app-chip').style.display='none'" /></span>
-                  <span class="qr-app-chip"><img class="qr-app-logo is-bhim" src="https://upload.wikimedia.org/wikipedia/commons/6/65/BHIM_logo.svg" alt="BHIM" decoding="async" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="this.closest('.qr-app-chip').style.display='none'" /></span>
-                </div>
+                <div class="qr-poster-helper" id="qr-poster-footer">Scan with your camera or payment app to pay securely</div>
+                <div class="qr-apps-row" id="qr-apps-row"></div>
                 <div class="qr-poster-sign">
                   <svg width="15" height="15" viewBox="0 0 100 100" fill="none" aria-hidden="true">
                     <path d="M50 10 86 34 73 79 27 79 14 34Z" fill="#14A44A" />
@@ -6048,7 +6107,25 @@
               </div>
             </article>
             <div class="qr-uri-preview" id="qr-uri-preview" hidden></div>
-            <p class="field-hint" style="max-width:410px;text-align:center">Generating a QR code does not confirm payment receipt. Verify funds in your UPI app before marking an invoice Paid.</p>
+            <div class="card card-pad qr-export-card-preview no-print" style="width:100%;max-width:410px;display:flex;flex-direction:column;gap:12px">
+              <div class="field-label">Export & Share Full Payment Card</div>
+              <div class="qr-actions-grid">
+                <button type="button" class="btn btn-primary" id="qr-btn-download-png-prev">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                  Download Image
+                </button>
+                <button type="button" class="btn btn-secondary" id="qr-btn-download-pdf-prev">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                  Download PDF
+                </button>
+                <button type="button" class="btn btn-mint" id="qr-btn-share-prev" style="grid-column:1 / -1">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                  Share Payment Poster
+                </button>
+              </div>
+              <p class="field-hint">Exports include the full styled poster page with your name, amount, framed QR code, and payment link or ID.</p>
+            </div>
+            <p class="field-hint" style="max-width:410px;text-align:center">Generating a QR code does not confirm payment receipt. Verify funds in your bank or payment app before marking an invoice Paid.</p>
           </div>
         </div>
       </section>
@@ -6118,8 +6195,8 @@
             <p>Browser storage is tied to the specific device and browser profile. Visit <strong>Brand Settings → Data Management</strong> to download a full JSON backup and import it safely whenever moving to a new device or browser.</p>
           </details>
           <details class="faq-item" id="help-faq-qr">
-            <summary>How does Custom UPI QR work?</summary>
-            <p>Open <strong>Custom UPI QR</strong> from the menu, enter a valid UPI ID (such as <code>name@okaxis</code>), choose either an Open or fixed INR amount, and download or share the styled Mint payment poster as a PNG image or printable PDF.</p>
+            <summary>How does Custom Payment QR work?</summary>
+            <p>Open <strong>Custom Payment QR</strong> from the menu, choose <strong>Link / US Pay</strong> (for Stripe, PayPal, Venmo, Cash App, or Zelle) or <strong>UPI (India)</strong>, select <strong>USD ($)</strong> or <strong>INR (₹)</strong> with an Open or fixed amount, and download or share the styled payment poster as a PNG image or printable PDF.</p>
           </details>
         </div>
       </section>
@@ -6552,6 +6629,11 @@
             <input type="range" id="ed-color-val-slider" class="ed-color-light-slider" min="8" max="100" value="100" aria-label="Brightness" />
           </div>
           <div>
+            <div class="ed-color-field-lbl"><span>Transparency</span><span id="ed-color-trans-pct">0%</span></div>
+            <input type="range" id="ed-color-trans-slider" class="ed-color-alpha-slider" min="0" max="100" value="0" aria-label="Transparency from 0% solid to 100% transparent" />
+            <div class="ed-color-alpha-scale"><span>0% Solid</span><span>100% Transparent</span></div>
+          </div>
+          <div>
             <div class="ed-color-field-lbl"><span id="ed-color-active-role-lbl">Primary Colour</span></div>
             <div class="ed-color-hex-row">
               <div class="ed-color-preview-chip" id="ed-color-preview-chip"></div>
@@ -6726,7 +6808,7 @@ Minimum version required to store current data is: `+i+`.
     customers: 'Customers',
     products: 'Products & Services',
     payments: 'Payment Records',
-    qr: 'Custom UPI QR',
+    qr: 'Custom Payment QR',
     templates: 'Templates',
     reports: 'Reports & Analytics',
     settings: 'Brand Settings',
@@ -7051,21 +7133,51 @@ Minimum version required to store current data is: `+i+`.
     return base;
   }
 
+  function getResolvedInvoiceTransparency(inv) {
+    const out = {};
+    const src = (inv && inv.colorTransparency && typeof inv.colorTransparency === 'object') ? inv.colorTransparency : null;
+    COLOR_ROLES.forEach(({ key }) => {
+      const raw = src ? Number(src[key]) : 0;
+      out[key] = Number.isFinite(raw) ? Math.max(0, Math.min(100, Math.round(raw))) : 0;
+    });
+    return out;
+  }
+
+  function getCssColorValue(hex, transparencyPct) {
+    const norm = normalizeHex(hex) || '#000000';
+    const tPct = Math.max(0, Math.min(100, Math.round(Number(transparencyPct) || 0)));
+    if (tPct <= 0) return norm;
+    const alpha = Number((1 - tPct / 100).toFixed(2));
+    return 'rgba(' + hexToRgbStr(norm) + ', ' + alpha + ')';
+  }
+
   function applyInvoiceColorVars(sheet, inv) {
     if (!sheet) return;
+    const base = getDefaultTemplatePalette((inv && inv.template) || 'modern');
     const custom = (inv && inv.colors && typeof inv.colors === 'object') ? inv.colors : null;
+    const trans = getResolvedInvoiceTransparency(inv);
     COLOR_ROLES.forEach(({ key }) => {
       const hex = custom ? normalizeHex(custom[key]) : '';
-      if (hex) {
-        const rgb = hexToRgbStr(hex);
-        sheet.style.setProperty('--tpl-' + key, hex);
+      const tPct = trans[key] || 0;
+      const alpha = Number((1 - tPct / 100).toFixed(2));
+      if (hex || tPct > 0) {
+        const effHex = hex || base[key];
+        const rgb = hexToRgbStr(effHex);
+        const cssVal = alpha < 1 ? ('rgba(' + rgb + ', ' + alpha + ')') : effHex;
+        sheet.style.setProperty('--tpl-' + key, cssVal);
         sheet.style.setProperty('--tpl-' + key + '-rgb', rgb);
+        if (alpha < 1) {
+          sheet.style.setProperty('--tpl-' + key + '-a', String(alpha));
+        } else {
+          sheet.style.removeProperty('--tpl-' + key + '-a');
+        }
         if (key === 'ink') {
-          sheet.style.setProperty('--tpl-muted', 'rgba(' + rgb + ', 0.66)');
+          sheet.style.setProperty('--tpl-muted', 'rgba(' + rgb + ', ' + Number((0.66 * alpha).toFixed(3)) + ')');
         }
       } else {
         sheet.style.removeProperty('--tpl-' + key);
         sheet.style.removeProperty('--tpl-' + key + '-rgb');
+        sheet.style.removeProperty('--tpl-' + key + '-a');
         if (key === 'ink') {
           sheet.style.removeProperty('--tpl-muted');
         }
@@ -7256,8 +7368,10 @@ Minimum version required to store current data is: `+i+`.
     Storage.save();
     applyCurrencyModeUi();
     syncBaseCurrencyToggles();
-    if (cur === 'USD' && state.route === 'qr') {
-      Router.go('dashboard', true);
+    if (state.route === 'qr') {
+      if (typeof QrStudio !== 'undefined' && QrStudio && typeof QrStudio.syncWorkspaceCurrency === 'function') {
+        QrStudio.syncWorkspaceCurrency(cur);
+      }
     } else if (state.route === 'landing') {
       Landing.render();
     } else if (state.route === 'dashboard') {
@@ -7323,15 +7437,14 @@ Minimum version required to store current data is: `+i+`.
     setText('ed-currency-badge', usd ? 'USD ($) · US Letter' : 'INR (₹) · A4');
     setText('tpl-page-subtitle', 'Choose a professional ' + dims.shortLabel + ' layout and default display preferences while keeping your five-color palette.');
 
-    setHidden('landing-qr-nav', usd);
-    setHidden('side-qr-btn', usd);
-    setHidden('qr-floating-toggle', usd || state.route !== 'qr');
-    setHidden('tpl-show-qr-wrap', usd);
+    setHidden('landing-qr-nav', false);
+    setHidden('side-qr-btn', false);
+    setHidden('qr-floating-toggle', state.route !== 'qr');
     setHidden('btn-report-gstr1', usd);
     setHidden('btn-report-usd-csv', !usd);
     setHidden('rep-hsn-card', usd);
     setHidden('help-faq-gst', usd);
-    setHidden('help-faq-qr', usd);
+    setHidden('help-faq-qr', false);
 
     setHidden('pay-flt-upi', usd);
     setHidden('pay-flt-bank', usd);
@@ -8665,10 +8778,6 @@ Minimum version required to store current data is: `+i+`.
         });
         return;
       }
-      if (route === 'qr' && isUsdWorkspace()) {
-        UI.toast('Custom UPI QR is only available when currency is set to INR.');
-        route = 'dashboard';
-      }
       if (route === 'editor' && !state.activeInvoiceId) {
         this.go('invoices', true);
         return;
@@ -8693,7 +8802,7 @@ Minimum version required to store current data is: `+i+`.
       editor.hidden = route !== 'editor';
       shell.hidden = route === 'landing' || route === 'editor';
       const qrFab = document.getElementById('qr-floating-toggle');
-      if (qrFab) qrFab.hidden = isUsdWorkspace() || route !== 'qr';
+      if (qrFab) qrFab.hidden = route !== 'qr';
 
       if (route === 'landing') {
         Landing.render();
@@ -11348,36 +11457,13 @@ Minimum version required to store current data is: `+i+`.
         createNewInvoice();
       };
     },
-    matchesTier(tpl, tier) {
-      if (tier === 'premium') return tpl.tier === 'premium';
-      if (tier === 'classic') return tpl.tier !== 'premium';
-      return true;
-    },
     render() {
       applyCurrencyModeUi();
       const s = state.data.settings;
-      document.getElementById('tpl-pref-heading').value = s.headingAlign || 'right';
-      document.getElementById('tpl-pref-logo').value = s.logoPos || 'left';
-      document.getElementById('tpl-show-qr').checked = !isUsdWorkspace() && s.showQrDefault !== false;
-      document.getElementById('tpl-show-sig').checked = s.showSigDefault !== false;
-      document.getElementById('tpl-show-bank').checked = Boolean(s.showBankDefault);
-
-      const f = state.tplFilter;
-      document.querySelectorAll('#tpl-tier-filter .seg-btn').forEach((b) => {
-        b.classList.toggle('is-active', b.getAttribute('data-tier') === f.tier);
-      });
-
-      const visible = TEMPLATES.filter((t) => this.matchesTier(t, f.tier));
-      const countEl = document.getElementById('tpl-count-label');
-      if (countEl) countEl.textContent = visible.length + ' template' + (visible.length === 1 ? '' : 's') + ' shown';
-
       const grid = document.getElementById('templates-grid');
-      if (!visible.length) {
-        grid.innerHTML = '<div class="card" style="grid-column:1 / -1"><div class="empty-state"><div class="empty-title">No templates in this filter</div><div class="empty-desc">Try switching to All Templates to view every design.</div><button type="button" class="btn btn-secondary btn-sm" data-tpl-reset="1">Show All Templates</button></div></div>';
-        return;
+      if (grid) {
+        grid.innerHTML = TEMPLATES.map((tpl) => this.renderCard(tpl, s.template === tpl.id)).join('');
       }
-
-      grid.innerHTML = visible.map((tpl) => this.renderCard(tpl, s.template === tpl.id)).join('');
     },
   };
 
@@ -12126,6 +12212,8 @@ Minimum version required to store current data is: `+i+`.
     const wheelThumb = document.getElementById('ed-color-wheel-thumb');
     const valSlider = document.getElementById('ed-color-val-slider');
     const valPctEl = document.getElementById('ed-color-val-pct');
+    const transSlider = document.getElementById('ed-color-trans-slider');
+    const transPctEl = document.getElementById('ed-color-trans-pct');
     const roleLblEl = document.getElementById('ed-color-active-role-lbl');
     const previewChip = document.getElementById('ed-color-preview-chip');
     const hexInput = document.getElementById('ed-color-hex-input');
@@ -12181,16 +12269,20 @@ Minimum version required to store current data is: `+i+`.
       if (!fabBtn) return;
       const activeInv = inv || Editor.active();
       const colors = getResolvedInvoiceColors(activeInv);
-      fabBtn.style.setProperty('--fab-active-color', colors[activeRole] || colors.primary);
+      const trans = getResolvedInvoiceTransparency(activeInv);
+      const cssColor = getCssColorValue(colors[activeRole] || colors.primary, trans[activeRole] || 0);
+      fabBtn.style.setProperty('--fab-active-color', cssColor);
     }
 
     function renderRoleButtons(inv) {
       if (!rolesWrap) return;
       const colors = getResolvedInvoiceColors(inv);
+      const trans = getResolvedInvoiceTransparency(inv);
       rolesWrap.innerHTML = COLOR_ROLES.map((r) => {
         const isActive = r.key === activeRole;
+        const dotColor = getCssColorValue(colors[r.key], trans[r.key]);
         return '<button type="button" class="ed-color-role-btn' + (isActive ? ' is-active' : '') + '" data-color-role="' + r.key + '" role="tab" aria-selected="' + String(isActive) + '">' +
-          '<span class="ed-color-role-dot" style="background:' + Utils.esc(colors[r.key]) + '"></span>' +
+          '<span class="ed-color-role-dot" style="--role-dot-color:' + Utils.esc(dotColor) + '"></span>' +
           '<span class="ed-color-role-name">' + Utils.esc(r.label) + '</span>' +
         '</button>';
       }).join('');
@@ -12211,11 +12303,13 @@ Minimum version required to store current data is: `+i+`.
       ).join('');
     }
 
-    function syncWheelControls(hex) {
+    function syncWheelControls(hex, transPct) {
       const norm = normalizeHex(hex) || '#0284C7';
+      const tPct = Math.max(0, Math.min(100, Math.round(Number(transPct) || 0)));
+      const rgbaVal = getCssColorValue(norm, tPct);
       const roleMeta = COLOR_ROLES.find((r) => r.key === activeRole) || COLOR_ROLES[0];
       if (roleLblEl) roleLblEl.textContent = roleMeta.fullLabel;
-      if (previewChip) previewChip.style.background = norm;
+      if (previewChip) previewChip.style.setProperty('--chip-color', rgbaVal);
       if (hexInput && document.activeElement !== hexInput) hexInput.value = norm;
 
       const clampedV = Math.max(8, Math.min(100, curHsv.v));
@@ -12225,6 +12319,13 @@ Minimum version required to store current data is: `+i+`.
         valSlider.style.background = 'linear-gradient(90deg, #141414 0%, ' + fullHueHex + ' 100%)';
       }
       if (valPctEl) valPctEl.textContent = clampedV + '%';
+
+      if (transSlider) {
+        transSlider.value = String(tPct);
+        const rgb = hexToRgbStr(norm);
+        transSlider.style.background = 'linear-gradient(90deg, ' + norm + ' 0%, rgba(' + rgb + ', 0) 100%), repeating-conic-gradient(#d4d4d8 0% 25%, #ffffff 0% 50%) 0 0 / 10px 10px';
+      }
+      if (transPctEl) transPctEl.textContent = tPct + '%';
 
       if (wheelWrap && wheelThumb) {
         const size = wheelWrap.clientWidth || 152;
@@ -12242,13 +12343,15 @@ Minimum version required to store current data is: `+i+`.
       const activeInv = inv || Editor.active();
       if (!activeInv) return;
       const colors = getResolvedInvoiceColors(activeInv);
+      const trans = getResolvedInvoiceTransparency(activeInv);
       const hex = colors[activeRole] || colors.primary;
+      const tPct = trans[activeRole] || 0;
       curHsv = hexToHsv(hex);
       syncFabDot(activeInv);
       if (!isOpen) return;
       drawWheel();
       renderRoleButtons(activeInv);
-      syncWheelControls(hex);
+      syncWheelControls(hex, tPct);
       renderSwatches(activeInv, hex);
     }
 
@@ -12259,12 +12362,34 @@ Minimum version required to store current data is: `+i+`.
       if (!norm) return;
       if (!inv.colors || typeof inv.colors !== 'object') inv.colors = {};
       inv.colors[activeRole] = norm;
+      const tPct = getResolvedInvoiceTransparency(inv)[activeRole] || 0;
       applyInvoiceColorVars(document.getElementById('a4-sheet'), inv);
       syncFabDot(inv);
       const dot = rolesWrap ? rolesWrap.querySelector('[data-color-role="' + activeRole + '"] .ed-color-role-dot') : null;
-      if (dot) dot.style.background = norm;
-      syncWheelControls(norm);
+      if (dot) dot.style.setProperty('--role-dot-color', getCssColorValue(norm, tPct));
+      syncWheelControls(norm, tPct);
       renderSwatches(inv, norm);
+      if (commit) Editor.touch(inv);
+    }
+
+    function applyTransparency(rawPct, commit) {
+      const inv = Editor.active();
+      if (!inv) return;
+      const tPct = Math.max(0, Math.min(100, Math.round(Number(rawPct) || 0)));
+      if (!inv.colorTransparency || typeof inv.colorTransparency !== 'object') inv.colorTransparency = {};
+      if (tPct > 0) {
+        inv.colorTransparency[activeRole] = tPct;
+      } else {
+        delete inv.colorTransparency[activeRole];
+        if (Object.keys(inv.colorTransparency).length === 0) delete inv.colorTransparency;
+      }
+      const colors = getResolvedInvoiceColors(inv);
+      const hex = colors[activeRole] || colors.primary;
+      applyInvoiceColorVars(document.getElementById('a4-sheet'), inv);
+      syncFabDot(inv);
+      const dot = rolesWrap ? rolesWrap.querySelector('[data-color-role="' + activeRole + '"] .ed-color-role-dot') : null;
+      if (dot) dot.style.setProperty('--role-dot-color', getCssColorValue(hex, tPct));
+      syncWheelControls(hex, tPct);
       if (commit) Editor.touch(inv);
     }
 
@@ -12318,10 +12443,11 @@ Minimum version required to store current data is: `+i+`.
         const inv = Editor.active();
         if (!inv) return;
         delete inv.colors;
+        delete inv.colorTransparency;
         applyInvoiceColorVars(document.getElementById('a4-sheet'), inv);
         Editor.touch(inv);
         refresh(inv);
-        UI.toast('Template colours restored to default');
+        UI.toast('Template colours and transparency restored to default');
       });
     }
 
@@ -12364,6 +12490,15 @@ Minimum version required to store current data is: `+i+`.
       valSlider.addEventListener('change', () => {
         const inv = Editor.active();
         if (inv) Editor.touch(inv);
+      });
+    }
+
+    if (transSlider) {
+      transSlider.addEventListener('input', () => {
+        applyTransparency(transSlider.value, false);
+      });
+      transSlider.addEventListener('change', () => {
+        applyTransparency(transSlider.value, true);
       });
     }
 
@@ -13027,18 +13162,6 @@ Minimum version required to store current data is: `+i+`.
 
   // Templates events
   document.getElementById('view-templates').addEventListener('click', (e) => {
-    const tierBtn = e.target.closest('#tpl-tier-filter [data-tier]');
-    if (tierBtn) {
-      state.tplFilter.tier = tierBtn.getAttribute('data-tier');
-      Templates.render();
-      return;
-    }
-    const resetBtn = e.target.closest('[data-tpl-reset]');
-    if (resetBtn) {
-      state.tplFilter.tier = 'all';
-      Templates.render();
-      return;
-    }
     const viewBtn = e.target.closest('[data-view-tpl]');
     if (viewBtn) {
       Templates.openPreview(viewBtn.getAttribute('data-view-tpl'));
@@ -13070,11 +13193,6 @@ Minimum version required to store current data is: `+i+`.
   window.addEventListener('resize', () => {
     if (document.getElementById('tpl-modal-stage')) Templates.fitModalSheet();
   });
-  document.getElementById('tpl-pref-heading').addEventListener('change', (e) => { state.data.settings.headingAlign = e.target.value; Storage.save(); });
-  document.getElementById('tpl-pref-logo').addEventListener('change', (e) => { state.data.settings.logoPos = e.target.value; Storage.save(); });
-  document.getElementById('tpl-show-qr').addEventListener('change', (e) => { state.data.settings.showQrDefault = e.target.checked; Storage.save(); });
-  document.getElementById('tpl-show-sig').addEventListener('change', (e) => { state.data.settings.showSigDefault = e.target.checked; Storage.save(); });
-  document.getElementById('tpl-show-bank').addEventListener('change', (e) => { state.data.settings.showBankDefault = e.target.checked; Storage.save(); });
 
   // Reports events
   document.getElementById('rep-range-filter').addEventListener('click', (e) => {
@@ -13264,37 +13382,64 @@ Minimum version required to store current data is: `+i+`.
     );
   });
 
-  // ================= SCREEN: CUSTOM AMOUNT UPI QR STUDIO =================
+  // ================= SCREEN: CUSTOM PAYMENT QR STUDIO (US USD & INDIA INR) =================
   const QrStudio = {
     KEY: 'mintbill_custom_qr_v1',
+    DEFAULT_LINK_FOOTER: 'Scan with your camera or payment app to pay securely',
+    DEFAULT_UPI_FOOTER: 'Scan using any UPI app to pay securely',
     seq: 0,
     cfg: {
+      mode: 'link',
+      currency: 'USD',
       upiId: '',
+      payTarget: '',
       payeeName: '',
       amount: '',
       note: '',
       headline: 'Scan & Pay',
-      footer: 'Scan using any UPI app to pay securely',
+      footer: 'Scan with your camera or payment app to pay securely',
       style: 'mint',
       showLogo: true,
       showUpi: true,
       showBadge: true,
     },
     inited: false,
+    isUrlTarget(val) {
+      const s = String(val || '').trim();
+      if (!s || /\s/.test(s)) return false;
+      if (/^https?:\/\//i.test(s)) return true;
+      if (s.includes('@')) return false;
+      return /^[a-z0-9-]+(\.[a-z0-9-]+)+([/:?#].*)?$/i.test(s);
+    },
+    formatTargetDisplay(val) {
+      const s = String(val || '').trim();
+      if (!s) return '';
+      return s.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+    },
     loadCfg() {
       const s = state.data.settings || {};
+      const wsCur = getWorkspaceCurrency();
       let saved = {};
       try {
         const raw = localStorage.getItem(this.KEY);
         if (raw) saved = JSON.parse(raw) || {};
       } catch {}
+      const defCurrency = (saved.currency === 'USD' || saved.currency === 'INR') ? saved.currency : wsCur;
+      const defMode = (saved.mode === 'link' || saved.mode === 'upi')
+        ? saved.mode
+        : (defCurrency === 'INR' ? 'upi' : 'link');
+      const finalCur = defMode === 'upi' ? 'INR' : defCurrency;
+      const defaultTarget = s.usdZelle || s.website || '';
       this.cfg = {
+        mode: defMode,
+        currency: finalCur,
         upiId: saved.upiId !== undefined ? saved.upiId : (s.upiId || ''),
+        payTarget: saved.payTarget !== undefined ? saved.payTarget : defaultTarget,
         payeeName: saved.payeeName !== undefined ? saved.payeeName : (s.payeeName || s.companyName || ''),
         amount: saved.amount !== undefined ? saved.amount : '',
         note: saved.note || '',
         headline: saved.headline || 'Scan & Pay',
-        footer: saved.footer || 'Scan using any UPI app to pay securely',
+        footer: saved.footer || (defMode === 'upi' ? this.DEFAULT_UPI_FOOTER : this.DEFAULT_LINK_FOOTER),
         style: 'mint',
         showLogo: saved.showLogo !== false,
         showUpi: saved.showUpi !== false,
@@ -13304,6 +13449,30 @@ Minimum version required to store current data is: `+i+`.
     saveCfg() {
       try { localStorage.setItem(this.KEY, JSON.stringify(this.cfg)); } catch {}
     },
+    syncWorkspaceCurrency(cur) {
+      const nextCur = cur === 'USD' ? 'USD' : 'INR';
+      const s = state.data.settings || {};
+      this.cfg.currency = nextCur;
+      if (nextCur === 'USD') {
+        if (this.cfg.mode === 'upi') {
+          this.cfg.mode = 'link';
+          if (this.cfg.footer === this.DEFAULT_UPI_FOOTER) this.cfg.footer = this.DEFAULT_LINK_FOOTER;
+        }
+        if (!this.cfg.payTarget && (s.usdZelle || s.website)) {
+          this.cfg.payTarget = s.usdZelle || s.website || '';
+        }
+      } else {
+        if (!this.cfg.payTarget && s.upiId) {
+          this.cfg.mode = 'upi';
+          if (this.cfg.footer === this.DEFAULT_LINK_FOOTER) this.cfg.footer = this.DEFAULT_UPI_FOOTER;
+        }
+      }
+      this.saveCfg();
+      if (this.inited) {
+        this.syncInputs();
+        this.render();
+      }
+    },
     open() {
       if (!this.inited) {
         this.loadCfg();
@@ -13312,13 +13481,54 @@ Minimum version required to store current data is: `+i+`.
       } else {
         const s = state.data.settings || {};
         if (!this.cfg.upiId && s.upiId) this.cfg.upiId = s.upiId;
+        if (!this.cfg.payTarget && (s.usdZelle || s.website)) this.cfg.payTarget = s.usdZelle || s.website || '';
         if (!this.cfg.payeeName && (s.payeeName || s.companyName)) this.cfg.payeeName = s.payeeName || s.companyName;
       }
       this.syncInputs();
       this.render();
     },
+    activeTarget() {
+      return this.cfg.mode === 'upi' ? String(this.cfg.upiId || '').trim() : String(this.cfg.payTarget || '').trim();
+    },
+    renderPresetChips() {
+      const wrap = document.getElementById('qr-presets');
+      if (!wrap) return;
+      const isUsd = this.cfg.currency === 'USD';
+      const amounts = isUsd ? ['', '25', '50', '100', '250', '500'] : ['', '100', '500', '1000', '2500', '5000'];
+      wrap.innerHTML = amounts.map((amt) => {
+        const label = amt === '' ? 'Open' : (isUsd ? ('$' + Number(amt).toLocaleString('en-US')) : ('₹' + Number(amt).toLocaleString('en-IN')));
+        return '<button type="button" class="qr-preset-chip" data-qr-amt="' + amt + '">' + label + '</button>';
+      }).join('');
+      this.syncPresetChips();
+    },
+    syncModeUi() {
+      const isUpi = this.cfg.mode === 'upi';
+      const isUsd = this.cfg.currency === 'USD';
+      document.querySelectorAll('#qr-mode-seg [data-qr-mode]').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-qr-mode') === this.cfg.mode);
+      });
+      document.querySelectorAll('#qr-cur-seg [data-qr-cur]').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-qr-cur') === this.cfg.currency);
+      });
+      const lbl = document.getElementById('qr-target-label');
+      const inp = document.getElementById('qr-upi-id');
+      const hint = document.getElementById('qr-target-hint');
+      const amtLbl = document.getElementById('qr-amount-lbl');
+      const showUpiLbl = document.getElementById('qr-show-upi-lbl');
+      const copyBtn = document.getElementById('qr-btn-copy-link');
+      if (lbl) lbl.textContent = isUpi ? 'UPI ID *' : 'Payment Link or Handle *';
+      if (inp) inp.placeholder = isUpi ? 'yourname@upi' : 'https://paypal.me/you or pay@biz.com';
+      if (hint) hint.textContent = isUpi
+        ? 'Indian VPA / UPI ID (e.g. yourname@okaxis).'
+        : 'Stripe, PayPal, Venmo, Cash App URL, or Zelle email/phone.';
+      if (amtLbl) amtLbl.textContent = isUsd ? 'Amount (USD $)' : 'Amount (INR ₹)';
+      if (showUpiLbl) showUpiLbl.textContent = isUpi ? 'Show UPI ID' : 'Show Payment ID';
+      if (copyBtn) copyBtn.textContent = isUpi ? 'Copy UPI Link' : (this.isUrlTarget(this.activeTarget()) || !this.activeTarget() ? 'Copy Payment Link' : 'Copy Payment Details');
+      this.renderPresetChips();
+    },
     syncInputs() {
-      document.getElementById('qr-upi-id').value = this.cfg.upiId;
+      this.syncModeUi();
+      document.getElementById('qr-upi-id').value = this.cfg.mode === 'upi' ? (this.cfg.upiId || '') : (this.cfg.payTarget || '');
       document.getElementById('qr-payee').value = this.cfg.payeeName;
       document.getElementById('qr-amount').value = this.cfg.amount;
       document.getElementById('qr-note').value = this.cfg.note;
@@ -13337,64 +13547,183 @@ Minimum version required to store current data is: `+i+`.
       });
     },
     buildUri() {
-      const pa = String(this.cfg.upiId || '').trim();
-      if (!pa || !Utils.isValidUpi(pa)) return '';
       const rawAmt = String(this.cfg.amount || '').trim();
       if (rawAmt !== '') {
         const checkAmt = parseFloat(rawAmt);
         if (!Number.isFinite(checkAmt) || checkAmt < 0) return '';
       }
-      const pn = String(this.cfg.payeeName || state.data.settings.companyName || pa).trim();
-      const parts = ['pa=' + encodeURIComponent(pa), 'pn=' + encodeURIComponent(pn)];
       const num = parseFloat(rawAmt);
-      if (Number.isFinite(num) && num > 0) parts.push('am=' + num.toFixed(2));
-      parts.push('cu=INR');
+      const hasAmt = Number.isFinite(num) && num > 0;
+      const pn = String(this.cfg.payeeName || state.data.settings.companyName || '').trim();
       const tn = String(this.cfg.note || '').trim();
-      if (tn) parts.push('tn=' + encodeURIComponent(tn));
-      return 'upi://pay?' + parts.join('&');
+
+      if (this.cfg.mode === 'upi') {
+        const pa = String(this.cfg.upiId || '').trim();
+        if (!pa || !Utils.isValidUpi(pa)) return '';
+        const parts = ['pa=' + encodeURIComponent(pa), 'pn=' + encodeURIComponent(pn || pa)];
+        if (hasAmt) parts.push('am=' + num.toFixed(2));
+        parts.push('cu=INR');
+        if (tn) parts.push('tn=' + encodeURIComponent(tn));
+        return 'upi://pay?' + parts.join('&');
+      }
+
+      const target = String(this.cfg.payTarget || '').trim();
+      if (!target) return '';
+      if (this.isUrlTarget(target)) {
+        return /^https?:\/\//i.test(target) ? target : ('https://' + target);
+      }
+      const lines = [];
+      if (pn) lines.push('Pay: ' + pn);
+      lines.push('To: ' + target);
+      if (hasAmt) lines.push('Amount: ' + Utils.money(num, this.cfg.currency));
+      if (tn) lines.push('Note: ' + tn);
+      return lines.join('\n');
+    },
+    uploadedLogoSrc() {
+      const s = state.data && state.data.settings;
+      return (s && s.logoDataUrl) ? String(s.logoDataUrl) : '';
     },
     logoSrc() {
-      return (this.cfg.showLogo && state.data.settings && state.data.settings.logoDataUrl) || '';
+      return this.cfg.showLogo ? this.uploadedLogoSrc() : '';
+    },
+    defaultBrandIconSvg(size) {
+      const sz = size || 34;
+      return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 100 100" fill="none" aria-hidden="true">' +
+        '<path d="M50 10 86 34 73 79 27 79 14 34Z" fill="#14A44A" />' +
+        '<path d="M50 10 50 50 14 34Z" fill="#CDEBDD" />' +
+        '<path d="M50 50 86 34 73 79Z" fill="#222222" />' +
+      '</svg>';
+    },
+    syncLogoControl() {
+      const uploaded = this.uploadedLogoSrc();
+      const mini = document.getElementById('qr-logo-mini');
+      const btn = document.getElementById('qr-logo-btn');
+      const rm = document.getElementById('qr-logo-rm');
+      if (mini) {
+        mini.innerHTML = uploaded
+          ? '<img src="' + Utils.esc(uploaded) + '" alt="Company Logo" />'
+          : '';
+      }
+      if (btn) btn.textContent = uploaded ? 'Change Logo' : 'Upload Logo';
+      if (rm) rm.hidden = !uploaded;
+    },
+    renderPosterAppsRow() {
+      const row = document.getElementById('qr-apps-row');
+      if (!row) return;
+      if (this.cfg.mode === 'upi') {
+        row.innerHTML =
+          '<span class="qr-app-chip"><span class="qr-app-text">' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+              '<path d="M21.6 12.2c0-.7-.1-1.3-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3Z" fill="#4285F4"/>' +
+              '<path d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.7 19.7 8.1 22 12 22Z" fill="#34A853"/>' +
+              '<path d="M6.4 13.9c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V7.5H3.1C2.4 8.9 2 10.4 2 12s.4 3.1 1.1 4.5l3.3-2.6Z" fill="#FBBC05"/>' +
+              '<path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 3 14.7 2 12 2 8.1 2 4.7 4.3 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6Z" fill="#EA4335"/>' +
+            '</svg>' +
+            '<span style="color:#3C4043">GPay</span>' +
+          '</span></span>' +
+          '<span class="qr-app-chip"><span class="qr-app-text">' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+              '<circle cx="12" cy="12" r="10.5" fill="#5F259F"/>' +
+              '<path d="M9.5 7.5h4.2c1.8 0 3 1 3 2.6 0 1.7-1.2 2.7-3 2.7h-2v3.7H9.5V7.5Zm2.2 1.8v1.8h1.8c.7 0 1.1-.3 1.1-.9s-.4-.9-1.1-.9h-1.8Z" fill="#FFFFFF"/>' +
+            '</svg>' +
+            '<span style="color:#5F259F">PhonePe</span>' +
+          '</span></span>' +
+          '<span class="qr-app-chip"><span class="qr-app-text">' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+              '<rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#002970"/>' +
+              '<path d="M6.5 14.5h11v2.5h-11v-2.5Z" fill="#00BAF2"/>' +
+              '<path d="M7.5 7h5.2c1.8 0 3 .9 3 2.4 0 1.6-1.2 2.5-3 2.5H9.8V14H7.5V7Zm2.3 1.6v1.7h2.5c.6 0 1-.3 1-.85s-.4-.85-1-.85H9.8Z" fill="#FFFFFF"/>' +
+            '</svg>' +
+            '<span><span style="color:#002970">Pay</span><span style="color:#00BAF2">tm</span></span>' +
+          '</span></span>' +
+          '<span class="qr-app-chip"><span class="qr-app-text">' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+              '<path d="M6 4.5 14 12 6 19.5V4.5Z" fill="#F37021"/>' +
+              '<path d="M11 4.5 19 12l-8 7.5V4.5Z" fill="#008C45" opacity="0.92"/>' +
+            '</svg>' +
+            '<span style="color:#1E293B">BHIM</span>' +
+          '</span></span>';
+      } else {
+        row.innerHTML =
+          '<span class="qr-app-chip"><span class="qr-app-text">' +
+            '<svg width="14" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+              '<path d="M7.5 3h6.8c3.1 0 5 1.6 4.5 4.5-.6 3.5-3 5.2-6.4 5.2H10l-1.1 6.3H5.2L7.5 3Z" fill="#003087"/>' +
+              '<path d="M10.4 7.5h5.8c2.6 0 4.2 1.3 3.7 3.8-.5 3-2.5 4.4-5.4 4.4h-2.1l-.9 5.3H8.3l2.1-13.5Z" fill="#0079C1" opacity="0.92"/>' +
+            '</svg>' +
+            '<span><span style="color:#003087">Pay</span><span style="color:#0079C1">Pal</span></span>' +
+          '</span></span>' +
+          '<span class="qr-app-chip"><span class="qr-app-text">' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+              '<rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#635BFF"/>' +
+              '<path d="M11.6 9.2c0-.8.7-1.1 1.7-1.1 1.4 0 2.9.4 4.1 1.1V6.1c-1.3-.5-2.7-.8-4.1-.8-3.3 0-5.5 1.7-5.5 4.5 0 4.4 6 3.7 6 5.6 0 .9-.8 1.2-1.9 1.2-1.6 0-3.3-.6-4.7-1.4v3.2c1.5.6 3.1.9 4.7.9 3.4 0 5.7-1.7 5.7-4.5-.1-4.8-6-3.9-6-5.6Z" fill="#FFFFFF"/>' +
+            '</svg>' +
+            '<span style="color:#0A2540">Stripe</span>' +
+          '</span></span>' +
+          '<span class="qr-app-chip"><span class="qr-app-text">' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+              '<rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#6D1ED4"/>' +
+              '<path d="M7.5 8h9l-8.8 8h9.1" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<path d="M12 5.2v2.4M12 16.4v2.4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>' +
+            '</svg>' +
+            '<span style="color:#6D1ED4">Zelle</span>' +
+          '</span></span>' +
+          '<span class="qr-app-chip"><span class="qr-app-text">' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+              '<rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#008CFF"/>' +
+              '<path d="M16.6 6.5c.4.8.6 1.6.6 2.6 0 3.2-2.7 7.4-4.9 10.2H7.6L5.8 7l3.9-.4 1 7.9c1-1.6 2.2-4.1 2.2-5.8 0-.9-.2-1.6-.4-2.1l4.1-.1Z" fill="#FFFFFF"/>' +
+            '</svg>' +
+            '<span style="color:#008CFF">Venmo</span>' +
+          '</span></span>';
+      }
     },
     render() {
       const poster = document.getElementById('qr-poster');
       poster.className = 'qr-poster style-mint';
+      const isUpi = this.cfg.mode === 'upi';
+      const cur = isUpi ? 'INR' : (this.cfg.currency === 'USD' ? 'USD' : 'INR');
 
-      const pa = String(this.cfg.upiId || '').trim();
+      const target = this.activeTarget();
       const rawAmt = String(this.cfg.amount || '').trim();
-      const upiOk = !pa || Utils.isValidUpi(pa);
+      const targetOk = isUpi ? (!target || Utils.isValidUpi(target)) : true;
       const amtNum = parseFloat(rawAmt);
       const amtOk = rawAmt === '' || (Number.isFinite(amtNum) && amtNum >= 0);
-      Utils.setFieldErr('qr-upi-id', 'qr-upi-error', upiOk ? '' : 'Enter a valid UPI ID (e.g. yourname@okaxis).');
+      Utils.setFieldErr('qr-upi-id', 'qr-upi-error', targetOk ? '' : 'Enter a valid UPI ID (e.g. yourname@okaxis).');
       Utils.setFieldErr('qr-amount', 'qr-amt-error', amtOk ? '' : 'Amount must be 0 or a positive number.');
 
+      const copyBtn = document.getElementById('qr-btn-copy-link');
+      if (copyBtn) copyBtn.textContent = isUpi ? 'Copy UPI Link' : (this.isUrlTarget(target) || !target ? 'Copy Payment Link' : 'Copy Payment Details');
+
+      this.syncLogoControl();
       const brandBox = document.getElementById('qr-poster-brand');
       const logo = this.logoSrc();
-      if (logo) {
-        brandBox.innerHTML = '<img src="' + logo + '" alt="Logo" />';
-      } else {
-        brandBox.innerHTML =
-          '<svg width="34" height="34" viewBox="0 0 100 100" fill="none" aria-hidden="true">' +
-            '<path d="M50 10 86 34 73 79 27 79 14 34Z" fill="#14A44A" />' +
-            '<path d="M50 10 50 50 14 34Z" fill="#CDEBDD" />' +
-            '<path d="M50 50 86 34 73 79Z" fill="#222222" />' +
-          '</svg>';
+      brandBox.hidden = !this.cfg.showLogo;
+      brandBox.classList.toggle('has-company-logo', Boolean(logo));
+      if (this.cfg.showLogo) {
+        if (logo) {
+          brandBox.innerHTML = '<img src="' + Utils.esc(logo) + '" alt="Company Logo" />';
+        } else {
+          brandBox.innerHTML = this.defaultBrandIconSvg(34);
+        }
       }
 
       const num = parseFloat(this.cfg.amount);
       const hasAmt = amtOk && Number.isFinite(num) && num > 0;
       const badge = document.getElementById('qr-poster-badge');
       badge.hidden = !this.cfg.showBadge;
-      badge.textContent = hasAmt ? 'FIXED AMOUNT · UPI' : 'UPI PAYMENT';
+      if (isUpi) {
+        badge.textContent = hasAmt ? 'FIXED AMOUNT · UPI' : 'UPI PAYMENT';
+      } else {
+        badge.textContent = hasAmt ? ('FIXED AMOUNT · ' + cur) : ('PAYMENT QR · ' + cur);
+      }
 
       document.getElementById('qr-poster-title').textContent = (this.cfg.headline || 'Scan & Pay').trim();
-      document.getElementById('qr-poster-payee').textContent = (this.cfg.payeeName || this.cfg.upiId || 'Your Business Name').trim();
+      document.getElementById('qr-poster-payee').textContent = (this.cfg.payeeName || this.formatTargetDisplay(target) || 'Your Business Name').trim();
 
       const amtLbl = document.getElementById('qr-poster-amt-lbl');
       const amtEl = document.getElementById('qr-poster-amount');
       if (hasAmt) {
         amtLbl.textContent = 'AMOUNT TO PAY';
-        amtEl.textContent = Utils.money(num, 'INR');
+        amtEl.textContent = Utils.money(num, cur);
         amtEl.classList.remove('is-open');
       } else {
         amtLbl.textContent = 'OPEN AMOUNT';
@@ -13403,15 +13732,18 @@ Minimum version required to store current data is: `+i+`.
       }
 
       const upiPill = document.getElementById('qr-poster-upi-pill');
-      upiPill.hidden = !this.cfg.showUpi || !pa;
-      upiPill.textContent = pa;
+      const displayTarget = isUpi ? target : this.formatTargetDisplay(target);
+      upiPill.hidden = !this.cfg.showUpi || !displayTarget;
+      upiPill.textContent = displayTarget;
 
       const noteEl = document.getElementById('qr-poster-note');
       const note = String(this.cfg.note || '').trim();
       noteEl.hidden = !note;
       noteEl.textContent = note ? 'Note: ' + note : '';
 
-      document.getElementById('qr-poster-footer').textContent = (this.cfg.footer || 'Scan using any UPI app to pay securely').trim();
+      const fallbackFoot = isUpi ? this.DEFAULT_UPI_FOOTER : this.DEFAULT_LINK_FOOTER;
+      document.getElementById('qr-poster-footer').textContent = (this.cfg.footer || fallbackFoot).trim();
+      this.renderPosterAppsRow();
 
       const uri = this.buildUri();
       const uriPrev = document.getElementById('qr-uri-preview');
@@ -13420,18 +13752,20 @@ Minimum version required to store current data is: `+i+`.
 
       const box = document.getElementById('qr-live-box');
       const seq = ++this.seq;
-      if (!pa) {
-        box.innerHTML = '<div class="qr-empty-box"><strong style="color:var(--dark)">Enter your UPI ID</strong><span>e.g. name@okaxis</span></div>';
+      if (!target) {
+        box.innerHTML = isUpi
+          ? '<div class="qr-empty-box"><strong style="color:var(--dark)">Enter your UPI ID</strong><span>e.g. name@okaxis</span></div>'
+          : '<div class="qr-empty-box"><strong style="color:var(--dark)">Enter Payment Link or ID</strong><span>PayPal, Stripe, Zelle, Venmo...</span></div>';
         return;
       }
-      if (!upiOk || !amtOk || !uri || !window.__MintQR) {
-        box.innerHTML = '<div class="qr-empty-box"><strong style="color:var(--dark)">Check Payment Details</strong><span>' + (!upiOk ? 'Invalid UPI ID format' : 'Enter a positive amount') + '</span></div>';
+      if (!targetOk || !amtOk || !uri || !window.__MintQR) {
+        box.innerHTML = '<div class="qr-empty-box"><strong style="color:var(--dark)">Check Payment Details</strong><span>' + (!targetOk ? 'Invalid UPI ID format' : 'Enter a positive amount') + '</span></div>';
         return;
       }
       window.__MintQR.toString(uri, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#222222', light: '#FFFFFF' } }, (err, svg) => {
         if (seq !== this.seq || !box) return;
         box.innerHTML = err || !svg
-          ? '<div class="qr-empty-box"><strong style="color:var(--dark)">Could not render QR</strong><span>Check your UPI ID</span></div>'
+          ? '<div class="qr-empty-box"><strong style="color:var(--dark)">Could not render QR</strong><span>Check your payment details</span></div>'
           : svg;
       });
     },
@@ -13444,10 +13778,89 @@ Minimum version required to store current data is: `+i+`.
       ctx.arcTo(x, y, x + w, y, r);
       ctx.closePath();
     },
-    async buildPosterCanvas() {
+    async capturePosterCanvas() {
+      const isUpi = this.cfg.mode === 'upi';
       const uri = this.buildUri();
       if (!uri || !window.__MintQR) {
-        UI.toast('Enter a valid UPI ID first.');
+        UI.toast(isUpi ? 'Enter a valid UPI ID first.' : 'Enter a payment link or handle first.');
+        return null;
+      }
+      const poster = document.getElementById('qr-poster');
+      if (!poster) return this.buildPosterCanvas();
+
+      // Ensure live DOM poster reflects latest cfg before cloning
+      this.render();
+
+      try {
+        if (!window.html2canvas && typeof Editor !== 'undefined' && Editor._loadScript) {
+          await Editor._loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+        }
+        if (window.html2canvas) {
+          const host = document.createElement('div');
+          host.style.cssText = 'position:fixed;left:-10000px;top:0;width:458px;padding:24px;background:#FFFFFF;box-sizing:border-box;z-index:-1;pointer-events:none;';
+          const clone = poster.cloneNode(true);
+          clone.id = 'qr-poster-export-clone';
+          clone.style.width = '410px';
+          clone.style.maxWidth = '410px';
+          clone.style.margin = '0 auto';
+          clone.style.boxShadow = 'none';
+          clone.style.transform = 'none';
+
+          // Make every inline SVG carry explicit pixel dimensions for html2canvas
+          clone.querySelectorAll('svg').forEach((svg) => {
+            const w = svg.getAttribute('width');
+            const h = svg.getAttribute('height');
+            if (w && !svg.style.width) svg.style.width = w + 'px';
+            if (h && !svg.style.height) svg.style.height = h + 'px';
+          });
+
+          // Render razor-sharp QR canvas inside the clone
+          const liveBox = clone.querySelector('#qr-live-box');
+          if (liveBox) {
+            liveBox.innerHTML = '';
+            const qrCanvas = document.createElement('canvas');
+            await new Promise((resolve, reject) => {
+              window.__MintQR.toCanvas(qrCanvas, uri, {
+                width: 440,
+                margin: 1,
+                errorCorrectionLevel: 'M',
+                color: { dark: '#222222', light: '#FFFFFF' },
+              }, (err) => (err ? reject(err) : resolve()));
+            });
+            qrCanvas.style.cssText = 'width:100%;height:100%;display:block;';
+            liveBox.appendChild(qrCanvas);
+          }
+
+          host.appendChild(clone);
+          document.body.appendChild(host);
+          try {
+            if (document.fonts && document.fonts.ready) {
+              await document.fonts.ready;
+            }
+            const captured = await window.html2canvas(host, {
+              scale: 2.5,
+              useCORS: true,
+              backgroundColor: '#FFFFFF',
+              width: 458,
+              height: Math.ceil(host.scrollHeight),
+              windowWidth: 458,
+            });
+            // Verify canvas isn't tainted before returning
+            captured.toDataURL('image/png');
+            return captured;
+          } finally {
+            host.remove();
+          }
+        }
+      } catch {}
+      return this.buildPosterCanvas();
+    },
+    async buildPosterCanvas() {
+      const isUpi = this.cfg.mode === 'upi';
+      const cur = isUpi ? 'INR' : (this.cfg.currency === 'USD' ? 'USD' : 'INR');
+      const uri = this.buildUri();
+      if (!uri || !window.__MintQR) {
+        UI.toast(isUpi ? 'Enter a valid UPI ID first.' : 'Enter a payment link or handle first.');
         return null;
       }
       const W = 1080, H = 1350;
@@ -13481,72 +13894,80 @@ Minimum version required to store current data is: `+i+`.
       ctx.fillRect(cx, cy + hh - 2, cw, 2);
 
       // Brand / Logo box
-      const bx = W / 2 - 52, by = cy + 48, bs = 104;
-      ctx.save();
-      this.drawRoundRect(ctx, bx, by, bs, bs, 26);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = 'rgba(34,34,34,0.08)';
-      ctx.stroke();
-      ctx.clip();
-      const logo = this.logoSrc();
-      let drewLogo = false;
-      if (logo) {
-        try {
-          const img = await new Promise((resolve, reject) => {
-            const im = new Image();
-            im.onload = () => resolve(im);
-            im.onerror = reject;
-            im.src = logo;
-          });
-          const pad = 12;
-          const scale = Math.min((bs - pad * 2) / img.width, (bs - pad * 2) / img.height);
-          const dw = img.width * scale, dh = img.height * scale;
-          ctx.drawImage(img, bx + (bs - dw) / 2, by + (bs - dh) / 2, dw, dh);
-          drewLogo = true;
-        } catch {}
+      if (this.cfg.showLogo) {
+        const bx = W / 2 - 52, by = cy + 48, bs = 104;
+        ctx.save();
+        this.drawRoundRect(ctx, bx, by, bs, bs, 26);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(34,34,34,0.08)';
+        ctx.stroke();
+        ctx.clip();
+        const logo = this.logoSrc();
+        let drewLogo = false;
+        if (logo) {
+          try {
+            const img = await new Promise((resolve, reject) => {
+              const im = new Image();
+              im.onload = () => resolve(im);
+              im.onerror = reject;
+              im.src = logo;
+            });
+            const iw = img.naturalWidth || img.width || bs;
+            const ih = img.naturalHeight || img.height || bs;
+            const pad = 10;
+            const scale = Math.min((bs - pad * 2) / iw, (bs - pad * 2) / ih);
+            const dw = iw * scale, dh = ih * scale;
+            ctx.drawImage(img, bx + (bs - dw) / 2, by + (bs - dh) / 2, dw, dh);
+            drewLogo = true;
+          } catch {}
+        }
+        if (!drewLogo) {
+          // Draw crisp InvoiceMafia faceted pentagon mark
+          const s = 0.78;
+          const ox = bx + (bs - 100 * s) / 2;
+          const oy = by + (bs - 100 * s) / 2;
+          const pt = (x, y) => [ox + x * s, oy + y * s];
+          ctx.fillStyle = '#14A44A';
+          ctx.beginPath();
+          ctx.moveTo(...pt(50, 10));
+          ctx.lineTo(...pt(86, 34));
+          ctx.lineTo(...pt(73, 79));
+          ctx.lineTo(...pt(27, 79));
+          ctx.lineTo(...pt(14, 34));
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#CDEBDD';
+          ctx.beginPath();
+          ctx.moveTo(...pt(50, 10));
+          ctx.lineTo(...pt(50, 50));
+          ctx.lineTo(...pt(14, 34));
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#222222';
+          ctx.beginPath();
+          ctx.moveTo(...pt(50, 50));
+          ctx.lineTo(...pt(86, 34));
+          ctx.lineTo(...pt(73, 79));
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
       }
-      if (!drewLogo) {
-        // Draw crisp InvoiceMafia faceted pentagon mark
-        const s = 0.78;
-        const ox = bx + (bs - 100 * s) / 2;
-        const oy = by + (bs - 100 * s) / 2;
-        const pt = (x, y) => [ox + x * s, oy + y * s];
-        ctx.fillStyle = '#14A44A';
-        ctx.beginPath();
-        ctx.moveTo(...pt(50, 10));
-        ctx.lineTo(...pt(86, 34));
-        ctx.lineTo(...pt(73, 79));
-        ctx.lineTo(...pt(27, 79));
-        ctx.lineTo(...pt(14, 34));
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#CDEBDD';
-        ctx.beginPath();
-        ctx.moveTo(...pt(50, 10));
-        ctx.lineTo(...pt(50, 50));
-        ctx.lineTo(...pt(14, 34));
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#222222';
-        ctx.beginPath();
-        ctx.moveTo(...pt(50, 50));
-        ctx.lineTo(...pt(86, 34));
-        ctx.lineTo(...pt(73, 79));
-        ctx.closePath();
-        ctx.fill();
-      }
-      ctx.restore();
 
       const num = parseFloat(this.cfg.amount);
       const hasAmt = Number.isFinite(num) && num > 0;
       const sans = '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
       const mono = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+      const target = this.activeTarget();
+      const displayTarget = isUpi ? target : this.formatTargetDisplay(target);
 
       // Status pill
       if (this.cfg.showBadge) {
-        const badgeText = hasAmt ? 'FIXED AMOUNT · UPI' : 'UPI PAYMENT';
+        const badgeText = isUpi
+          ? (hasAmt ? 'FIXED AMOUNT · UPI' : 'UPI PAYMENT')
+          : (hasAmt ? ('FIXED AMOUNT · ' + cur) : ('PAYMENT QR · ' + cur));
         ctx.font = '600 21px ' + sans;
         const bw = ctx.measureText(badgeText).width + 44;
         this.drawRoundRect(ctx, W / 2 - bw / 2, cy + 174, bw, 42, 21);
@@ -13570,7 +13991,7 @@ Minimum version required to store current data is: `+i+`.
 
       ctx.fillStyle = 'rgba(34,34,34,0.72)';
       ctx.font = '500 29px ' + sans;
-      ctx.fillText((this.cfg.payeeName || this.cfg.upiId || 'Your Business').trim().slice(0, 36), W / 2, cy + 314);
+      ctx.fillText((this.cfg.payeeName || displayTarget || 'Your Business').trim().slice(0, 36), W / 2, cy + 314);
 
       // Amount section
       ctx.fillStyle = 'rgba(34,34,34,0.50)';
@@ -13580,7 +14001,7 @@ Minimum version required to store current data is: `+i+`.
       if (hasAmt) {
         ctx.fillStyle = '#14A44A';
         ctx.font = '600 64px ' + mono;
-        ctx.fillText(Utils.money(num, 'INR'), W / 2, cy + 468);
+        ctx.fillText(Utils.money(num, cur), W / 2, cy + 468);
       } else {
         ctx.fillStyle = '#222222';
         ctx.font = '600 42px ' + sans;
@@ -13624,12 +14045,12 @@ Minimum version required to store current data is: `+i+`.
       });
       ctx.drawImage(qrCanvas, qx + (qBox - 384) / 2, qy + (qBox - 384) / 2, 384, 384);
 
-      // UPI ID pill & Note
+      // Target ID pill & Note
       let metaY = qy + qBox + 48;
-      const pa = String(this.cfg.upiId || '').trim();
-      if (this.cfg.showUpi && pa) {
+      if (this.cfg.showUpi && displayTarget) {
         ctx.font = '500 25px ' + mono;
-        const pw = Math.min(cw - 80, ctx.measureText(pa).width + 64);
+        const shown = displayTarget.slice(0, 38);
+        const pw = Math.min(cw - 80, ctx.measureText(shown).width + 64);
         this.drawRoundRect(ctx, W / 2 - pw / 2, metaY - 30, pw, 54, 27);
         ctx.fillStyle = 'rgba(205,235,221,0.45)';
         ctx.fill();
@@ -13639,7 +14060,7 @@ Minimum version required to store current data is: `+i+`.
         ctx.fillStyle = '#222222';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(pa.slice(0, 38), W / 2, metaY - 3);
+        ctx.fillText(shown, W / 2, metaY - 3);
         metaY += 56;
       }
 
@@ -13658,83 +14079,198 @@ Minimum version required to store current data is: `+i+`.
       ctx.fillStyle = '#E5E5E5';
       ctx.fillRect(cx, fy, cw, 2);
 
+      const fallbackFoot = isUpi ? this.DEFAULT_UPI_FOOTER : this.DEFAULT_LINK_FOOTER;
       ctx.fillStyle = 'rgba(34,34,34,0.66)';
       ctx.font = '500 22px ' + sans;
       ctx.textBaseline = 'alphabetic';
-      ctx.fillText((this.cfg.footer || 'Scan using any UPI app to pay securely').trim().slice(0, 56), W / 2, fy + 40);
+      ctx.fillText((this.cfg.footer || fallbackFoot).trim().slice(0, 56), W / 2, fy + 40);
 
-      const appLogos = [
-        { name: 'Google Pay', url: 'https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg', maxW: 112, maxH: 30 },
-        { name: 'PhonePe', url: 'https://upload.wikimedia.org/wikipedia/commons/7/71/PhonePe_Logo.svg', maxW: 124, maxH: 32 },
-        { name: 'Paytm', url: 'https://upload.wikimedia.org/wikipedia/commons/2/24/Paytm_Logo_%28standalone%29.svg', maxW: 102, maxH: 26 },
-        { name: 'BHIM', url: 'https://upload.wikimedia.org/wikipedia/commons/6/65/BHIM_logo.svg', maxW: 108, maxH: 30 },
-      ];
-      const loadedApps = await Promise.all(appLogos.map((app) => new Promise((resolve) => {
-        const im = new Image();
-        im.crossOrigin = 'anonymous';
-        im.referrerPolicy = 'no-referrer';
-        const timer = setTimeout(() => resolve({ app, img: null }), 4000);
-        im.onload = () => { clearTimeout(timer); resolve({ app, img: im }); };
-        im.onerror = () => { clearTimeout(timer); resolve({ app, img: null }); };
-        im.src = app.url;
-      })));
+      if (isUpi) {
+        const appLogos = [
+          { name: 'Google Pay', url: 'https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg', maxW: 112, maxH: 30 },
+          { name: 'PhonePe', url: 'https://upload.wikimedia.org/wikipedia/commons/7/71/PhonePe_Logo.svg', maxW: 124, maxH: 32 },
+          { name: 'Paytm', url: 'https://upload.wikimedia.org/wikipedia/commons/2/24/Paytm_Logo_%28standalone%29.svg', maxW: 102, maxH: 26 },
+          { name: 'BHIM', url: 'https://upload.wikimedia.org/wikipedia/commons/6/65/BHIM_logo.svg', maxW: 108, maxH: 30 },
+        ];
+        const loadedApps = await Promise.all(appLogos.map((app) => new Promise((resolve) => {
+          const im = new Image();
+          im.crossOrigin = 'anonymous';
+          im.referrerPolicy = 'no-referrer';
+          const timer = setTimeout(() => resolve({ app, img: null }), 4000);
+          im.onload = () => { clearTimeout(timer); resolve({ app, img: im }); };
+          im.onerror = () => { clearTimeout(timer); resolve({ app, img: null }); };
+          im.src = app.url;
+        })));
 
-      const chipH = 54, chipW = 156, chipGap = 16;
-      const totalChipsW = chipW * loadedApps.length + chipGap * (loadedApps.length - 1);
-      let ax = W / 2 - totalChipsW / 2;
-      const ay = fy + 58;
-      loadedApps.forEach(({ app, img }) => {
-        this.drawRoundRect(ctx, ax, ay, chipW, chipH, 14);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#E5E5E5';
-        ctx.stroke();
-        if (img && img.naturalWidth && img.naturalHeight) {
-          const scale = Math.min(app.maxW / img.naturalWidth, app.maxH / img.naturalHeight);
-          const dw = img.naturalWidth * scale;
-          const dh = img.naturalHeight * scale;
-          ctx.drawImage(img, ax + (chipW - dw) / 2, ay + (chipH - dh) / 2, dw, dh);
-        } else {
-          ctx.fillStyle = 'rgba(34,34,34,0.72)';
-          ctx.font = '500 18px ' + sans;
-          ctx.textAlign = 'center';
+        const chipH = 54, chipW = 156, chipGap = 16;
+        const totalChipsW = chipW * loadedApps.length + chipGap * (loadedApps.length - 1);
+        let ax = W / 2 - totalChipsW / 2;
+        const ay = fy + 58;
+        loadedApps.forEach(({ app, img }) => {
+          this.drawRoundRect(ctx, ax, ay, chipW, chipH, 14);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#E5E5E5';
+          ctx.stroke();
+          if (img && img.naturalWidth && img.naturalHeight) {
+            const scale = Math.min(app.maxW / img.naturalWidth, app.maxH / img.naturalHeight);
+            const dw = img.naturalWidth * scale;
+            const dh = img.naturalHeight * scale;
+            ctx.drawImage(img, ax + (chipW - dw) / 2, ay + (chipH - dh) / 2, dw, dh);
+          } else {
+            ctx.fillStyle = 'rgba(34,34,34,0.72)';
+            ctx.font = '500 18px ' + sans;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(app.name, ax + chipW / 2, ay + chipH / 2);
+          }
+          ax += chipW + chipGap;
+        });
+      } else {
+        const usChips = [
+          { key: 'paypal', label: 'PayPal', bg: '#003087', accent: '#0079C1', glyph: 'P' },
+          { key: 'stripe', label: 'Stripe', bg: '#635BFF', text: '#0A2540', glyph: 'S' },
+          { key: 'zelle', label: 'Zelle', bg: '#6D1ED4', text: '#6D1ED4', glyph: 'Z' },
+          { key: 'venmo', label: 'Venmo', bg: '#008CFF', text: '#008CFF', glyph: 'V' },
+        ];
+        const chipH = 54, chipW = 176, chipGap = 16;
+        const totalChipsW = chipW * usChips.length + chipGap * (usChips.length - 1);
+        let ax = W / 2 - totalChipsW / 2;
+        const ay = fy + 58;
+        usChips.forEach((chip) => {
+          this.drawRoundRect(ctx, ax, ay, chipW, chipH, 14);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#E5E5E5';
+          ctx.stroke();
+
+          // Brand badge icon
+          const ix = ax + 20, iy = ay + 12, isize = 30;
+          if (chip.key === 'paypal') {
+            this.drawRoundRect(ctx, ix, iy, 22, 24, 5);
+            ctx.fillStyle = '#003087';
+            ctx.fill();
+            this.drawRoundRect(ctx, ix + 7, iy + 6, 22, 24, 5);
+            ctx.fillStyle = '#0079C1';
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '700 17px ' + sans;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('P', ix + 18, iy + 18);
+          } else {
+            this.drawRoundRect(ctx, ix, iy, isize, isize, 8);
+            ctx.fillStyle = chip.bg;
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '700 18px ' + sans;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(chip.glyph, ix + isize / 2, iy + isize / 2 + 1);
+          }
+
+          // Brand wordmark
+          ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
-          ctx.fillText(app.name, ax + chipW / 2, ay + chipH / 2);
-        }
-        ax += chipW + chipGap;
-      });
+          ctx.font = '700 20px ' + sans;
+          if (chip.key === 'paypal') {
+            const tx = ix + 38;
+            ctx.fillStyle = '#003087';
+            ctx.fillText('Pay', tx, ay + chipH / 2 + 1);
+            const pw = ctx.measureText('Pay').width;
+            ctx.fillStyle = '#0079C1';
+            ctx.fillText('Pal', tx + pw, ay + chipH / 2 + 1);
+          } else {
+            ctx.fillStyle = chip.text;
+            ctx.fillText(chip.label, ix + 40, ay + chipH / 2 + 1);
+          }
+          ax += chipW + chipGap;
+        });
+      }
 
       ctx.fillStyle = 'rgba(34,34,34,0.38)';
       ctx.font = '500 18px ' + sans;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'alphabetic';
-      ctx.fillText('InvoiceMafia · Instant UPI', W / 2, fy + 140);
+      ctx.fillText(isUpi ? 'InvoiceMafia · Instant UPI' : 'InvoiceMafia · Payment QR', W / 2, fy + 140);
 
       ctx.restore();
       return canvas;
     },
     filename() {
-      const slug = (this.cfg.payeeName || this.cfg.upiId || 'payment').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'upi';
+      const target = this.activeTarget();
+      const slug = (this.cfg.payeeName || this.formatTargetDisplay(target) || 'payment').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'qr';
       const num = parseFloat(this.cfg.amount);
       const amt = Number.isFinite(num) && num > 0 ? '-' + Math.round(num) : '';
-      return 'invoicemafia-upi-qr-' + slug + amt + '.png';
+      return 'invoicemafia-payment-qr-' + slug + amt + '.png';
     },
     async downloadPng() {
-      const canvas = await this.buildPosterCanvas();
-      if (!canvas) return;
-      const a = document.createElement('a');
-      a.href = canvas.toDataURL('image/png');
-      a.download = this.filename();
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      UI.toast('UPI QR poster image downloaded');
+      const btns = [
+        document.getElementById('qr-btn-download-png'),
+        document.getElementById('qr-btn-download-png-top'),
+        document.getElementById('qr-btn-download-png-prev'),
+      ];
+      btns.forEach((b) => { if (b) b.disabled = true; });
+      try {
+        const canvas = await this.capturePosterCanvas();
+        if (!canvas) return;
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = this.filename();
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        UI.toast('Payment QR poster image downloaded');
+      } finally {
+        btns.forEach((b) => { if (b) b.disabled = false; });
+      }
     },
-    printPdf() {
+    async printPdf() {
+      const isUpi = this.cfg.mode === 'upi';
       if (!this.buildUri()) {
-        UI.toast('Enter a valid UPI ID first.');
+        UI.toast(isUpi ? 'Enter a valid UPI ID first.' : 'Enter a payment link or handle first.');
         return;
+      }
+      const pdfBtns = [
+        document.getElementById('qr-btn-download-pdf'),
+        document.getElementById('qr-btn-download-pdf-prev'),
+      ];
+      pdfBtns.forEach((b) => { if (b) b.disabled = true; });
+      try {
+        const canvas = await this.capturePosterCanvas();
+        if (canvas) {
+          if ((!window.jspdf || !window.jspdf.jsPDF) && typeof Editor !== 'undefined' && Editor._loadScript) {
+            await Editor._loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+          }
+          if (window.jspdf && window.jspdf.jsPDF) {
+            const { jsPDF } = window.jspdf;
+            const isUsd = (this.cfg.currency === 'USD');
+            const format = isUsd ? 'letter' : 'a4';
+            const pageW = isUsd ? 215.9 : 210;
+            const pageH = isUsd ? 279.4 : 297;
+            const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format });
+            const maxW = pageW - 36;
+            const maxH = pageH - 36;
+            const ratio = canvas.width / canvas.height;
+            let drawW = maxW;
+            let drawH = drawW / ratio;
+            if (drawH > maxH) {
+              drawH = maxH;
+              drawW = drawH * ratio;
+            }
+            const x = (pageW - drawW) / 2;
+            const y = (pageH - drawH) / 2;
+            const imgData = canvas.toDataURL('image/png');
+            pdf.addImage(imgData, 'PNG', x, y, drawW, drawH, undefined, 'FAST');
+            pdf.save(this.filename().replace(/\.png$/, '.pdf'));
+            UI.toast('Payment QR poster PDF downloaded');
+            return;
+          }
+        }
+      } catch {} finally {
+        pdfBtns.forEach((b) => { if (b) b.disabled = false; });
       }
       const prevTitle = document.title;
       document.title = this.filename().replace(/\.png$/, '');
@@ -13746,17 +14282,21 @@ Minimum version required to store current data is: `+i+`.
       }, 300);
     },
     async sharePoster() {
+      const isUpi = this.cfg.mode === 'upi';
+      const cur = isUpi ? 'INR' : (this.cfg.currency === 'USD' ? 'USD' : 'INR');
       const uri = this.buildUri();
       if (!uri) {
-        UI.toast('Enter a valid UPI ID first.');
+        UI.toast(isUpi ? 'Enter a valid UPI ID first.' : 'Enter a payment link or handle first.');
         return;
       }
-      const canvas = await this.buildPosterCanvas();
+      const canvas = await this.capturePosterCanvas();
       if (!canvas) return;
       const num = parseFloat(this.cfg.amount);
-      const amtTxt = Number.isFinite(num) && num > 0 ? Utils.money(num, 'INR') : 'any amount';
-      const title = 'Pay ' + (this.cfg.payeeName || this.cfg.upiId) + ' via UPI';
-      const text = 'Scan the QR poster or pay ' + amtTxt + ' to ' + this.cfg.upiId + (this.cfg.note ? ' (' + this.cfg.note + ')' : '') + '.';
+      const amtTxt = Number.isFinite(num) && num > 0 ? Utils.money(num, cur) : 'any amount';
+      const target = this.activeTarget();
+      const payee = this.cfg.payeeName || this.formatTargetDisplay(target);
+      const title = 'Pay ' + payee;
+      const text = 'Scan the QR poster or pay ' + amtTxt + ' via ' + this.formatTargetDisplay(target) + (this.cfg.note ? ' (' + this.cfg.note + ')' : '') + '.';
 
       const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
       const file = blob && typeof File === 'function' ? new File([blob], this.filename(), { type: 'image/png' }) : null;
@@ -13768,7 +14308,8 @@ Minimum version required to store current data is: `+i+`.
           return;
         }
         if (navigator.share) {
-          await navigator.share({ title, text, url: uri });
+          const sharePayload = this.isUrlTarget(target) || isUpi ? { title, text, url: uri } : { title, text };
+          await navigator.share(sharePayload);
           UI.toast('Payment details shared');
           return;
         }
@@ -13783,19 +14324,21 @@ Minimum version required to store current data is: `+i+`.
       a.click();
       a.remove();
       this.copyLink(true);
-      UI.toast('Poster saved & UPI link copied to share');
+      UI.toast('Poster saved & payment details copied to share');
     },
     copyLink(silent) {
+      const isUpi = this.cfg.mode === 'upi';
       const uri = this.buildUri();
       if (!uri) {
-        if (!silent) UI.toast('Enter a valid UPI ID first.');
+        if (!silent) UI.toast(isUpi ? 'Enter a valid UPI ID first.' : 'Enter a payment link or handle first.');
         return;
       }
+      const successMsg = isUpi ? 'UPI payment link copied' : (this.isUrlTarget(this.activeTarget()) ? 'Payment link copied' : 'Payment details copied');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(uri).then(() => {
-          if (!silent) UI.toast('UPI payment link copied');
+          if (!silent) UI.toast(successMsg);
         }).catch(() => {
-          if (!silent) UI.toast('UPI link ready to copy');
+          if (!silent) UI.toast('Payment details ready to copy');
         });
       } else {
         const ta = document.createElement('textarea');
@@ -13806,12 +14349,56 @@ Minimum version required to store current data is: `+i+`.
         ta.select();
         try { document.execCommand('copy'); } catch {}
         ta.remove();
-        if (!silent) UI.toast('UPI payment link copied');
+        if (!silent) UI.toast(successMsg);
       }
     },
     bind() {
+      const modeSeg = document.getElementById('qr-mode-seg');
+      if (modeSeg) {
+        modeSeg.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-qr-mode]');
+          if (!btn) return;
+          const nextMode = btn.getAttribute('data-qr-mode');
+          if (nextMode === this.cfg.mode) return;
+          this.cfg.mode = nextMode;
+          if (nextMode === 'upi') {
+            this.cfg.currency = 'INR';
+            if (this.cfg.footer === this.DEFAULT_LINK_FOOTER) this.cfg.footer = this.DEFAULT_UPI_FOOTER;
+          } else {
+            if (this.cfg.footer === this.DEFAULT_UPI_FOOTER) this.cfg.footer = this.DEFAULT_LINK_FOOTER;
+          }
+          this.saveCfg();
+          this.syncInputs();
+          this.render();
+        });
+      }
+
+      const curSeg = document.getElementById('qr-cur-seg');
+      if (curSeg) {
+        curSeg.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-qr-cur]');
+          if (!btn) return;
+          const nextCur = btn.getAttribute('data-qr-cur') === 'USD' ? 'USD' : 'INR';
+          if (nextCur === this.cfg.currency) return;
+          this.cfg.currency = nextCur;
+          if (nextCur === 'USD' && this.cfg.mode === 'upi') {
+            this.cfg.mode = 'link';
+            if (this.cfg.footer === this.DEFAULT_UPI_FOOTER) this.cfg.footer = this.DEFAULT_LINK_FOOTER;
+          }
+          this.saveCfg();
+          this.syncInputs();
+          this.render();
+        });
+      }
+
+      document.getElementById('qr-upi-id').addEventListener('input', (e) => {
+        if (this.cfg.mode === 'upi') this.cfg.upiId = e.target.value;
+        else this.cfg.payTarget = e.target.value;
+        this.saveCfg();
+        this.render();
+      });
+
       const map = [
-        ['qr-upi-id', 'upiId'],
         ['qr-payee', 'payeeName'],
         ['qr-amount', 'amount'],
         ['qr-note', 'note'],
@@ -13837,6 +14424,44 @@ Minimum version required to store current data is: `+i+`.
         this.render();
       });
 
+      const logoBtn = document.getElementById('qr-logo-btn');
+      const logoFile = document.getElementById('qr-logo-file');
+      const logoRm = document.getElementById('qr-logo-rm');
+      if (logoBtn && logoFile) {
+        logoBtn.addEventListener('click', () => logoFile.click());
+        logoFile.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          e.target.value = '';
+          if (!file) return;
+          if (!/^image\//.test(file.type || '')) {
+            UI.toast('Please choose a valid image file (PNG, JPG, or SVG).');
+            return;
+          }
+          if (file.size > 5 * 1024 * 1024) {
+            UI.toast('Image is too large (max 5 MB). Choose a smaller file.');
+            return;
+          }
+          Utils.compressImage(file, 480, (url) => {
+            state.data.settings.logoDataUrl = url;
+            Storage.save();
+            this.cfg.showLogo = true;
+            this.saveCfg();
+            const chk = document.getElementById('qr-show-logo');
+            if (chk) chk.checked = true;
+            this.render();
+            UI.toast('Company logo updated on QR poster');
+          });
+        });
+      }
+      if (logoRm) {
+        logoRm.addEventListener('click', () => {
+          state.data.settings.logoDataUrl = '';
+          Storage.save();
+          this.render();
+          UI.toast('Company logo removed');
+        });
+      }
+
       [['qr-show-logo', 'showLogo'], ['qr-show-upi', 'showUpi'], ['qr-show-badge', 'showBadge']].forEach(([id, key]) => {
         document.getElementById(id).addEventListener('change', (e) => {
           this.cfg[key] = e.target.checked;
@@ -13847,8 +14472,11 @@ Minimum version required to store current data is: `+i+`.
 
       document.getElementById('qr-btn-download-png').addEventListener('click', () => this.downloadPng());
       document.getElementById('qr-btn-download-png-top').addEventListener('click', () => this.downloadPng());
+      document.getElementById('qr-btn-download-png-prev').addEventListener('click', () => this.downloadPng());
       document.getElementById('qr-btn-download-pdf').addEventListener('click', () => this.printPdf());
+      document.getElementById('qr-btn-download-pdf-prev').addEventListener('click', () => this.printPdf());
       document.getElementById('qr-btn-share').addEventListener('click', () => this.sharePoster());
+      document.getElementById('qr-btn-share-prev').addEventListener('click', () => this.sharePoster());
       document.getElementById('qr-btn-copy-link').addEventListener('click', () => this.copyLink(false));
     },
   };
