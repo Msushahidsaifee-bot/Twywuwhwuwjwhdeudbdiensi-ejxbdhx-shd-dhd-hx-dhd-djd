@@ -13797,7 +13797,8 @@ Minimum version required to store current data is: `+i+`.
         }
         if (window.html2canvas) {
           const host = document.createElement('div');
-          host.style.cssText = 'position:fixed;left:-10000px;top:0;width:458px;padding:24px;background:#FFFFFF;box-sizing:border-box;z-index:-1;pointer-events:none;';
+          host.id = 'qr-poster-export-host';
+          host.style.cssText = 'position:absolute;left:-10000px;top:0;width:458px;padding:24px;background:#FFFFFF;box-sizing:border-box;z-index:-1;pointer-events:none;overflow:visible;';
           const clone = poster.cloneNode(true);
           clone.id = 'qr-poster-export-clone';
           clone.style.width = '410px';
@@ -13805,6 +13806,8 @@ Minimum version required to store current data is: `+i+`.
           clone.style.margin = '0 auto';
           clone.style.boxShadow = 'none';
           clone.style.transform = 'none';
+          clone.style.transition = 'none';
+          clone.style.animation = 'none';
 
           // Make every inline SVG carry explicit pixel dimensions for html2canvas
           clone.querySelectorAll('svg').forEach((svg) => {
@@ -13837,13 +13840,36 @@ Minimum version required to store current data is: `+i+`.
             if (document.fonts && document.fonts.ready) {
               await document.fonts.ready;
             }
+            const imgs = Array.from(clone.querySelectorAll('img'));
+            await Promise.all(imgs.map((img) => img.complete ? Promise.resolve() : new Promise((res) => {
+              img.addEventListener('load', res, { once: true });
+              img.addEventListener('error', res, { once: true });
+            })));
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
             const captured = await window.html2canvas(host, {
-              scale: 2.5,
+              scale: 2,
               useCORS: true,
               backgroundColor: '#FFFFFF',
               width: 458,
-              height: Math.ceil(host.scrollHeight),
               windowWidth: 458,
+              windowHeight: 2000,
+              scrollX: 0,
+              scrollY: 0,
+              onclone: (clonedDoc) => {
+                clonedDoc.documentElement.scrollTop = 0;
+                clonedDoc.body.scrollTop = 0;
+                clonedDoc.documentElement.style.overflow = 'visible';
+                clonedDoc.body.style.overflow = 'visible';
+                clonedDoc.body.style.height = 'auto';
+                const ch = clonedDoc.getElementById('qr-poster-export-host');
+                if (ch) {
+                  ch.style.position = 'absolute';
+                  ch.style.left = '0px';
+                  ch.style.top = '0px';
+                  ch.style.margin = '0';
+                  ch.style.zIndex = '99999';
+                }
+              },
             });
             // Verify canvas isn't tainted before returning
             captured.toDataURL('image/png');
