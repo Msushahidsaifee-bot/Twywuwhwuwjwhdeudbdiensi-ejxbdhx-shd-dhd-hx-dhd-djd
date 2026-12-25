@@ -1,0 +1,94 @@
+      <!-- SCREEN 3: INVOICE MANAGEMENT & ARCHIVE -->
+      <section id="view-invoices" class="ws-content" hidden>
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">All Invoices <span id="inv-count-label" class="text-subtle fw-500" style="font-size:18px"></span></h1>
+            <p class="page-subtitle">Search, filter, sort, duplicate, download, or manage payment statuses.</p>
+          </div>
+          <div class="page-head-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-inv-csv">Export CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-create-quote">+ New Quote</button>
+            <button type="button" class="btn btn-primary" data-action="create-invoice">Create New Invoice</button>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="inv-search" class="input input-sm" placeholder="Search invoice #, quote, or customer..." aria-label="Search invoices" />
+          </div>
+
+          <div class="toolbar-group">
+            <div class="segmented" id="inv-status-filter" role="tablist" aria-label="Status filter">
+              <button type="button" class="seg-btn is-active" data-status="all">All</button>
+              <button type="button" class="seg-btn" data-status="paid">Paid</button>
+              <button type="button" class="seg-btn" data-status="partial">Partial</button>
+              <button type="button" class="seg-btn" data-status="unpaid">Unpaid</button>
+              <button type="button" class="seg-btn" data-status="overdue">Overdue</button>
+            </div>
+            <select id="inv-doc-filter" class="select select-sm" style="width:148px" aria-label="Filter by document type">
+              <option value="all">All Documents</option>
+              <option value="invoice" id="inv-doc-invoice-opt">Tax Invoices</option>
+              <option value="quote">Quotations</option>
+              <option value="credit_note">Credit Notes</option>
+              <option value="recurring">Recurring</option>
+            </select>
+            <select id="inv-category-filter" class="select select-sm" style="width:155px" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+              <option value="business" id="inv-cat-business-opt">Business &amp; GST</option>
+              <option value="freelancing">Freelancing</option>
+              <option value="fashion">Fashion &amp; Apparel</option>
+              <option value="furniture">Furniture &amp; Interiors</option>
+              <option value="agency">Agency &amp; Tech</option>
+              <option value="hospitality">Food &amp; Hospitality</option>
+              <option value="retail">Retail &amp; Store</option>
+              <option value="health">Health &amp; Wellness</option>
+              <option value="events">Events &amp; Photo</option>
+            </select>
+            <select id="inv-date-filter" class="select select-sm" style="width:136px" aria-label="Filter by date range">
+              <option value="all">All Dates</option>
+              <option value="month">This Month</option>
+              <option value="last_month">Last Month</option>
+              <option value="year">This Year</option>
+            </select>
+            <select id="inv-sort" class="select select-sm" style="width:155px" aria-label="Sort invoices">
+              <option value="date_desc">Date: Newest</option>
+              <option value="date_asc">Date: Oldest</option>
+              <option value="amount_desc">Amount: High → Low</option>
+              <option value="amount_asc">Amount: Low → High</option>
+              <option value="category_asc">Category: A → Z</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm btn-group-toggle" id="inv-group-cat" aria-pressed="false">Group by Category</button>
+          </div>
+        </div>
+
+        <div class="bulk-bar" id="inv-bulk-bar" hidden>
+          <span id="inv-bulk-count" class="fw-600">0 selected</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-xs" id="inv-bulk-export">Export Selected CSV</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="inv-bulk-clear">Clear</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:36px"><input type="checkbox" class="inv-check" id="inv-select-all" aria-label="Select all invoices" /></th>
+                  <th>Invoice #</th>
+                  <th>Customer</th>
+                  <th>Issue Date</th>
+                  <th>Due Date</th>
+                  <th class="right">Total</th>
+                  <th class="right">Paid</th>
+                  <th class="right">Balance</th>
+                  <th class="center">Status</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inv-table-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>

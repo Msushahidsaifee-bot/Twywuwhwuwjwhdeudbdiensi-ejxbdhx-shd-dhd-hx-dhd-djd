@@ -1,0 +1,52 @@
+      <!-- SCREEN 7: PRODUCTS & SERVICES LIBRARY -->
+      <section id="view-products" class="ws-content" hidden>
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Products & Services <span id="prod-count-label" class="text-subtle fw-500" style="font-size:18px"></span></h1>
+            <p class="page-subtitle" id="prod-subtitle">Reusable catalog items with unit pricing and GST rates for rapid invoicing.</p>
+          </div>
+          <div class="page-head-actions">
+            <input type="file" id="prod-csv-input" accept=".csv,text/csv" hidden />
+            <button type="button" class="btn btn-secondary" id="btn-import-products">Import CSV</button>
+            <button type="button" class="btn btn-primary" id="btn-add-product">Add Product / Service</button>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="prod-search" class="input input-sm" placeholder="Search item name or SKU..." aria-label="Search products" />
+          </div>
+          <div class="toolbar-group">
+            <select id="prod-cat-filter" class="select select-sm" style="width:140px" aria-label="Filter by category">
+              <option value="all">All Types</option>
+              <option value="product">Products</option>
+              <option value="service">Services</option>
+            </select>
+            <div class="segmented" id="prod-view-toggle">
+              <button type="button" class="seg-btn is-active" data-pview="table">Table</button>
+              <button type="button" class="seg-btn" data-pview="grid">Cards</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="prod-table-card" class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th id="prod-th-sku">SKU</th>
+                  <th>Unit</th>
+                  <th class="right">Price</th>
+                  <th class="right" id="prod-th-tax">GST</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="prod-table-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="prod-grid-wrap" class="product-grid" hidden></div>
+      </section>

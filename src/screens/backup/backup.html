@@ -1,0 +1,131 @@
+            <!-- SCREEN 12: Data Management & Backup -->
+            <div id="stab-data" class="card card-pad" hidden style="display:flex;flex-direction:column;gap:20px">
+              <div>
+                <h2 style="font-size:16px;font-weight:600;letter-spacing:-0.015em">Data Management, Local Folder Sync &amp; Daily Reminders</h2>
+                <p class="page-subtitle">Protect your data against browser crashes or accidental cache clears. Link a local folder once to automatically create and overwrite <span class="mono">InvoiceMafia/</span> backup JSON files.</p>
+              </div>
+
+              <!-- Local InvoiceMafia/ Folder Sync Card -->
+              <div class="card card-pad backup-sync-card" id="local-folder-card">
+                <div class="backup-card-head">
+                  <div>
+                    <h3 style="font-size:15px;font-weight:600;letter-spacing:-0.015em;display:flex;align-items:center;gap:8px">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>
+                      Local <span class="mono">InvoiceMafia/</span> Backup Folder
+                    </h3>
+                    <p class="field-hint" style="margin-top:4px" id="lb-folder-desc">Pick a directory once. InvoiceMafia creates an <strong class="mono">InvoiceMafia/</strong> folder inside it and overwrites the 3 JSON snapshots below with your latest data.</p>
+                  </div>
+                  <span id="lb-folder-badge" class="backup-badge">
+                    <span class="backup-badge-dot"></span>
+                    <span id="lb-folder-badge-text">Not linked</span>
+                  </span>
+                </div>
+
+                <div id="lb-notice" class="backup-error-box" hidden></div>
+
+                <div class="backup-file-list">
+                  <div class="backup-file-row">
+                    <span class="mono fw-600">InvoiceMafia/invoice-mafia-backup.json</span>
+                    <span class="field-hint" style="margin:0" id="lb-count-all">Full workspace (INR + USD + settings)</span>
+                  </div>
+                  <div class="backup-file-row">
+                    <span class="mono fw-600">InvoiceMafia/invoice-mafia-backup-inr.json</span>
+                    <span class="field-hint" style="margin:0" id="lb-count-inr">INR-filtered invoices, payments &amp; items</span>
+                  </div>
+                  <div class="backup-file-row">
+                    <span class="mono fw-600">InvoiceMafia/invoice-mafia-backup-usd.json</span>
+                    <span class="field-hint" style="margin:0" id="lb-count-usd">USD-filtered invoices, payments &amp; items</span>
+                  </div>
+                </div>
+
+                <div class="backup-meta-row">
+                  <div style="min-width:0;flex:1 1 240px">
+                    <label class="checkbox-row" style="font-weight:600;color:var(--dark);font-size:13px">
+                      <input type="checkbox" id="lb-autosync-toggle" checked />
+                      <span>Auto-overwrite files in <span class="mono">InvoiceMafia/</span> on every edit</span>
+                    </label>
+                    <p class="field-hint" style="margin:3px 0 0 24px" id="lb-autosync-hint">When your backup folder is linked and write permission is active, edits overwrite the 3 JSON files automatically.</p>
+                  </div>
+                  <span id="lb-last-sync-pill" class="backup-badge">Never synced</span>
+                </div>
+
+                <div class="backup-actions-row">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-lb-pick-folder">Choose Backup Folder</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-lb-sync-now" hidden>Sync Folder Now</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-lb-download-all">Download All 3 JSONs</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-lb-unlink" hidden>Unlink Folder</button>
+                </div>
+              </div>
+
+              <!-- Daily Backup Notification Card -->
+              <div class="card card-pad" style="box-shadow:none;display:flex;flex-direction:column;gap:12px">
+                <div class="backup-card-head">
+                  <div>
+                    <h3 style="font-size:15px;font-weight:600;letter-spacing:-0.015em">Daily Backup Notification</h3>
+                    <p class="field-hint" style="margin-top:3px" id="lb-last-summary">Reminds you once every 24 hours if you haven't exported or synced a backup recently.</p>
+                  </div>
+                  <span id="lb-reminder-badge" class="backup-badge is-ok">
+                    <span class="backup-badge-dot"></span>
+                    <span id="lb-reminder-badge-text">Daily On</span>
+                  </span>
+                </div>
+
+                <div class="backup-meta-row">
+                  <div style="min-width:0;flex:1 1 240px">
+                    <label class="checkbox-row" style="font-weight:600;color:var(--dark);font-size:13px">
+                      <input type="checkbox" id="lb-daily-toggle" checked />
+                      <span>Daily in-app backup reminder banner</span>
+                    </label>
+                    <p class="field-hint" style="margin:3px 0 0 24px">Shows a quick reminder banner on app open when more than 24 hours have passed since your last backup.</p>
+                  </div>
+                </div>
+
+                <div class="backup-meta-row">
+                  <div style="min-width:0;flex:1 1 240px">
+                    <label class="checkbox-row" style="font-weight:600;color:var(--dark);font-size:13px">
+                      <input type="checkbox" id="lb-desktop-toggle" />
+                      <span>Optional browser desktop notification</span>
+                    </label>
+                    <p class="field-hint" style="margin:3px 0 0 24px" id="lb-desktop-status">Enable to receive a browser desktop alert once a day when a backup is due.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-lb-test-notify" hidden>Test Alert</button>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="card card-pad" style="box-shadow:none;display:flex;flex-direction:column;gap:10px">
+                  <h3 style="font-size:14.5px;font-weight:600;letter-spacing:-0.015em">Manual JSON Export</h3>
+                  <p class="field-hint">Download the full workspace JSON or currency-filtered INR / USD backups directly to your Downloads folder.</p>
+                  <div class="backup-actions-row" style="margin-top:4px">
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-backup-export">Full JSON</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-backup-export-inr">INR JSON</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-backup-export-usd">USD JSON</button>
+                  </div>
+                </div>
+
+                <div class="card card-pad" style="box-shadow:none;display:flex;flex-direction:column;gap:10px">
+                  <h3 style="font-size:14.5px;font-weight:600;letter-spacing:-0.015em">Restore Backup (JSON)</h3>
+                  <p class="field-hint">Validates and restores data from <span class="mono">invoice-mafia-backup.json</span>, <span class="mono">-inr.json</span>, or <span class="mono">-usd.json</span>.</p>
+                  <div style="margin-top:4px">
+                    <input type="file" id="backup-import-file" accept=".json,application/json" hidden />
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-backup-import">Import Backup JSON</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card card-pad" style="box-shadow:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+                <div>
+                  <h3 style="font-size:14.5px;font-weight:600;letter-spacing:-0.015em">Export Invoice Archive (CSV)</h3>
+                  <p class="field-hint" id="s-csv-hint">Spreadsheet-ready export of invoice numbers, dates, customers, tax amounts, totals, and balances.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-backup-csv">Download CSV</button>
+              </div>
+
+              <div class="card card-pad" style="box-shadow:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-color:var(--dark-30)">
+                <div>
+                  <h3 style="font-size:14.5px;font-weight:600;letter-spacing:-0.015em">Clear All Local Data</h3>
+                  <p class="field-hint">Permanently removes invoices, customers, products, payments, and saved settings from this browser.</p>
+                </div>
+                <button type="button" class="btn btn-dark btn-sm" id="btn-clear-all-data">Clear Local Data</button>
+              </div>
+            </div>

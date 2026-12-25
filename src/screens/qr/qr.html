@@ -1,0 +1,157 @@
+      <!-- CUSTOM PAYMENT QR STUDIO (US USD & INDIA INR) -->
+      <section id="view-qr" class="ws-content" hidden>
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Custom Payment QR</h1>
+            <p class="page-subtitle">Create, share, and download a styled payment poster for USD or INR with a fixed or open amount.</p>
+          </div>
+          <div class="page-head-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="qr-btn-copy-link">Copy Payment Link</button>
+            <button type="button" class="btn btn-primary btn-sm" id="qr-btn-download-png-top">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              Download Poster
+            </button>
+          </div>
+        </div>
+
+        <div class="qr-studio-layout">
+          <div class="qr-controls-col">
+            <div class="card card-pad" style="display:flex;flex-direction:column;gap:15px">
+              <div class="grid-2">
+                <div class="field">
+                  <label class="field-label">Payment Method</label>
+                  <div class="segmented" id="qr-mode-seg" role="tablist" aria-label="QR payment method">
+                    <button type="button" class="seg-btn is-active" data-qr-mode="link">Link / US Pay</button>
+                    <button type="button" class="seg-btn" data-qr-mode="upi">UPI (India)</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label">Currency</label>
+                  <div class="segmented" id="qr-cur-seg" role="tablist" aria-label="QR display currency">
+                    <button type="button" class="seg-btn is-active" data-qr-cur="USD">$ USD</button>
+                    <button type="button" class="seg-btn" data-qr-cur="INR">₹ INR</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label class="field-label" for="qr-upi-id" id="qr-target-label">Payment Link or Handle *</label>
+                  <input id="qr-upi-id" class="input mono" placeholder="https://paypal.me/you or pay@biz.com" autocomplete="off" />
+                  <div class="field-error" id="qr-upi-error" hidden></div>
+                  <div class="field-hint" id="qr-target-hint">Stripe, PayPal, Venmo, Cash App URL, or Zelle email/phone.</div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="qr-payee">Payee Name</label>
+                  <input id="qr-payee" class="input" placeholder="e.g. Studio North" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="qr-amount" id="qr-amount-lbl">Amount (USD $)</label>
+                <input id="qr-amount" type="number" min="0" step="0.01" class="input mono" placeholder="Leave blank for open amount" />
+                <div class="field-error" id="qr-amt-error" hidden></div>
+                <div class="qr-preset-row" id="qr-presets"></div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="qr-note">Payment Note (optional)</label>
+                <input id="qr-note" class="input" maxlength="60" placeholder="e.g. Invoice #1024 or Consultation Fee" />
+              </div>
+
+              <div class="field">
+                <label class="field-label">Company Logo</label>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  <div class="qr-logo-mini" id="qr-logo-mini" aria-hidden="true"></div>
+                  <input type="file" id="qr-logo-file" accept="image/*" hidden />
+                  <button type="button" class="btn btn-secondary btn-sm" id="qr-logo-btn">Upload Logo</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="qr-logo-rm" hidden>Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-pad" style="display:flex;flex-direction:column;gap:12px">
+              <div class="field-label">Export & Share Full Payment Card</div>
+              <div class="qr-actions-grid">
+                <button type="button" class="btn btn-primary" id="qr-btn-download-png">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                  Download Image
+                </button>
+                <button type="button" class="btn btn-secondary" id="qr-btn-download-pdf">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                  Download PDF
+                </button>
+                <button type="button" class="btn btn-mint" id="qr-btn-share" style="grid-column:1 / -1">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                  Share Payment Poster
+                </button>
+              </div>
+              <p class="field-hint">Exports include the full styled poster page with your name, amount, framed QR code, and payment link or ID.</p>
+            </div>
+          </div>
+
+          <div class="qr-preview-col">
+            <article id="qr-poster" class="qr-poster style-mint">
+              <div class="qr-poster-head">
+                <div class="qr-poster-brand" id="qr-poster-brand"></div>
+                <span class="qr-poster-badge" id="qr-poster-badge">PAYMENT QR</span>
+                <h2 class="qr-poster-title" id="qr-poster-title">Scan & Pay</h2>
+                <div class="qr-poster-payee" id="qr-poster-payee">Your Business Name</div>
+              </div>
+
+              <div class="qr-poster-body">
+                <div class="qr-poster-amount-wrap">
+                  <div class="qr-poster-amount-lbl" id="qr-poster-amt-lbl">OPEN AMOUNT</div>
+                  <div class="qr-poster-amount is-open" id="qr-poster-amount">Enter any amount</div>
+                </div>
+
+                <div class="qr-frame">
+                  <span class="qr-corner tl" aria-hidden="true"></span>
+                  <span class="qr-corner tr" aria-hidden="true"></span>
+                  <span class="qr-corner bl" aria-hidden="true"></span>
+                  <span class="qr-corner br" aria-hidden="true"></span>
+                  <div class="qr-canvas-box" id="qr-live-box"></div>
+                </div>
+
+                <div class="qr-meta-pills">
+                  <div class="qr-upi-pill" id="qr-poster-upi-pill">name@upi</div>
+                  <div class="qr-note-pill" id="qr-poster-note" hidden></div>
+                </div>
+              </div>
+
+              <div class="qr-poster-foot">
+                <div class="qr-poster-helper" id="qr-poster-footer">Scan with your camera or payment app to pay securely</div>
+                <div class="qr-apps-row" id="qr-apps-row"></div>
+                <div class="qr-poster-sign">
+                  <svg width="15" height="15" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <path d="M50 10 86 34 73 79 27 79 14 34Z" fill="#14A44A" />
+                    <path d="M50 10 50 50 14 34Z" fill="#CDEBDD" />
+                    <path d="M50 50 86 34 73 79Z" fill="#222222" />
+                  </svg>
+                  <span>InvoiceMafia</span>
+                </div>
+              </div>
+            </article>
+            <div class="qr-uri-preview" id="qr-uri-preview" hidden></div>
+            <div class="card card-pad qr-export-card-preview no-print" style="width:100%;max-width:410px;display:flex;flex-direction:column;gap:12px">
+              <div class="field-label">Export & Share Full Payment Card</div>
+              <div class="qr-actions-grid">
+                <button type="button" class="btn btn-primary" id="qr-btn-download-png-prev">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                  Download Image
+                </button>
+                <button type="button" class="btn btn-secondary" id="qr-btn-download-pdf-prev">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                  Download PDF
+                </button>
+                <button type="button" class="btn btn-mint" id="qr-btn-share-prev" style="grid-column:1 / -1">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                  Share Payment Poster
+                </button>
+              </div>
+              <p class="field-hint">Exports include the full styled poster page with your name, amount, framed QR code, and payment link or ID.</p>
+            </div>
+            <p class="field-hint" style="max-width:410px;text-align:center">Generating a QR code does not confirm payment receipt. Verify funds in your bank or payment app before marking an invoice Paid.</p>
+          </div>
+        </div>
+      </section>

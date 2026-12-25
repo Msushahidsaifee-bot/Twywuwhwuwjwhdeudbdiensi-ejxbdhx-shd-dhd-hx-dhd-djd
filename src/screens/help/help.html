@@ -1,0 +1,70 @@
+      <!-- HELP & SUPPORT -->
+      <section id="view-help" class="ws-content" hidden>
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Help & Support</h1>
+            <p class="page-subtitle">Step-by-step guide to InvoiceMafia Studio workflows.</p>
+          </div>
+          <div class="page-head-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-route="settings">Open Settings & Backups</button>
+            <button type="button" class="btn btn-primary btn-sm" data-action="create-invoice">Create Invoice</button>
+          </div>
+        </div>
+
+        <div class="notice-box" style="margin-bottom:20px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span><strong>100% Private · Local Browser Storage:</strong> InvoiceMafia stores records locally in your browser without any central server. Export or restore portable JSON backups anytime under Brand Settings → Data Management.</span>
+        </div>
+
+        <h2 style="font-size:15.5px;font-weight:600;letter-spacing:-0.015em;margin-bottom:12px">Quick Start Guide</h2>
+        <div class="help-steps">
+          <div class="help-step">
+            <span class="help-step-num">1</span>
+            <strong style="font-size:14px">Configure Business Profile</strong>
+            <span class="field-hint" id="help-step-1">Open Brand Settings to add your company name, GSTIN, address, logo, signature, and default UPI ID.</span>
+          </div>
+          <div class="help-step">
+            <span class="help-step-num">2</span>
+            <strong style="font-size:14px">Save Customers & Items</strong>
+            <span class="field-hint" id="help-step-2">Add or CSV-import frequent clients and products once so future invoices auto-fill with validated rates and pricing.</span>
+          </div>
+          <div class="help-step">
+            <span class="help-step-num">3</span>
+            <strong style="font-size:14px">Create & Export Invoices</strong>
+            <span class="field-hint" id="help-step-3">Use the floating Edit/Preview pill on mobile, choose your A4 template, and print borderless PDFs with scannable QR codes.</span>
+          </div>
+          <div class="help-step">
+            <span class="help-step-num">4</span>
+            <strong style="font-size:14px">Log Payments & Back Up</strong>
+            <span class="field-hint">Record full or partial payments manually under Payment Records, then download a JSON backup or CSV archive.</span>
+          </div>
+        </div>
+
+        <h2 style="font-size:15.5px;font-weight:600;letter-spacing:-0.015em;margin-bottom:12px">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do I download a clean A4 or US Letter PDF without browser headers?</summary>
+            <p>Open the invoice in Invoice Studio and click <strong>Download PDF</strong>. INR invoices size automatically to <strong>A4 (210×297 mm)</strong> and USD invoices size to <strong>US Letter (8.5×11 in)</strong>. If using Print, set Margins to <strong>None</strong> and enable <strong>Background graphics</strong>.</p>
+          </details>
+          <details class="faq-item" id="help-faq-gst">
+            <summary>How are CGST, SGST, and IGST calculated?</summary>
+            <p>First line-item totals and any invoice discount are applied to compute the <strong>Taxable Value</strong>. In <strong>CGST + SGST</strong> mode (intra-state), the selected GST rate splits evenly in half between CGST and SGST. In <strong>IGST</strong> mode (inter-state), the full rate is applied to IGST.</p>
+          </details>
+          <details class="faq-item" id="help-faq-verify">
+            <summary id="help-faq-verify-sum">Does scanning the UPI QR code automatically mark an invoice as Paid?</summary>
+            <p id="help-faq-verify-desc">No. This website does not connect to a payment server or bank webhook, so it cannot verify UPI transactions automatically. Always verify receipt in your bank or UPI app, then click <strong>Record Payment</strong> to log full or partial settlements.</p>
+          </details>
+          <details class="faq-item">
+            <summary>If I change a product price, do older invoices change?</summary>
+            <p>No. Every invoice stores its own line-item snapshot at the time it is saved. Updating a product's price or tax rate only affects future invoices where you insert that item.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens if I clear my browser data or switch phones?</summary>
+            <p>Browser storage is tied to the specific device and browser profile. Download a full JSON backup under <strong>Brand Settings → Data Management</strong> so you can restore all your data anytime on any device.</p>
+          </details>
+          <details class="faq-item" id="help-faq-qr">
+            <summary>How does Custom Payment QR work?</summary>
+            <p>Open <strong>Custom Payment QR</strong> from the menu, choose <strong>Link / US Pay</strong> (for Stripe, PayPal, Venmo, Cash App, or Zelle) or <strong>UPI (India)</strong>, select <strong>USD ($)</strong> or <strong>INR (₹)</strong> with an Open or fixed amount, and download or share the styled payment poster as a PNG image or printable PDF.</p>
+          </details>
+        </div>
+      </section>

@@ -1,0 +1,92 @@
+      <!-- SCREEN 2: MAIN DASHBOARD & BUSINESS OVERVIEW -->
+      <section id="view-dashboard" class="ws-content" hidden>
+        <div class="page-head">
+          <div>
+            <h1 class="page-title" id="dash-welcome">Welcome back</h1>
+            <p class="page-subtitle">Real-time overview calculated from your locally stored invoices and payments.</p>
+          </div>
+          <div class="page-head-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="dash-add-customer">Add Customer</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="open-record-payment">Record Payment</button>
+            <button type="button" class="btn btn-primary" data-action="create-invoice">Create Invoice</button>
+          </div>
+        </div>
+
+        <div class="toolbar-row" style="margin-bottom:16px">
+          <div class="segmented" id="dash-range-filter" role="tablist" aria-label="Dashboard date range">
+            <button type="button" class="seg-btn is-active" data-drange="all">All Time</button>
+            <button type="button" class="seg-btn" data-drange="month">This Month</button>
+            <button type="button" class="seg-btn" data-drange="last_month">Last Month</button>
+            <button type="button" class="seg-btn" data-drange="year">This Year</button>
+            <button type="button" class="seg-btn" data-drange="custom">Custom</button>
+          </div>
+          <div id="dash-custom-dates" class="toolbar-group" hidden>
+            <input type="date" id="dash-from" class="input input-sm" style="width:145px" aria-label="From date" />
+            <span class="text-subtle">to</span>
+            <input type="date" id="dash-to" class="input input-sm" style="width:145px" aria-label="To date" />
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto">
+            <span id="dash-period-label" class="text-subtle mono" style="font-size:12px"></span>
+          </div>
+        </div>
+
+        <div class="recurring-due-banner" id="dash-recurring-card" hidden>
+          <div class="recurring-due-head">
+            <div>
+              <h2 style="font-size:15px;font-weight:600;color:var(--dark);letter-spacing:-0.015em">Recurring Invoices Due to Generate</h2>
+              <p class="text-muted" style="font-size:12px">One-click generation creates a new numbered invoice and schedules the next date.</p>
+            </div>
+            <span class="mono fw-600" style="font-size:12px;color:var(--green)" id="dash-recurring-count">0 due</span>
+          </div>
+          <div class="recurring-due-list" id="dash-recurring-list"></div>
+        </div>
+
+        <div class="grid-4" id="dash-stats" style="margin-bottom:16px"></div>
+
+        <div class="dash-split">
+          <div class="card card-pad" style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+              <div>
+                <h2 style="font-size:15.5px;font-weight:600;letter-spacing:-0.015em">Monthly Revenue</h2>
+                <p class="text-subtle" style="font-size:12px">Last 6 months billed vs collected (hover or tap bars)</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;font-size:11.5px;color:var(--dark-60)">
+                <span style="display:inline-flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#14A44A"></span>Collected</span>
+                <span style="display:inline-flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#CDEBDD"></span>Billed</span>
+              </div>
+            </div>
+            <div class="chart-box" id="dash-chart"></div>
+            <div class="chart-readout" id="dash-chart-readout"><span>Hover or tap a month bar to inspect billed, collected, and open amounts.</span></div>
+          </div>
+
+          <div class="card card-pad" style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="font-size:15.5px;font-weight:600;letter-spacing:-0.015em">Recent Activity</h2>
+              <button type="button" class="btn btn-ghost btn-xs" data-route="payments">View all</button>
+            </div>
+            <div class="activity-list" id="dash-activity"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <div style="padding:18px 22px;border-bottom:1px solid var(--grey);display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <h2 style="font-size:15.5px;font-weight:600;letter-spacing:-0.015em">Outstanding Invoices</h2>
+            <button type="button" class="btn btn-ghost btn-xs" data-route="invoices">Manage all →</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Customer</th>
+                  <th>Due Date</th>
+                  <th class="right">Balance Due</th>
+                  <th class="center">Status</th>
+                  <th class="right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="dash-outstanding-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>

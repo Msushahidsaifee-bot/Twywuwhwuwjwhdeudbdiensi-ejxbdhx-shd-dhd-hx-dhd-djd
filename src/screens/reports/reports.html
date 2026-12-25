@@ -1,0 +1,98 @@
+      <!-- SCREEN 11: REPORTS & BUSINESS ANALYTICS -->
+      <section id="view-reports" class="ws-content" hidden>
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Reports & Analytics</h1>
+            <p class="page-subtitle">Generated entirely on your device from saved invoices and recorded transactions.</p>
+          </div>
+          <div class="page-head-actions no-print">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-report-gstr1">Export GSTR-1 CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-report-usd-csv">Export Sales Tax CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-report-csv">Export CSV</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-report-print">Print Report PDF</button>
+          </div>
+        </div>
+
+        <div class="print-report-head" id="print-report-head">
+          <div>
+            <div style="font-size:18px;font-weight:700;color:var(--dark)" id="print-rep-biz">InvoiceMafia</div>
+            <div id="print-rep-subtitle">Financial &amp; Tax Summary Report</div>
+          </div>
+          <div style="text-align:right">
+            <div id="print-rep-range">All Time</div>
+            <div id="print-rep-date"></div>
+          </div>
+        </div>
+
+        <div class="toolbar-row no-print">
+          <div class="segmented" id="rep-range-filter">
+            <button type="button" class="seg-btn is-active" data-range="all">All Time</button>
+            <button type="button" class="seg-btn" data-range="month">This Month</button>
+            <button type="button" class="seg-btn" data-range="last_month">Last Month</button>
+            <button type="button" class="seg-btn" data-range="quarter">This Quarter</button>
+            <button type="button" class="seg-btn" data-range="year">This Year</button>
+            <button type="button" class="seg-btn" data-range="custom">Custom</button>
+          </div>
+          <div id="rep-custom-dates" class="toolbar-group" hidden>
+            <input type="date" id="rep-from" class="input input-sm" style="width:145px" aria-label="From date" />
+            <span class="text-subtle">to</span>
+            <input type="date" id="rep-to" class="input input-sm" style="width:145px" aria-label="To date" />
+          </div>
+        </div>
+
+        <div class="grid-4" id="rep-stats" style="margin-bottom:16px"></div>
+
+        <div class="dash-split" style="margin-bottom:20px">
+          <div class="card card-pad" style="display:flex;flex-direction:column;gap:14px">
+            <h2 style="font-size:15.5px;font-weight:600;letter-spacing:-0.015em">Revenue Trend</h2>
+            <div class="chart-box" id="rep-chart"></div>
+          </div>
+
+          <div class="card card-pad" style="display:flex;flex-direction:column;gap:16px">
+            <h2 style="font-size:15.5px;font-weight:600;letter-spacing:-0.015em">Invoice Status Breakdown</h2>
+            <div id="rep-breakdown"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div style="padding:16px 20px;border-bottom:1px solid var(--grey)">
+              <h2 id="rep-tax-heading" style="font-size:15px;font-weight:600;letter-spacing:-0.015em">GST Summary</h2>
+              <p id="rep-tax-desc" class="field-hint" style="margin-top:2px">Estimated from locally entered invoice data. Verify with your CA before filing.</p>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table compact-table">
+                <thead><tr><th>Tax Component</th><th class="right">Amount</th></tr></thead>
+                <tbody id="rep-gst-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="padding:16px 20px;border-bottom:1px solid var(--grey)">
+              <h2 style="font-size:15px;font-weight:600;letter-spacing:-0.015em">Customer-wise Revenue</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table compact-table">
+                <thead><tr><th>Customer</th><th class="right">Billed</th><th class="right">Balance</th></tr></thead>
+                <tbody id="rep-cust-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px" id="rep-hsn-card">
+          <div style="padding:16px 20px;border-bottom:1px solid var(--grey);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div>
+              <h2 style="font-size:15px;font-weight:600;letter-spacing:-0.015em">HSN / SAC Tax Summary</h2>
+              <p class="field-hint" style="margin-top:2px">Aggregated from tax invoices (net of credit notes) for GSTR-1 preparation.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact-table">
+              <thead><tr><th>HSN / SAC</th><th class="right">GST Rate</th><th class="right">Taxable Value</th><th class="right">CGST</th><th class="right">SGST</th><th class="right">IGST</th><th class="right">Total Tax</th></tr></thead>
+              <tbody id="rep-hsn-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>

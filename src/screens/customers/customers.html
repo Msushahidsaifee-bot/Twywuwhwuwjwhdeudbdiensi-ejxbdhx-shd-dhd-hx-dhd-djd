@@ -1,0 +1,44 @@
+      <!-- SCREEN 6: CUSTOMERS CRM LITE -->
+      <section id="view-customers" class="ws-content" hidden>
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Customers <span id="cust-count-label" class="text-subtle fw-500" style="font-size:18px"></span></h1>
+            <p class="page-subtitle">Maintain reusable client records and track billing history per customer.</p>
+          </div>
+          <div class="page-head-actions">
+            <input type="file" id="cust-csv-input" accept=".csv,text/csv" hidden />
+            <button type="button" class="btn btn-secondary" id="btn-import-customers">Import CSV</button>
+            <button type="button" class="btn btn-primary" id="btn-add-customer">Add Customer</button>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="cust-search" class="input input-sm" placeholder="Search customers..." aria-label="Search customers" />
+          </div>
+          <select id="cust-sort" class="select select-sm" style="width:170px" aria-label="Sort customers">
+            <option value="name_asc">Name: A → Z</option>
+            <option value="billed_desc">Total Billed</option>
+            <option value="outstanding_desc">Outstanding</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Contact</th>
+                  <th class="right">Total Billed</th>
+                  <th class="right">Received</th>
+                  <th class="right">Outstanding</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cust-table-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>

@@ -1,0 +1,476 @@
+  <!-- ============================================================
+       SCREEN 4 & 5: ADVANCED INVOICE CREATION STUDIO & UPI QR
+  ============================================================ -->
+  <div id="screen-editor" class="studio-screen" hidden>
+    <header class="studio-toolbar no-print">
+      <div class="studio-tb-left">
+        <button type="button" class="btn btn-ghost btn-sm" id="ed-back-btn">← Back</button>
+        <span class="studio-inv-badge" id="ed-tb-num">INV-001</span>
+        <span class="save-status" id="ed-save-status">Saved locally</span>
+      </div>
+
+      <div class="studio-tb-right">
+        <div class="segmented studio-zoom-group" id="ed-zoom-group">
+          <button type="button" class="seg-btn is-active" data-zoom="fit">Fit</button>
+          <button type="button" class="seg-btn" data-zoom="0.75">75%</button>
+          <button type="button" class="seg-btn" data-zoom="1">100%</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="ed-share-btn" title="Share via WhatsApp or Email">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Share</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="ed-record-pay-btn">Record Payment</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="ed-print-btn" title="Print">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          <span>Print</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="ed-pdf-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span id="ed-pdf-btn-label">Download PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="studio-body">
+      <aside id="studio-panel" class="studio-panel no-print">
+        <!-- 1. Invoice Info -->
+        <div class="studio-accordion is-open" data-acc="info">
+          <button type="button" class="acc-trigger">
+            <span class="acc-trigger-left">Invoice Information</span>
+            <svg class="acc-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-body">
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label">Document Type</label>
+                <select id="ed-doc-type" class="select select-sm">
+                  <option value="invoice" id="ed-doc-invoice-opt">Tax Invoice</option>
+                  <option value="quote">Quotation / Estimate</option>
+                  <option value="credit_note">Credit Note</option>
+                </select>
+              </div>
+              <div class="field" id="ed-pos-wrap">
+                <label class="field-label">Place of Supply (State Code)</label>
+                <select id="ed-pos" class="select select-sm"></select>
+              </div>
+            </div>
+            <div class="studio-subbox" id="ed-cn-fields" hidden>
+              <div class="field"><label class="field-label">Reference Invoice #</label><input id="ed-ref-num" class="input input-sm mono" placeholder="INV-001" /></div>
+              <div class="field"><label class="field-label">Credit Note Reason</label><input id="ed-cn-reason" class="input input-sm" placeholder="Sales return / price adjustment" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label class="field-label">Heading</label><input id="ed-title" class="input input-sm" placeholder="INVOICE" /></div>
+              <div class="field"><label class="field-label">Document #</label><input id="ed-num" class="input input-sm mono" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label class="field-label">Issue Date</label><input id="ed-issue" type="date" class="input input-sm mono" /></div>
+              <div class="field"><label class="field-label">Due / Valid Until</label><input id="ed-due" type="date" class="input input-sm mono" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label">Payment Terms</label>
+                <select id="ed-payment-terms" class="select select-sm">
+                  <option value="Due on Receipt">Due on Receipt</option>
+                  <option value="Net 7">Net 7 Days</option>
+                  <option value="Net 14">Net 14 Days</option>
+                  <option value="Net 15">Net 15 Days</option>
+                  <option value="Net 30">Net 30 Days</option>
+                  <option value="Net 45">Net 45 Days</option>
+                  <option value="Net 60">Net 60 Days</option>
+                  <option value="Custom">Custom Date</option>
+                </select>
+              </div>
+              <div class="field"><label class="field-label">PO Number (Optional)</label><input id="ed-po-num" class="input input-sm mono" placeholder="PO-2026-01" /></div>
+            </div>
+            <div class="field" id="ed-eway-wrap"><label class="field-label">E-Way Bill # (Optional, 12 digits)</label><input id="ed-eway" class="input input-sm mono" maxlength="12" placeholder="12-digit E-Way #" /><div class="field-error" id="ed-eway-err" hidden></div></div>
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label">Currency &amp; Paper (Settings)</label>
+                <div id="ed-currency-badge" class="input input-sm mono" style="display:flex;align-items:center;background:var(--dark-02);font-weight:600">INR (₹) · A4</div>
+              </div>
+              <div class="field">
+                <label class="field-label">Status</label>
+                <select id="ed-manual-status" class="select select-sm">
+                  <option value="auto">Auto (from payments)</option>
+                  <option value="paid">Paid</option>
+                  <option value="unpaid">Unpaid</option>
+                </select>
+              </div>
+            </div>
+            <div class="studio-subbox" id="ed-rec-wrap">
+              <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;cursor:pointer">
+                <input type="checkbox" id="ed-rec-enabled" /> Recurring Invoice Schedule
+              </label>
+              <div class="grid-2" id="ed-rec-controls" hidden>
+                <div class="field">
+                  <label class="field-label">Frequency</label>
+                  <select id="ed-rec-freq" class="select select-sm">
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="quarterly">Quarterly</option>
+                    <option value="yearly">Yearly</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label">Next Generate</label>
+                  <input id="ed-rec-next" type="date" class="input input-sm mono" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Business Details -->
+        <div class="studio-accordion" data-acc="biz">
+          <button type="button" class="acc-trigger">
+            <span class="acc-trigger-left">Business Details</span>
+            <svg class="acc-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-body">
+            <div class="field"><label class="field-label">Business Name</label><input id="ed-biz-name" class="input input-sm" /></div>
+            <div class="field"><label class="field-label">Address</label><textarea id="ed-biz-addr" class="textarea" rows="2"></textarea></div>
+            <div class="grid-2">
+              <div class="field"><label class="field-label">Email</label><input id="ed-biz-email" class="input input-sm" /></div>
+              <div class="field"><label class="field-label">Phone</label><input id="ed-biz-phone" class="input input-sm" /></div>
+            </div>
+            <div class="field"><label class="field-label" id="ed-biz-tax-lbl">GSTIN</label><input id="ed-biz-gstin" class="input input-sm mono" /><div class="field-error" id="ed-biz-gstin-err" hidden></div></div>
+            <div class="field" id="ed-biz-pan-wrap"><label class="field-label">PAN / Udyam Reg (Optional)</label><input id="ed-biz-pan" class="input input-sm mono" placeholder="ABCDE1234F" /><div class="field-error" id="ed-biz-pan-err" hidden></div></div>
+            <div class="field" id="ed-lut-wrap" hidden><label class="field-label">Export LUT / Bond Reference #</label><input id="ed-lut-num" class="input input-sm mono" placeholder="e.g. AD2903250012345" /></div>
+          </div>
+        </div>
+
+        <!-- 3. Customer Details -->
+        <div class="studio-accordion is-open" data-acc="cust">
+          <button type="button" class="acc-trigger">
+            <span class="acc-trigger-left">Customer Details</span>
+            <svg class="acc-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-body">
+            <div class="field">
+              <label class="field-label">Select Saved Customer</label>
+              <select id="ed-cust-pick" class="select select-sm"></select>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label class="field-label">Customer Name</label><input id="ed-cust-name" class="input input-sm" placeholder="Client or contact name" /></div>
+              <div class="field"><label class="field-label">Company</label><input id="ed-cust-biz" class="input input-sm" placeholder="Business name" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label class="field-label">Email</label><input id="ed-cust-email" class="input input-sm" /></div>
+              <div class="field"><label class="field-label">Phone</label><input id="ed-cust-phone" class="input input-sm" /></div>
+            </div>
+            <div class="field"><label class="field-label">Billing Address</label><textarea id="ed-cust-addr" class="textarea" rows="2"></textarea></div>
+            <div class="field"><label class="field-label">Shipping Address</label><textarea id="ed-cust-ship" class="textarea" rows="2" placeholder="Optional"></textarea></div>
+            <div class="field"><label class="field-label" id="ed-cust-tax-lbl">GSTIN</label><input id="ed-cust-gstin" class="input input-sm mono" placeholder="Optional" /><div class="field-error" id="ed-cust-gstin-err" hidden></div></div>
+          </div>
+        </div>
+
+        <!-- 4. Products & Services -->
+        <div class="studio-accordion is-open" data-acc="items">
+          <button type="button" class="acc-trigger">
+            <span class="acc-trigger-left">Products & Services</span>
+            <svg class="acc-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-body">
+            <div style="display:flex;gap:8px">
+              <select id="ed-prod-pick" class="select select-sm" style="flex:1"></select>
+              <button type="button" class="btn btn-secondary btn-sm" id="ed-insert-prod">Insert</button>
+            </div>
+            <div id="ed-items-container" style="display:flex;flex-direction:column;gap:10px"></div>
+            <button type="button" class="btn btn-mint btn-sm btn-full" id="ed-add-item">+ Add Line Item</button>
+          </div>
+        </div>
+
+        <!-- 5. Tax & Discounts -->
+        <div class="studio-accordion" data-acc="tax">
+          <button type="button" class="acc-trigger">
+            <span class="acc-trigger-left">Tax & Discounts</span>
+            <svg class="acc-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-body">
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label" id="ed-tax-mode-lbl">GST Mode</label>
+                <select id="ed-tax-mode" class="select select-sm">
+                  <option value="none">No Tax</option>
+                  <option value="cgst_sgst">CGST + SGST</option>
+                  <option value="igst">IGST</option>
+                  <option value="export_lut">Export under LUT (0% IGST)</option>
+                  <option value="sales_tax">Sales Tax (US)</option>
+                </select>
+              </div>
+              <div class="field"><label class="field-label" id="ed-tax-rate-lbl">Tax Rate (%)</label><input id="ed-tax-rate" type="number" min="0" max="100" step="0.5" class="input input-sm mono" /></div>
+            </div>
+            <div id="ed-tax-label-wrap" class="field" hidden>
+              <label class="field-label">Tax Jurisdiction Label (Optional)</label>
+              <input id="ed-tax-label" class="input input-sm" placeholder="e.g. TX Sales Tax / CA State Tax" />
+            </div>
+            <div class="grid-2">
+              <div class="field"><label class="field-label">Invoice Discount</label><input id="ed-disc-val" type="number" min="0" step="0.5" class="input input-sm mono" /></div>
+              <div class="field">
+                <label class="field-label">Discount Type</label>
+                <select id="ed-disc-mode" class="select select-sm">
+                  <option value="percent">Percent (%)</option>
+                  <option value="flat">Flat Amount</option>
+                </select>
+              </div>
+            </div>
+            <div id="ed-shipping-wrap" class="grid-2" hidden>
+              <div class="field">
+                <label class="field-label">Shipping &amp; Handling ($)</label>
+                <input id="ed-shipping" type="number" min="0" step="0.01" class="input input-sm mono" placeholder="0.00" />
+              </div>
+              <div class="field">
+                <label class="field-label">Shipping Method (Optional)</label>
+                <input id="ed-ship-method" class="input input-sm" placeholder="FedEx / UPS / Digital" />
+              </div>
+            </div>
+            <div id="ed-tax-exempt-wrap" class="studio-subbox" hidden>
+              <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;cursor:pointer">
+                <input type="checkbox" id="ed-tax-exempt" /> Tax Exempt Customer / Resale Certificate
+              </label>
+              <div class="field" id="ed-resale-wrap" hidden>
+                <label class="field-label">Resale / Exemption Cert #</label>
+                <input id="ed-resale-cert" class="input input-sm mono" placeholder="e.g. CA-SR-102948" />
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px">
+              <label id="ed-roundoff-wrap" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="ed-roundoff" /> Auto Round-Off</label>
+              <label id="ed-rcm-wrap" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="ed-rcm" /> Reverse Charge (RCM)</label>
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="ed-show-words" /> Amount in Words</label>
+            </div>
+            <div class="studio-subbox" id="ed-tds-wrap">
+              <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;cursor:pointer">
+                <input type="checkbox" id="ed-tds-enabled" /> Deduct TDS (B2B)
+              </label>
+              <div class="grid-2" id="ed-tds-controls" hidden>
+                <div class="field"><label class="field-label">TDS Rate (%)</label><input id="ed-tds-rate" type="number" min="0" max="50" step="0.5" class="input input-sm mono" placeholder="10" /></div>
+                <div class="field"><label class="field-label">TDS Section / Label</label><input id="ed-tds-label" class="input input-sm" placeholder="TDS u/s 194J" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. SCREEN 5: PAYMENT STUDIO (UPI QR FOR INR / US ACH & WIRE FOR USD) -->
+        <div class="studio-accordion is-open" data-acc="payment">
+          <button type="button" class="acc-trigger">
+            <span class="acc-trigger-left" id="ed-pay-acc-title">Payment Studio &amp; UPI QR</span>
+            <svg class="acc-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-body">
+            <div id="ed-qr-section" style="display:flex;flex-direction:column;gap:10px">
+              <div class="studio-qr-box">
+                <div class="switch-row">
+                  <span class="fw-600" style="font-size:13px" id="ed-qr-switch-lbl">Show Dynamic UPI QR</span>
+                  <button type="button" id="ed-qr-switch" class="switch-btn is-on" aria-label="Toggle Payment QR"></button>
+                </div>
+                <div id="ed-qr-controls" style="display:flex;flex-direction:column;gap:10px">
+                  <div class="field"><label class="field-label">UPI ID</label><input id="ed-qr-upi" class="input input-sm mono" placeholder="name@upi" /><div class="field-error" id="ed-qr-upi-err" hidden></div></div>
+                  <div class="field"><label class="field-label">Payee Name</label><input id="ed-qr-payee" class="input input-sm" placeholder="Business or payee name" /></div>
+                  <div class="field"><label class="field-label">Caption</label><input id="ed-qr-cap" class="input input-sm" placeholder="Scan to pay via UPI" /></div>
+                  <div class="field">
+                    <div style="display:flex;justify-content:space-between"><label class="field-label">QR Dimensions</label><span class="mono text-muted" style="font-size:11.5px" id="ed-qr-size-lbl">116px</span></div>
+                    <input id="ed-qr-size" type="range" min="80" max="190" step="4" value="116" class="mint-slider" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label">Placement</label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                      <button type="button" class="btn btn-secondary btn-xs" data-ed-snap="bottom-left">Bottom Left</button>
+                      <button type="button" class="btn btn-secondary btn-xs" data-ed-snap="bottom-right">Bottom Right</button>
+                      <button type="button" class="btn btn-secondary btn-xs" data-ed-snap="summary">Summary</button>
+                      <button type="button" class="btn btn-secondary btn-xs" data-ed-snap="custom">Custom (Drag)</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="notice-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span id="ed-qr-note">QR codes do not auto-verify payment. Record settlements manually once received.</span>
+              </div>
+            </div>
+
+            <div class="field"><label class="field-label">Payment Instructions</label><textarea id="ed-pay-instr" class="textarea" rows="2"></textarea></div>
+            <div class="grid-2">
+              <div class="field"><label class="field-label">Bank Name</label><input id="ed-bank-name" class="input input-sm" /></div>
+              <div class="field"><label class="field-label">Account Holder</label><input id="ed-bank-holder" class="input input-sm" /></div>
+            </div>
+            <div class="grid-2" id="ed-bank-acct-row">
+              <div class="field"><label class="field-label">Account Number</label><input id="ed-bank-acct" class="input input-sm mono" /></div>
+              <div class="field" id="ed-ifsc-wrap"><label class="field-label">IFSC</label><input id="ed-bank-ifsc" class="input input-sm mono" placeholder="HDFC0000123" /><div class="field-error" id="ed-bank-ifsc-err" hidden></div></div>
+            </div>
+            <div id="ed-bank-usd-row" hidden style="display:flex;flex-direction:column;gap:8px">
+              <div class="grid-2">
+                <div class="field"><label class="field-label">ACH Routing #</label><input id="ed-bank-ach" class="input input-sm mono" maxlength="9" placeholder="021000021" /><div class="field-error" id="ed-bank-ach-err" hidden></div></div>
+                <div class="field"><label class="field-label">SWIFT / BIC</label><input id="ed-bank-swift" class="input input-sm mono" maxlength="11" placeholder="CHASUS33XXX" /><div class="field-error" id="ed-bank-swift-err" hidden></div></div>
+              </div>
+              <div class="field"><label class="field-label">Zelle (Optional)</label><input id="ed-bank-zelle" class="input input-sm" placeholder="pay@company.com or +1 (512) 555-0148" /></div>
+              <div class="field"><label class="field-label">Online Payment Link (Optional)</label><input id="ed-pay-url" type="url" class="input input-sm" placeholder="https://pay.company.com/invoice" /><div class="field-error" id="ed-pay-url-err" hidden></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Customization -->
+        <div class="studio-accordion" data-acc="custom">
+          <button type="button" class="acc-trigger">
+            <span class="acc-trigger-left">Invoice Customization</span>
+            <svg class="acc-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="acc-body">
+            <div class="field">
+              <label class="field-label">Template</label>
+              <select id="ed-template" class="select select-sm">
+                <optgroup label="Business &amp; GST" id="ed-tpl-biz-group">
+                  <option value="modern">Modern Minimal</option>
+                  <option value="corporate">Corporate Professional</option>
+                  <option value="classic">Classic Business</option>
+                  <option value="compact" id="ed-tpl-compact-opt">Compact GST Invoice</option>
+                  <option value="executive">Executive Sapphire (Premium)</option>
+                  <option value="obsidian">Obsidian Edge (Premium)</option>
+                </optgroup>
+                <optgroup label="Freelancing">
+                  <option value="editorial">Editorial Clean (Premium)</option>
+                  <option value="freelance26">Freelance Flow (Premium)</option>
+                  <option value="creator26">Solo Creator Pro (Premium)</option>
+                </optgroup>
+                <optgroup label="Fashion &amp; Apparel">
+                  <option value="fashion26">Atelier Runway (Premium)</option>
+                  <option value="boutique26">Boutique Lookbook (Premium)</option>
+                </optgroup>
+                <optgroup label="Furniture &amp; Interiors">
+                  <option value="furniture26">Timber &amp; Form (Premium)</option>
+                  <option value="interior26">Interior Blueprint (Premium)</option>
+                </optgroup>
+                <optgroup label="Agency &amp; Tech">
+                  <option value="fintech">Indigo Fintech (Premium)</option>
+                  <option value="saas26">SaaS Velocity (Premium)</option>
+                  <option value="studio26">Digital Studio Grid (Premium)</option>
+                </optgroup>
+                <optgroup label="Food &amp; Hospitality">
+                  <option value="bistro26">Bistro Reserve (Premium)</option>
+                </optgroup>
+                <optgroup label="Retail &amp; Store">
+                  <option value="retail26">Retail Prime (Premium)</option>
+                </optgroup>
+                <optgroup label="Health &amp; Wellness">
+                  <option value="clinic26">Clinic Serenity (Premium)</option>
+                </optgroup>
+                <optgroup label="Events &amp; Photo">
+                  <option value="gallery26">Prism Gallery (Premium)</option>
+                </optgroup>
+                <optgroup label="Studio Collection">
+                  <option value="cb-modern-studio">Modern Studio (Premium)</option>
+                  <option value="cb-corporate-ocean">Corporate Two-Column (Premium)</option>
+                  <option value="cb-editorial-serif">Editorial Serif (Premium)</option>
+                  <option value="cb-obsidian-minimal">Obsidian Minimal (Premium)</option>
+                  <option value="cb-freelance-plum">Soft Rounded Freelance (Premium)</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label">Invoice Category</label>
+              <select id="ed-category" class="select select-sm">
+                <option value="business" id="ed-cat-business-opt">Business &amp; GST</option>
+                <option value="freelancing">Freelancing</option>
+                <option value="fashion">Fashion &amp; Apparel</option>
+                <option value="furniture">Furniture &amp; Interiors</option>
+                <option value="agency">Agency &amp; Tech</option>
+                <option value="hospitality">Food &amp; Hospitality</option>
+                <option value="retail">Retail &amp; Store</option>
+                <option value="health">Health &amp; Wellness</option>
+                <option value="events">Events &amp; Photo</option>
+              </select>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label">Heading Align</label>
+                <select id="ed-heading-align" class="select select-sm">
+                  <option value="right">Right</option>
+                  <option value="left">Left</option>
+                  <option value="center">Center</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label">Logo Side</label>
+                <select id="ed-logo-pos" class="select select-sm">
+                  <option value="left">Left</option>
+                  <option value="right">Right</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px">
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="ed-show-sig" /> Signature</label>
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="ed-show-ship" /> Shipping</label>
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="ed-show-bank" /> Bank Details</label>
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="ed-show-notes" /> Notes</label>
+              <label id="ed-show-decl-wrap" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="ed-show-decl" /> GST Declaration</label>
+            </div>
+            <div class="field"><label class="field-label">Notes / Terms</label><textarea id="ed-notes" class="textarea" rows="2"></textarea></div>
+            <div class="field"><label class="field-label">Signatory Label</label><input id="ed-sig-label" class="input input-sm" /></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="studio-stage" id="studio-stage">
+        <div class="a4-outer-box" id="a4-outer-box">
+          <div class="a4-scale-frame" id="a4-scale-frame">
+            <article class="a4-sheet" id="a4-sheet"></article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="ed-color-popover" class="ed-color-popover no-print" role="dialog" aria-label="Change invoice colours" hidden>
+      <div class="ed-color-head">
+        <span class="ed-color-title">Change Invoice Colours</span>
+        <div class="ed-color-head-actions">
+          <button type="button" class="ed-color-reset" id="ed-color-reset-btn">Reset</button>
+          <button type="button" class="ed-color-close" id="ed-color-close-btn" aria-label="Close colour picker">×</button>
+        </div>
+      </div>
+      <div class="ed-color-roles" id="ed-color-roles" role="tablist" aria-label="Colour slots"></div>
+      <div class="ed-color-wheel-row">
+        <div class="ed-color-wheel-wrap" id="ed-color-wheel-wrap">
+          <canvas id="ed-color-wheel" class="ed-color-wheel-canvas" width="304" height="304"></canvas>
+          <div class="ed-color-wheel-thumb" id="ed-color-wheel-thumb"></div>
+        </div>
+        <div class="ed-color-side">
+          <div>
+            <div class="ed-color-field-lbl"><span>Brightness</span><span id="ed-color-val-pct">100%</span></div>
+            <input type="range" id="ed-color-val-slider" class="ed-color-light-slider" min="8" max="100" value="100" aria-label="Brightness" />
+          </div>
+          <div>
+            <div class="ed-color-field-lbl"><span>Transparency</span><span id="ed-color-trans-pct">0%</span></div>
+            <input type="range" id="ed-color-trans-slider" class="ed-color-alpha-slider" min="0" max="100" value="0" aria-label="Transparency from 0% solid to 100% transparent" />
+            <div class="ed-color-alpha-scale"><span>0% Solid</span><span>100% Transparent</span></div>
+          </div>
+          <div>
+            <div class="ed-color-field-lbl"><span id="ed-color-active-role-lbl">Primary Colour</span></div>
+            <div class="ed-color-hex-row">
+              <div class="ed-color-preview-chip" id="ed-color-preview-chip"></div>
+              <input type="text" id="ed-color-hex-input" class="ed-color-hex-input" maxlength="7" value="#0284C7" aria-label="Hex colour code" />
+            </div>
+          </div>
+          <div>
+            <div class="ed-color-field-lbl"><span>Quick Swatches</span></div>
+            <div class="ed-color-swatches" id="ed-color-swatches"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ed-floating-toggle" class="studio-fab studio-fab-has-color no-print" role="tablist" aria-label="Switch between Edit and Preview">
+      <div class="studio-fab-thumb" aria-hidden="true"></div>
+      <button type="button" class="studio-fab-btn is-active" id="ed-fab-edit" role="tab" aria-selected="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Edit</span>
+      </button>
+      <button type="button" class="studio-fab-btn" id="ed-fab-preview" role="tab" aria-selected="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Preview</span>
+      </button>
+      <button type="button" class="studio-fab-btn studio-fab-color-btn" id="ed-fab-color" aria-haspopup="dialog" aria-expanded="false">
+        <span class="studio-fab-wheel-icon" aria-hidden="true"></span>
+        <span>Change Colour</span>
+      </button>
+    </div>
+  </div>

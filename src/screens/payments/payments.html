@@ -1,0 +1,57 @@
+      <!-- SCREEN 8: PAYMENT RECORDS & TRANSACTION TRACKING -->
+      <section id="view-payments" class="ws-content" hidden>
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Payment Records</h1>
+            <p class="page-subtitle">Log full or partial payments manually and monitor collected balances.</p>
+          </div>
+          <div class="page-head-actions">
+            <button type="button" class="btn btn-primary" data-action="open-record-payment">Record Payment</button>
+          </div>
+        </div>
+
+        <div class="notice-box" style="margin-bottom:20px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="pay-notice-text">Generating a dynamic UPI QR code does not automatically verify or confirm a bank transaction. Please record received payments manually below after confirming settlement in your bank or UPI app.</span>
+        </div>
+
+        <div class="grid-3" id="pay-stats" style="margin-bottom:20px"></div>
+
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="pay-search" class="input input-sm" placeholder="Search invoice #, customer, or ref..." aria-label="Search payments" />
+          </div>
+          <div class="segmented" id="pay-method-filter">
+            <button type="button" class="seg-btn is-active" data-method="all">All Methods</button>
+            <button type="button" class="seg-btn" data-method="UPI" id="pay-flt-upi">UPI</button>
+            <button type="button" class="seg-btn" data-method="Bank Transfer" id="pay-flt-bank">Bank</button>
+            <button type="button" class="seg-btn" data-method="ACH Transfer" id="pay-flt-ach" hidden>ACH</button>
+            <button type="button" class="seg-btn" data-method="Wire Transfer" id="pay-flt-wire" hidden>Wire</button>
+            <button type="button" class="seg-btn" data-method="Zelle" id="pay-flt-zelle" hidden>Zelle</button>
+            <button type="button" class="seg-btn" data-method="Card">Card</button>
+            <button type="button" class="seg-btn" data-method="Check" id="pay-flt-check" hidden>Check</button>
+            <button type="button" class="seg-btn" data-method="Cash">Cash</button>
+            <button type="button" class="seg-btn" data-method="Other">Other</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Invoice #</th>
+                  <th>Customer</th>
+                  <th>Method</th>
+                  <th>Reference</th>
+                  <th class="right">Amount</th>
+                  <th class="right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="pay-table-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>

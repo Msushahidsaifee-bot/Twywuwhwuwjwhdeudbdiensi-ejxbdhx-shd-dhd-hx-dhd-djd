@@ -1,0 +1,185 @@
+  <!-- ============================================================
+       SCREEN 1: PREMIUM LANDING PAGE & WELCOME EXPERIENCE
+  ============================================================ -->
+  <div id="screen-landing" class="landing-screen">
+    <header class="landing-topbar">
+      <div class="landing-topbar-inner">
+        <button type="button" class="brand-lockup" data-route="landing" aria-label="InvoiceMafia Home">
+          <svg width="28" height="28" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M50 10 86 34 73 79 27 79 14 34Z" fill="#14A44A" />
+            <path d="M50 10 50 50 14 34Z" fill="#CDEBDD" />
+            <path d="M50 50 86 34 73 79Z" fill="#222222" />
+          </svg>
+          <span class="brand-name">InvoiceMafia</span>
+        </button>
+
+        <nav class="landing-nav" aria-label="Main">
+          <button type="button" class="landing-nav-link" data-route="dashboard">Dashboard</button>
+          <button type="button" class="landing-nav-link" data-route="invoices">Invoices</button>
+          <button type="button" class="landing-nav-link" data-route="qr" id="landing-qr-nav">Payment QR</button>
+          <button type="button" class="landing-nav-link" data-route="customers">Customers</button>
+          <button type="button" class="landing-nav-link" data-route="templates">Templates</button>
+          <button type="button" class="landing-nav-link" data-route="reports">Reports</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="landing-container">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div>
+          <h1 class="hero-title">
+            Manage Invoices.<br />
+            <span class="hero-highlight">Get Paid Faster.</span>
+          </h1>
+          <p class="hero-copy" id="hero-copy-text">
+            Create GST-ready invoices, manage customers, track partial payments, and generate scannable UPI QR codes — all directly in your browser.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="hero-btn-create" data-action="create-invoice">
+              Create New Invoice
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" id="hero-btn-dashboard" data-route="dashboard">
+              <span>Open Dashboard</span>
+              <svg class="hero-dash-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <p class="hero-tagline">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>100% Private — Your Financial Data Never Leaves Your Device.</span>
+          </p>
+        </div>
+
+        <div class="hero-preview-wrap">
+          <div class="hero-invoice-mock" id="hero-invoice-mock">
+            <span class="demo-preview-tag" id="mock-demo-tag">Sample Preview</span>
+            <div class="mock-head">
+              <div>
+                <div class="mock-biz" id="mock-biz-name">Studio North</div>
+                <div class="mock-sub" id="mock-biz-gstin">GSTIN: 29ABCDE1234F1Z5</div>
+              </div>
+              <div>
+                <div class="mock-inv-title">INVOICE</div>
+                <div class="mock-sub mono" style="text-align:right">INV-001</div>
+              </div>
+            </div>
+            <div class="mock-table">
+              <div class="mock-row head"><span>DESCRIPTION</span><span>AMOUNT</span></div>
+              <div class="mock-row"><span>Brand identity system</span><span class="mono fw-600" id="mock-amt-1">₹45,000.00</span></div>
+              <div class="mock-row"><span>Web interface design</span><span class="mono fw-600" id="mock-amt-2">₹30,000.00</span></div>
+              <div class="mock-row"><span id="mock-tax-lbl">GST (CGST 9% + SGST 9%)</span><span class="mono fw-600" id="mock-amt-3">₹13,500.00</span></div>
+            </div>
+            <div class="mock-foot">
+              <div class="mock-qr-box" id="mock-qr-box">
+                <div class="mock-qr-svg" id="hero-qr-svg"></div>
+                <span class="mock-qr-cap" id="mock-qr-cap">Scan to pay via UPI</span>
+              </div>
+              <div id="mock-us-pay-box" hidden style="display:flex;flex-direction:column;gap:4px">
+                <div class="mock-total-lbl">ACH &amp; Wire Ready</div>
+                <div class="mock-sub mono" id="mock-us-bank">Routing: 021000021 · Net 14</div>
+              </div>
+              <div class="mock-total-box">
+                <div class="mock-total-lbl">Total Payable</div>
+                <div class="mock-total-val" id="mock-total-val">₹88,500.00</div>
+                <div style="margin-top:6px"><span class="status-pill is-paid">Paid</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three Feature Cards -->
+      <section class="landing-section reveal-on-scroll">
+        <div class="grid-3">
+          <article class="feature-card card-hover">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            </div>
+            <h2 class="feature-title" id="hero-feat1-title">Instant Invoice Creation</h2>
+            <p class="feature-desc" id="hero-feat1-desc">Switch between 20 polished A4 templates, insert saved customers and products in one click, and calculate GST splits live.</p>
+          </article>
+
+          <article class="feature-card card-hover">
+            <div class="feature-icon" id="hero-feat2-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M12 16v.01"/><path d="M16 12h1"/></svg>
+            </div>
+            <h2 class="feature-title" id="hero-feat2-title">Smart UPI Payments</h2>
+            <p class="feature-desc" id="hero-feat2-desc">Generate instant scannable UPI QR codes locked to the payable total. Resize, customize captions, snap to zones, or drag anywhere.</p>
+          </article>
+
+          <article class="feature-card card-hover">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            </div>
+            <h2 class="feature-title">Professional PDF Export</h2>
+            <p class="feature-desc" id="hero-feat3-desc">Print pixel-clean borderless A4 invoices directly from your browser with sharp vector typography and scannable QR codes.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Live Statistics Section -->
+      <section class="landing-section reveal-on-scroll">
+        <div class="section-head-row">
+          <h2 class="section-heading">Snapshot</h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-route="reports">View reports →</button>
+        </div>
+        <div class="grid-4" id="landing-stats"></div>
+      </section>
+
+      <!-- Recent Invoices Preview -->
+      <section class="landing-section reveal-on-scroll">
+        <div class="section-head-row">
+          <h2 class="section-heading">Recent Invoices</h2>
+          <button type="button" class="btn btn-secondary btn-sm" data-route="invoices">All Invoices</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th class="right">Amount</th>
+                  <th class="center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="landing-recent-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div id="landing-backup-reminder" class="landing-backup-reminder reveal-on-scroll" hidden>
+        <div class="daily-backup-banner-copy">
+          <div class="daily-backup-banner-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          </div>
+          <div>
+            <strong style="font-size:13px;color:var(--dark);display:block" id="landing-backup-title">Daily Backup Reminder</strong>
+            <span class="field-hint" id="landing-backup-desc" style="margin:0">Export your InvoiceMafia backup files so your data stays safe if browser storage is cleared.</span>
+          </div>
+        </div>
+        <div class="daily-backup-banner-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-landing-backup-now">Export Backup Now</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-landing-backup-settings">Folder Settings</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-landing-backup-dismiss">Dismiss Today</button>
+        </div>
+      </div>
+
+      <div class="local-setup-bar reveal-on-scroll">
+        <div>
+          <strong style="color:var(--dark)">100% Private · Local Browser Storage.</strong>
+          <span> Everything runs privately inside your browser with zero central servers or tracking. Link an <span class="mono">InvoiceMafia/</span> backup folder or export JSON &amp; CSV anytime so your data is never lost.</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" data-route="settings">Currency &amp; Setup →</button>
+      </div>
+    </main>
+
+    <footer class="landing-footer">
+      <div class="landing-container landing-footer-inner">
+        <span>InvoiceMafia · Open-Source Browser Invoice Studio (INR A4 &amp; USD Letter)</span>
+        <span>No authentication · No database · Saved privately in your browser.</span>
+      </div>
+    </footer>
+  </div>

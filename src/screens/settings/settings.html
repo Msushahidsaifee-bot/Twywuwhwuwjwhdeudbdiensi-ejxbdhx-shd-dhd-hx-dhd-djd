@@ -1,0 +1,262 @@
+      <!-- SCREEN 9 & 12: BRAND SETTINGS & DATA MANAGEMENT -->
+      <section id="view-settings" class="ws-content" hidden>
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Brand Settings</h1>
+            <p class="page-subtitle">Configure workspace currency mode, defaults for invoices, payment info, and local backup/restore.</p>
+          </div>
+          <div class="page-head-actions" style="flex-direction:column;align-items:flex-end;gap:4px">
+            <div class="segmented" id="settings-currency-switcher" role="tablist" aria-label="Switch Workspace Currency Mode">
+              <button type="button" class="seg-btn is-active" data-settings-cur="INR">₹ INR · India</button>
+              <button type="button" class="seg-btn" data-settings-cur="USD">$ USD · United States</button>
+            </div>
+            <span class="field-hint" style="margin:0">Clicking switches all saved invoices, products, payments &amp; tools automatically.</span>
+          </div>
+        </div>
+
+        <div class="settings-layout">
+          <nav class="settings-nav" aria-label="Settings sections">
+            <button type="button" class="settings-tab is-active" data-stab="business">Business Profile</button>
+            <button type="button" class="settings-tab" data-stab="brand">Brand Identity</button>
+            <button type="button" class="settings-tab" data-stab="defaults">Invoice Defaults</button>
+            <button type="button" class="settings-tab" data-stab="payment">Payment Settings</button>
+            <button type="button" class="settings-tab" data-stab="tax">Tax Preferences</button>
+            <button type="button" class="settings-tab" data-stab="data">Data Management</button>
+          </nav>
+
+          <div>
+            <form id="settings-form" class="card card-pad">
+              <!-- Tab: Business Profile -->
+              <div class="stab-pane" data-pane="business" style="display:flex;flex-direction:column;gap:14px">
+                <h2 style="font-size:16px;font-weight:600;letter-spacing:-0.015em;margin-bottom:4px">Business Profile</h2>
+                <div class="grid-2">
+                  <div class="field"><label class="field-label">Company Name</label><input id="s-company" class="input" placeholder="e.g. Studio North" /></div>
+                  <div class="field"><label class="field-label">Owner Name</label><input id="s-owner" class="input" placeholder="Your name" /></div>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label class="field-label">Email Address</label><input id="s-email" type="email" class="input" placeholder="billing@company.com" /></div>
+                  <div class="field"><label class="field-label" id="s-phone-lbl">Phone Number (India)</label><input id="s-phone" class="input" placeholder="+91 98765 43210" /></div>
+                </div>
+                <div class="field"><label class="field-label" id="s-address-lbl">Business Address</label><textarea id="s-address" class="textarea" rows="3" placeholder="Street, City, State, PIN"></textarea></div>
+                <div id="s-biz-india-ids" style="display:flex;flex-direction:column;gap:14px">
+                  <div class="grid-2">
+                    <div class="field"><label class="field-label">GSTIN (India)</label><input id="s-gstin" class="input mono" placeholder="29ABCDE1234F1Z5" /></div>
+                    <div class="field"><label class="field-label">PAN / Udyam Reg (India)</label><input id="s-reg" class="input mono" placeholder="ABCDE1234F (Optional)" /></div>
+                  </div>
+                  <div class="field" style="max-width:340px"><label class="field-label">Default Export LUT Reference # (Optional)</label><input id="s-lut" class="input mono" placeholder="e.g. AD2903250012345" /></div>
+                </div>
+                <div id="s-biz-us-ids" hidden>
+                  <div class="field" style="max-width:340px"><label class="field-label">EIN / Federal Tax ID (US)</label><input id="s-ein" class="input mono" placeholder="12-3456789" /></div>
+                </div>
+              </div>
+
+              <!-- Tab: Brand Identity -->
+              <div class="stab-pane" data-pane="brand" hidden style="display:flex;flex-direction:column;gap:16px">
+                <h2 style="font-size:16px;font-weight:600;letter-spacing:-0.015em">Brand Identity</h2>
+                <div class="grid-2">
+                  <div class="field">
+                    <label class="field-label">Business Logo</label>
+                    <div class="upload-slot">
+                      <input id="s-logo-file" type="file" accept="image/*" hidden />
+                      <button type="button" id="s-logo-btn" class="upload-trigger"><span>Upload Logo (PNG / JPG)</span></button>
+                      <div id="s-logo-prev" class="upload-preview" hidden>
+                        <img id="s-logo-img" alt="Logo preview" />
+                        <button type="button" id="s-logo-rm" class="upload-remove" aria-label="Remove logo">×</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field-label">Authorized Signature</label>
+                    <div class="upload-slot">
+                      <input id="s-sig-file" type="file" accept="image/*" hidden />
+                      <button type="button" id="s-sig-btn" class="upload-trigger"><span>Upload Signature</span></button>
+                      <div id="s-sig-prev" class="upload-preview" hidden>
+                        <img id="s-sig-img" alt="Signature preview" />
+                        <button type="button" id="s-sig-rm" class="upload-remove" aria-label="Remove signature">×</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label class="field-label">Default Template</label>
+                    <select id="s-template" class="select">
+                      <optgroup label="Business &amp; GST" id="s-tpl-biz-group">
+                        <option value="modern">Modern Minimal</option>
+                        <option value="corporate">Corporate Professional</option>
+                        <option value="classic">Classic Business</option>
+                        <option value="compact" id="s-tpl-compact-opt">Compact GST Invoice</option>
+                        <option value="executive">Executive Sapphire (Premium)</option>
+                        <option value="obsidian">Obsidian Edge (Premium)</option>
+                      </optgroup>
+                      <optgroup label="Freelancing">
+                        <option value="editorial">Editorial Clean (Premium)</option>
+                        <option value="freelance26">Freelance Flow (Premium)</option>
+                        <option value="creator26">Solo Creator Pro (Premium)</option>
+                      </optgroup>
+                      <optgroup label="Fashion &amp; Apparel">
+                        <option value="fashion26">Atelier Runway (Premium)</option>
+                        <option value="boutique26">Boutique Lookbook (Premium)</option>
+                      </optgroup>
+                      <optgroup label="Furniture &amp; Interiors">
+                        <option value="furniture26">Timber &amp; Form (Premium)</option>
+                        <option value="interior26">Interior Blueprint (Premium)</option>
+                      </optgroup>
+                      <optgroup label="Agency &amp; Tech">
+                        <option value="fintech">Indigo Fintech (Premium)</option>
+                        <option value="saas26">SaaS Velocity (Premium)</option>
+                        <option value="studio26">Digital Studio Grid (Premium)</option>
+                      </optgroup>
+                      <optgroup label="Food &amp; Hospitality">
+                        <option value="bistro26">Bistro Reserve (Premium)</option>
+                      </optgroup>
+                      <optgroup label="Retail &amp; Store">
+                        <option value="retail26">Retail Prime (Premium)</option>
+                      </optgroup>
+                      <optgroup label="Health &amp; Wellness">
+                        <option value="clinic26">Clinic Serenity (Premium)</option>
+                      </optgroup>
+                      <optgroup label="Events &amp; Photo">
+                        <option value="gallery26">Prism Gallery (Premium)</option>
+                      </optgroup>
+                      <optgroup label="Studio Collection">
+                        <option value="cb-modern-studio">Modern Studio (Premium)</option>
+                        <option value="cb-corporate-ocean">Corporate Two-Column (Premium)</option>
+                        <option value="cb-editorial-serif">Editorial Serif (Premium)</option>
+                        <option value="cb-obsidian-minimal">Obsidian Minimal (Premium)</option>
+                        <option value="cb-freelance-plum">Soft Rounded Freelance (Premium)</option>
+                      </optgroup>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label">Logo Placement</label>
+                    <select id="s-logo-pos" class="select">
+                      <option value="left">Left</option>
+                      <option value="right">Right</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label">Default Heading Alignment</label>
+                  <select id="s-heading-align" class="select" style="max-width:240px">
+                    <option value="right">Right</option>
+                    <option value="left">Left</option>
+                    <option value="center">Center</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Tab: Invoice Defaults -->
+              <div class="stab-pane" data-pane="defaults" hidden style="display:flex;flex-direction:column;gap:14px">
+                <h2 style="font-size:16px;font-weight:600;letter-spacing:-0.015em">Invoice Defaults &amp; Paper Sizing</h2>
+                <div class="grid-2">
+                  <div class="field">
+                    <label class="field-label">Active Region &amp; Paper Size</label>
+                    <div id="s-mode-summary" class="input mono" style="display:flex;align-items:center;background:var(--mint-22);border-color:var(--mint);font-weight:600;font-size:12.5px">₹ INR · India · A4 (210×297 mm)</div>
+                  </div>
+                  <div class="field">
+                    <label class="field-label">Date Format</label>
+                    <select id="s-date-format" class="select">
+                      <option value="DD MMM YYYY">DD MMM YYYY (21 Dec 2026)</option>
+                      <option value="DD/MM/YYYY">DD/MM/YYYY (India)</option>
+                      <option value="MM/DD/YYYY">MM/DD/YYYY (US)</option>
+                      <option value="YYYY-MM-DD">YYYY-MM-DD (ISO)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label class="field-label">Number Prefix</label><input id="s-prefix" class="input mono" placeholder="INV-" /></div>
+                  <div class="field"><label class="field-label">Payment Terms (days)</label><input id="s-terms" type="number" min="0" class="input mono" placeholder="14" /></div>
+                </div>
+                <div class="studio-subbox" style="gap:10px;padding:14px">
+                  <div class="fx-inline-row">
+                    <div>
+                      <div class="fw-600" style="font-size:13.5px;color:var(--dark)">USD ↔ INR Exchange Rate</div>
+                      <div class="field-hint" style="margin-top:2px">Live reference rate powered by Frankfurter API (cached locally). Each invoice locks its own snapshot.</div>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" id="s-fx-refresh">Refresh Rate</button>
+                  </div>
+                  <div class="grid-2">
+                    <div class="field">
+                      <label class="field-label">1 USD = ? INR</label>
+                      <input id="s-fx-rate" type="number" min="1" step="0.01" class="input mono" placeholder="84.00" />
+                    </div>
+                    <div class="field" style="justify-content:flex-end">
+                      <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding:8px 0">
+                        <input type="checkbox" id="s-fx-auto" /> Auto-update live rate when online
+                      </label>
+                      <div id="s-fx-status" class="text-subtle" style="font-size:11.5px">Estimated reference rate — please verify the current market rate before finalizing.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="field"><label class="field-label">Default Invoice Notes / Terms</label><textarea id="s-notes" class="textarea" rows="3" placeholder="Payment due within 14 days."></textarea></div>
+              </div>
+
+              <!-- Tab: Payment Settings -->
+              <div class="stab-pane" data-pane="payment" hidden style="display:flex;flex-direction:column;gap:14px">
+                <h2 id="s-pay-heading" style="font-size:16px;font-weight:600;letter-spacing:-0.015em">Payment Settings (India · UPI &amp; Bank)</h2>
+                <div id="s-pay-india-block" style="display:flex;flex-direction:column;gap:14px">
+                  <div class="grid-2">
+                    <div class="field"><label class="field-label">Default UPI ID</label><input id="s-upi" class="input mono" placeholder="name@upi" /></div>
+                    <div class="field"><label class="field-label">Default Payee Name</label><input id="s-payee" class="input" placeholder="Shown in UPI app" /></div>
+                  </div>
+                  <div class="grid-2">
+                    <div class="field"><label class="field-label">Bank Name</label><input id="s-bank-name" class="input" placeholder="e.g. HDFC Bank" /></div>
+                    <div class="field"><label class="field-label">Account Holder</label><input id="s-bank-holder" class="input" placeholder="Company or owner name" /></div>
+                  </div>
+                  <div class="grid-2">
+                    <div class="field"><label class="field-label">Account Number</label><input id="s-bank-acct" class="input mono" placeholder="Account number" /></div>
+                    <div class="field"><label class="field-label">IFSC Code</label><input id="s-bank-ifsc" class="input mono" placeholder="HDFC0000123" /></div>
+                  </div>
+                  <div class="field"><label class="field-label">India Payment Instructions</label><textarea id="s-pay-note" class="textarea" rows="2" placeholder="Scan UPI QR or transfer via NEFT/IMPS."></textarea></div>
+                </div>
+
+                <div id="s-pay-usd-block" hidden style="display:flex;flex-direction:column;gap:14px">
+                  <div class="grid-2">
+                    <div class="field"><label class="field-label">US Bank Name</label><input id="s-usd-bank-name" class="input" placeholder="e.g. Mercury / Chase / Wise" /></div>
+                    <div class="field"><label class="field-label">Beneficiary / Account Holder</label><input id="s-usd-bank-holder" class="input" placeholder="Company or owner name" /></div>
+                  </div>
+                  <div class="grid-3">
+                    <div class="field"><label class="field-label">Account Number</label><input id="s-usd-bank-acct" class="input mono" placeholder="Account #" /></div>
+                    <div class="field"><label class="field-label">ACH Routing # (9 digits)</label><input id="s-usd-ach" class="input mono" maxlength="9" placeholder="021000021" /></div>
+                    <div class="field"><label class="field-label">SWIFT / BIC Code</label><input id="s-usd-swift" class="input mono" maxlength="11" placeholder="CHASUS33XXX" /></div>
+                  </div>
+                  <div class="grid-2">
+                    <div class="field"><label class="field-label">Zelle Email / Phone (Optional)</label><input id="s-usd-zelle" class="input" placeholder="pay@company.com or +1 (512) 555-0148" /></div>
+                    <div class="field"><label class="field-label">Online Payment Link (Optional)</label><input id="s-usd-pay-url" type="url" class="input" placeholder="https://pay.company.com/invoice" /></div>
+                  </div>
+                  <div class="field"><label class="field-label">USD Payment Instructions</label><textarea id="s-usd-pay-note" class="textarea" rows="2" placeholder="Pay via ACH, Wire, Zelle, or Check using the US bank details below."></textarea></div>
+                </div>
+              </div>
+
+              <!-- Tab: Tax Preferences -->
+              <div class="stab-pane" data-pane="tax" hidden style="display:flex;flex-direction:column;gap:14px">
+                <h2 style="font-size:16px;font-weight:600;letter-spacing:-0.015em">Tax Preferences</h2>
+                <div class="grid-2">
+                  <div class="field">
+                    <label class="field-label" id="s-tax-mode-lbl">Default Tax Mode</label>
+                    <select id="s-tax-mode" class="select">
+                      <option value="cgst_sgst">CGST + SGST (India Intra-state)</option>
+                      <option value="igst">IGST (India Inter-state)</option>
+                      <option value="export_lut">Export under LUT / Bond (0% IGST)</option>
+                      <option value="none">No Tax</option>
+                    </select>
+                  </div>
+                  <div class="field"><label class="field-label" id="s-tax-rate-lbl">Default GST Rate (%)</label><input id="s-tax-rate" type="number" min="0" max="100" step="0.5" class="input mono" placeholder="18" /><div class="field-error" id="s-tax-err" hidden></div></div>
+                </div>
+                <div class="field" id="s-tax-label-wrap" hidden style="max-width:340px">
+                  <label class="field-label">Default Sales Tax Jurisdiction Label (Optional)</label>
+                  <input id="s-tax-label" class="input" placeholder="e.g. TX Sales Tax / CA State Tax" />
+                </div>
+                <p class="field-hint" id="s-tax-hint"><strong>INR mode</strong> defaults to GST (CGST + SGST or IGST). Switch currency at the top of Brand Settings for US Sales Tax.</p>
+              </div>
+
+              <div id="settings-save-bar" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--grey);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <span id="settings-dirty-badge" class="dirty-badge" hidden>Unsaved changes</span>
+                <button type="submit" class="btn btn-primary" id="btn-save-settings" style="margin-left:auto">Save Changes</button>
+              </div>
+            </form>
+            <div id="settings-data-slot"></div>
+          </div>
+        </div>
+      </section>

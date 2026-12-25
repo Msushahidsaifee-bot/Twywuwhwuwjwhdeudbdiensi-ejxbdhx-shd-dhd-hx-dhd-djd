@@ -1,0 +1,68 @@
+/* ================= Settings Multi-Section Layout (Screen 9 & 12) ================= */
+.settings-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .settings-layout { grid-template-columns: 1fr; }
+  .settings-nav { flex-direction: row !important; overflow-x: auto; padding-bottom: 6px; }
+  .settings-tab { white-space: nowrap; }
+}
+.settings-nav { display: flex; flex-direction: column; gap: 4px; }
+.settings-tab {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: var(--r-md);
+  font-size: 13.5px; font-weight: 500; color: var(--dark-70);
+  text-align: left; transition: background-color 130ms ease, color 130ms ease;
+}
+.settings-tab:hover { background: var(--grey-30); color: var(--dark); }
+.settings-tab.is-active { background: var(--mint-60); color: var(--dark); font-weight: 600; }
+.settings-tab.is-active svg { color: var(--green); }
+
+.upload-slot {
+  position: relative; height: 112px; border-radius: var(--r-lg); width: 100%;
+}
+.upload-trigger {
+  width: 100%; height: 100%;
+  border: 1.5px dashed var(--grey); border-radius: var(--r-lg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--dark-60);
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+.upload-trigger:hover { border-color: var(--green); background: var(--mint-14); color: var(--dark); }
+.upload-preview {
+  width: 100%; height: 100%;
+  border: 1px solid var(--mint); border-radius: var(--r-lg);
+  padding: 12px; display: flex; align-items: center; justify-content: center; background: var(--white);
+}
+.upload-preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.upload-remove {
+  position: absolute; top: 8px; right: 8px;
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--grey); background: var(--white); color: var(--dark-70);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.upload-remove:hover { color: var(--dark); border-color: var(--dark-40); }
+
+/* ================= Product Cards Grid ================= */
+.product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1100px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .product-grid { grid-template-columns: 1fr; } }
+
+.product-card {
+  padding: 20px; border: 1px solid var(--grey); border-radius: var(--r-lg);
+  background: var(--white); display: flex; flex-direction: column; gap: 10px;
+  box-shadow: var(--shadow-xs);
+}
+.product-price { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--green); }
+
+/* ================= Stacked Breakdown Bar ================= */
+.stack-bar {
+  width: 100%; height: 14px; border-radius: var(--r-full);
+  background: var(--grey-50); overflow: hidden; display: flex;
+}
+.stack-seg-paid { background: var(--green); height: 100%; }
+.stack-seg-partial { background: var(--mint); height: 100%; }
+.stack-seg-overdue { background: var(--dark); height: 100%; }
